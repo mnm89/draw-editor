@@ -94,11 +94,55 @@ export function bind<This extends object, T extends (...args: any[]) => any>(
  * @public
  */
 export function bind(
-	...args: // legacy stage-2 typescript decorators
+	...args:
+		| [
+				element: {
+					kind: string
+					key: string | symbol
+					placement: string
+					descriptor: PropertyDescriptor
+				},
+		  ]
 		| [_target: object, propertyKey: string, descriptor: PropertyDescriptor]
-		// TC39 decorators
 		| [originalMethod: (...args: any[]) => any, context: ClassMemberDecoratorContext]
-): PropertyDescriptor | void {
+):
+	| PropertyDescriptor
+	| void
+	| {
+			kind: 'method'
+			key: string | symbol
+			placement: string
+			descriptor: PropertyDescriptor
+	  } {
+	if (args.length === 1) {
+		const element = args[0]
+		const descriptor = element?.descriptor
+		if (element?.kind !== 'method' || typeof descriptor?.value !== 'function') {
+			throw new TypeError(
+				`Only methods can be decorated with @bind. <${String(element?.key)}> is not a method!`
+			)
+		}
+
+		const { key } = element
+		return {
+			kind: 'method',
+			key,
+			placement: element.placement,
+			descriptor: {
+				configurable: true,
+				get(this: any): any {
+					const bound = descriptor.value!.bind(this)
+					Object.defineProperty(this, key, {
+						value: bound,
+						configurable: true,
+						writable: true,
+					})
+					return bound
+				},
+			},
+		}
+	}
+
 	if (args.length === 2) {
 		const [originalMethod, context] = args
 		context.addInitializer(function initializeMethod(this: any) {
@@ -111,26 +155,26 @@ export function bind(
 			})
 			assert(ok, 'Cannot bind a non-configurable class method.')
 		})
-	} else {
-		const [_target, propertyKey, descriptor] = args
-		if (!descriptor || typeof descriptor.value !== 'function') {
-			throw new TypeError(
-				`Only methods can be decorated with @bind. <${propertyKey}> is not a method!`
-			)
-		}
+		return
+	}
 
-		return {
-			configurable: true,
-			get(this: any): any {
-				const bound = descriptor.value!.bind(this)
-				// Credits to https://github.com/andreypopp/autobind-decorator for memoizing the result of bind against a symbol on the instance.
-				Object.defineProperty(this, propertyKey, {
-					value: bound,
-					configurable: true,
-					writable: true,
-				})
-				return bound
-			},
-		}
+	const [_target, propertyKey, descriptor] = args
+	if (!descriptor || typeof descriptor.value !== 'function') {
+		throw new TypeError(
+			`Only methods can be decorated with @bind. <${propertyKey}> is not a method!`
+		)
+	}
+
+	return {
+		configurable: true,
+		get(this: any): any {
+			const bound = descriptor.value!.bind(this)
+			Object.defineProperty(this, propertyKey, {
+				value: bound,
+				configurable: true,
+				writable: true,
+			})
+			return bound
+		},
 	}
 }

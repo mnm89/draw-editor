@@ -418,26 +418,65 @@ function makeComputedWrapper(name: string, compute: () => any, options: Computed
 	return wrapper
 }
 
+type DecoratorElement = {
+	kind: string
+	key: string | symbol
+	placement: string
+	descriptor: PropertyDescriptor
+}
+
+function isDecoratorElement(value: unknown): value is DecoratorElement {
+	return (
+		!!value &&
+		typeof value === 'object' &&
+		'descriptor' in value &&
+		!!(value as DecoratorElement).descriptor &&
+		((value as DecoratorElement).kind === 'method' ||
+			(value as DecoratorElement).kind === 'field')
+	)
+}
+
 function computedDecorator(
 	options: ComputedOptions<any, any> = {},
 	args:
+		| [element: DecoratorElement]
 		| [target: any, key: string, descriptor: PropertyDescriptor]
 		| [originalMethod: () => any, context: ClassMethodDecoratorContext]
 ) {
+	if (args.length === 1 && isDecoratorElement(args[0])) {
+		const element = args[0]
+		assert(element.kind === 'method', '@computed can only be used on methods')
+
+		const descriptor = { ...element.descriptor }
+		if (descriptor.get) {
+			logComputedGetterWarning()
+			descriptor.get = makeComputedWrapper(String(element.key), descriptor.get, options)
+		} else {
+			descriptor.value = makeComputedWrapper(String(element.key), descriptor.value, options)
+		}
+
+		return {
+			kind: element.kind,
+			key: element.key,
+			placement: element.placement,
+			descriptor,
+		}
+	}
+
 	if (args.length === 2) {
 		const [originalMethod, context] = args
 		assert(context.kind === 'method', '@computed can only be used on methods')
 		return makeComputedWrapper(String(context.name), originalMethod, options)
-	} else {
-		const [_target, key, descriptor] = args
-		if (descriptor.get) {
-			logComputedGetterWarning()
-			descriptor.get = makeComputedWrapper(key, descriptor.get, options)
-		} else {
-			descriptor.value = makeComputedWrapper(key, descriptor.value, options)
-		}
-		return descriptor
 	}
+
+	const [_target, key, descriptor] = args
+	if (descriptor?.get) {
+		logComputedGetterWarning()
+		descriptor.get = makeComputedWrapper(String(key), descriptor.get, options)
+	} else if (descriptor?.value) {
+		descriptor.value = makeComputedWrapper(String(key), descriptor.value, options)
+	}
+	return descriptor
 }
 
 /**
@@ -638,7 +677,10 @@ export function computed<Value, Diff = unknown>(
  * @public
  */
 export function computed() {
-	if (arguments.length <= 1) {
+	if (arguments.length === 1 && isDecoratorElement(arguments[0])) {
+		// `@computed` under SWC's `_decorate`: the decorator is called with the element descriptor
+		return computedDecorator(undefined, arguments as any)
+	} else if (arguments.length <= 1) {
 		// decorator factory: `@computed(options)` or `@computed()`
 		const options = arguments[0]
 		return (...args: any) => computedDecorator(options, args)
