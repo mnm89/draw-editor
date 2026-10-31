@@ -8,10 +8,12 @@ export default defineConfig({
   sourcemap: true,
   clean: true,
   splitting: false,
-  dts: false,
   banner: { js: '"use client";' },
   // Inline every @draw-editor/* package. Leave real npm packages external.
   noExternal: [/^@draw-editor\//],
+  dts: {
+    resolve: true,
+  },
   external: [
     'react',
     'react-dom',

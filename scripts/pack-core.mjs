@@ -19,7 +19,7 @@ for (const name of readdirSync(publishDir)) {
   if (name.endsWith('.tgz')) rmSync(join(publishDir, name))
 }
 
-for (const file of ['index.js', 'index.js.map']) {
+for (const file of ['index.js', 'index.js.map',"index.d.ts"]) {
   cpSync(join(coreDir, 'dist', file), join(publishDir, file))
 }
 cpSync(join(coreDir, 'styles.css'), join(publishDir, 'styles.css'))
@@ -57,9 +57,12 @@ const manifest = {
   name: '@draw-editor/core',
   version: '0.0.1',
   type: 'module',
-  files: ['index.js', 'index.js.map', 'styles.css', 'styles.css.d.ts'],
+  files: ['index.js', 'index.js.map', 'styles.css', 'styles.css.d.ts',"index.d.ts"],
   exports: {
-    '.': './index.js',
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.js"
+    },
     './styles.css': './styles.css',
   },
   sideEffects: ['*.css'],
