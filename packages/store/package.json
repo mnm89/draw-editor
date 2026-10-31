@@ -1,0 +1,24 @@
+{
+  "name": "@draw-editor/store",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "source": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@draw-editor/state": "workspace:*",
+    "@draw-editor/utils": "workspace:*"
+  },
+  "peerDependencies": {
+    "react": "^18.2.0 || ^19.2.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "typescript": "^7.0.2"
+  }
+}
