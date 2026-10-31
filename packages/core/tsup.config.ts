@@ -1,10 +1,10 @@
-import { defineConfig } from 'tsup'
+import { defineConfig } from "tsup";
 
 export default defineConfig({
-  entry: ['src/index.ts'],
-  format: ['esm'],
-  target: 'es2022',
-  platform: 'browser',
+  entry: ["src/index.ts"],
+  format: ["esm"],
+  target: "es2022",
+  platform: "browser",
   sourcemap: true,
   clean: true,
   splitting: false,
@@ -15,12 +15,18 @@ export default defineConfig({
     resolve: true,
   },
   external: [
-    'react',
-    'react-dom',
-    'react/jsx-runtime',
-    'react/jsx-dev-runtime',
+    "react",
+    "react-dom",
+    "react/jsx-runtime",
+    "react/jsx-dev-runtime",
   ],
   loader: {
-    '.png': 'dataurl',
+    ".png": "dataurl",
+    ".woff2": "file",
+    ".svg": "file",
   },
-})
+  minify:true,
+  minifyIdentifiers:true,
+  minifySyntax:true,
+  minifyWhitespace:true,
+});

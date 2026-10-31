@@ -435,7 +435,7 @@ export {
 	type TldrawEditorWithStoreProps,
 	type TLOnMountHandler,
 } from './lib/TldrawEditor'
-export { dataUrlToFile, getDefaultCdnBaseUrl } from './lib/utils/assets'
+export { dataUrlToFile } from './lib/utils/assets'
 export { clampToBrowserMaxCanvasSize, type CanvasMaxSize } from './lib/utils/browserCanvasMaxSize'
 export {
 	createDebugValue,

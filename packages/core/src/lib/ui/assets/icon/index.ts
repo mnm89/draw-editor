@@ -1,14 +1,5 @@
 import { TLUiIconType } from '../../icon-types'
-import spriteUrl from './merged.svg'
 
+const spriteUrl = new URL('./merged.svg', import.meta.url).href
 
-
-const getSpriteSrc = () => {
-    // @ts-expect-error - spriteUrl is a local assets import
-	return  typeof spriteUrl === 'object' && spriteUrl && 'src' in spriteUrl ? spriteUrl.src : spriteUrl
-}
-
-
-export const getIconUrl = (icon: TLUiIconType) => {
-	return `${getSpriteSrc()}#${icon}`
-}
+export const getIconUrl = (icon: TLUiIconType) => `${spriteUrl}#${icon}`

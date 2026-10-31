@@ -1,5 +1,4 @@
 import { fetch } from '@draw-editor/utils'
-import { version } from '../../version'
 
 /**
  * Converts a data URL to a file.
@@ -14,13 +13,3 @@ export async function dataUrlToFile(url: string, filename: string, mimeType: str
 	return new File([buf], filename, { type: mimeType })
 }
 
-/** @internal */
-const CDN_BASE_URL = 'https://cdn.tldraw.com'
-
-/**
- * Gets the default CDN base URL.
- * @returns The default CDN base URL.
- * @public */
-export function getDefaultCdnBaseUrl() {
-	return `${CDN_BASE_URL}/${version}`
-}

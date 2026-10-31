@@ -1,5 +1,5 @@
 import * as _draw_editor_editor from '@draw-editor/editor';
-import { Vec, TLDrawShapeSegment, VecModel, PerfectDashTerminal, VecLike, Geometry2dOptions, MatLike, Geometry2d, Geometry2dFilters, Group2d, Editor, TLShape, TLShapeId, TLEventInfo, TLPointerEventInfo, LANGUAGES, RecursivePartial, AssetUtil, TLBookmarkAsset, TLImageAsset, TLAssetId, TLVideoAsset, OverlayUtil, TLOverlay, BindingUtil, TLArrowBinding, TLArrowBindingProps, BindingOnCreateOptions, BindingOnChangeOptions, BindingOnShapeChangeOptions, BindingOnShapeIsolateOptions, OverlayOptionsWithDisplayValues, TLScribble, TLHandle, TLCursorType, TLSelectionHandle, RotateCorner, SnapIndicator, Atom, TLBookmarkShape, TLAsset, TLFileExternalAsset, TLFileReplaceExternalContent, TLContent, TLUrlExternalAsset, StateNode, TLStateNodeConstructor, BaseBoxShapeTool, TLTheme, Box, TLArrowShape, TLDefaultSizeStyle, TLArrowShapeArrowheadStyle, ShapeUtil, TLShapeUtilCanBindOpts, TLShapeUtilCanBeLaidOutOpts, TLHandleDragInfo, TLArrowShapeProps, TLResizeInfo, TLShapePartial, SvgExportContext, TLShapeUtilCanvasSvgDef, BaseBoxShapeUtil, Rectangle2d, TLBookmarkShapeProps, TLDrawShape, Polyline2d, Circle2d, TLDrawShapeProps, TLEmbedShape, TLEmbedShapeProps, TLFrameShape, BaseFrameLikeShapeUtil, TLShapeUtilConstructor, TLEditStartInfo, TLFrameShapeProps, TLClickEventInfo, TLGeoShape, HandleSnapGeometry, TLGeoShapeProps, TLHighlightShape, Polygon2d, TLHighlightShapeProps, TLImageShape, TLImageShapeProps, TLLineShape, TLLineShapePoint, TLNoteShape, IndexKey, TLNoteShapeProps, TLTextShape, TLGeometryOpts, TLVideoShape, TLKeyboardEventInfo, TLArrowShapeKind, ElbowArrowSnap, Result, ShapeWithCrop, TLCropInfo, TLShapeCrop, TLFontFace, ExtractShapeByProps, TLRichText, TLThemeColors, TLUserId, ReadonlySharedStyleMap, TLEditorComponents, TldrawEditorBaseProps, TLTextOptions, TldrawEditorStoreProps, TLImageExportOptions, TLEditorSnapshot, TLStoreSnapshot, TLPageId, TLAnyShapeUtilConstructor, TLAnyBindingUtilConstructor, TLAssetStore, TldrawOptions, DebugFlag, StyleProp, SharedStyle, TiptapEditor, TLClipboardWriteInfo, TLExportType, RichTextFontVisitorState, SerializedSchema, UnknownRecord, MigrationFailureReason, TLSchema, TLStore } from '@draw-editor/editor';
+import { Vec, TLDrawShapeSegment, VecModel, PerfectDashTerminal, VecLike, Geometry2dOptions, MatLike, Geometry2d, Geometry2dFilters, Group2d, Editor, TLShape, TLShapeId, TLEventInfo, TLPointerEventInfo, AssetUtil, TLBookmarkAsset, TLImageAsset, TLAssetId, TLVideoAsset, OverlayUtil, TLOverlay, BindingUtil, TLArrowBinding, TLArrowBindingProps, BindingOnCreateOptions, BindingOnChangeOptions, BindingOnShapeChangeOptions, BindingOnShapeIsolateOptions, OverlayOptionsWithDisplayValues, TLScribble, TLHandle, TLCursorType, TLSelectionHandle, RotateCorner, SnapIndicator, Atom, TLBookmarkShape, TLAsset, TLFileExternalAsset, TLFileReplaceExternalContent, TLContent, TLUrlExternalAsset, StateNode, TLStateNodeConstructor, BaseBoxShapeTool, TLTheme, Box, TLArrowShape, TLDefaultSizeStyle, TLArrowShapeArrowheadStyle, ShapeUtil, TLShapeUtilCanBindOpts, TLShapeUtilCanBeLaidOutOpts, TLHandleDragInfo, TLArrowShapeProps, TLResizeInfo, TLShapePartial, SvgExportContext, TLShapeUtilCanvasSvgDef, BaseBoxShapeUtil, Rectangle2d, TLBookmarkShapeProps, TLDrawShape, Polyline2d, Circle2d, TLDrawShapeProps, TLEmbedShape, TLEmbedShapeProps, TLFrameShape, BaseFrameLikeShapeUtil, TLShapeUtilConstructor, TLEditStartInfo, TLFrameShapeProps, TLClickEventInfo, TLGeoShape, HandleSnapGeometry, TLGeoShapeProps, TLHighlightShape, Polygon2d, TLHighlightShapeProps, TLImageShape, TLImageShapeProps, TLLineShape, TLLineShapePoint, TLNoteShape, IndexKey, TLNoteShapeProps, TLTextShape, TLGeometryOpts, TLVideoShape, TLKeyboardEventInfo, TLArrowShapeKind, ElbowArrowSnap, Result, ShapeWithCrop, TLCropInfo, TLShapeCrop, TLFontFace, ExtractShapeByProps, TLRichText, TLThemeColors, RecursivePartial, TLUserId, ReadonlySharedStyleMap, TLEditorComponents, TldrawEditorBaseProps, TLTextOptions, TldrawEditorStoreProps, TLImageExportOptions, TLEditorSnapshot, TLStoreSnapshot, TLPageId, TLAnyShapeUtilConstructor, TLAnyBindingUtilConstructor, TLAssetStore, TldrawOptions, DebugFlag, StyleProp, SharedStyle, TiptapEditor, TLClipboardWriteInfo, TLExportType, RichTextFontVisitorState, SerializedSchema, UnknownRecord, MigrationFailureReason, TLSchema, TLStore } from '@draw-editor/editor';
 export * from '@draw-editor/editor';
 import * as react from 'react';
 import react__default, { SVGProps, HTMLAttributes, ReactNode, ReactElement, ComponentType, CSSProperties } from 'react';
@@ -600,361 +600,20 @@ declare const DefaultToasts: react.MemoExoticComponent<() => react.JSX.Element>;
 type TLUiTranslationKey = 'action.toggle-auto-pan' | 'action.toggle-auto-zoom' | 'action.toggle-auto-none' | 'action.toggle-mouse' | 'action.toggle-trackpad' | 'action.convert-to-bookmark' | 'action.convert-to-embed' | 'action.open-embed-link' | 'action.align-bottom' | 'action.align-center-horizontal' | 'action.align-center-vertical' | 'action.align-center-horizontal.short' | 'action.align-center-vertical.short' | 'action.align-left' | 'action.align-right' | 'action.align-top' | 'action.back-to-content' | 'action.bring-forward' | 'action.bring-to-front' | 'action.copy-as-json.short' | 'action.copy-as-json' | 'action.copy-as-png.short' | 'action.copy-as-png' | 'action.copy-as-svg.short' | 'action.copy-as-svg' | 'action.copy' | 'action.copy-hovered-styles' | 'action.cut' | 'action.delete' | 'action.unlock-all' | 'action.distribute-horizontal' | 'action.distribute-vertical' | 'action.distribute-horizontal.short' | 'action.distribute-vertical.short' | 'action.download-original' | 'action.duplicate' | 'action.edit-link' | 'action.exit-pen-mode' | 'action.export-as-png.short' | 'action.export-as-png' | 'action.export-as-svg.short' | 'action.export-as-svg' | 'action.export-all-as-png.short' | 'action.export-all-as-png' | 'action.export-all-as-svg.short' | 'action.export-all-as-svg' | 'action.fit-frame-to-content' | 'action.flip-horizontal' | 'action.flip-vertical' | 'action.flip-horizontal.short' | 'action.flip-vertical.short' | 'action.fork-project' | 'action.fork-project-on-tldraw' | 'action.frame-selection' | 'action.group' | 'action.insert-embed' | 'action.insert-media' | 'action.leave-shared-project' | 'action.new-project' | 'action.new-shared-project' | 'action.open-cursor-chat' | 'action.open-kbd-shortcuts' | 'action.open-file' | 'action.pack' | 'action.paste' | 'action.paste-error-title' | 'action.paste-error-description' | 'action.print' | 'action.redo' | 'action.remove-frame' | 'action.rename' | 'action.rotate-ccw' | 'action.rotate-cw' | 'action.save-copy' | 'action.select-all' | 'action.select-none' | 'action.send-backward' | 'action.send-to-back' | 'action.share-project' | 'action.stack-horizontal' | 'action.stack-vertical' | 'action.stack-horizontal.short' | 'action.stack-vertical.short' | 'action.stop-following' | 'action.stretch-horizontal' | 'action.stretch-vertical' | 'action.stretch-horizontal.short' | 'action.stretch-vertical.short' | 'action.toggle-auto-size' | 'action.toggle-dark-mode.menu' | 'action.toggle-dark-mode' | 'action.toggle-paste-at-cursor.menu' | 'action.toggle-paste-at-cursor' | 'action.toggle-wrap-mode.menu' | 'action.toggle-wrap-mode' | 'action.toggle-reduce-motion.menu' | 'action.toggle-reduce-motion' | 'action.toggle-keyboard-shortcuts.menu' | 'action.toggle-keyboard-shortcuts' | 'action.enhanced-a11y-mode.menu' | 'action.enhanced-a11y-mode' | 'action.toggle-edge-scrolling.menu' | 'action.toggle-edge-scrolling' | 'action.toggle-invert-zoom.menu' | 'action.toggle-invert-zoom' | 'action.toggle-debug-mode.menu' | 'action.toggle-debug-mode' | 'action.toggle-focus-mode.menu' | 'action.toggle-focus-mode' | 'action.toggle-dynamic-size-mode.menu' | 'action.toggle-dynamic-size-mode' | 'action.toggle-grid.menu' | 'action.toggle-grid' | 'action.toggle-lock' | 'action.flatten-to-image' | 'action.toggle-snap-mode.menu' | 'action.toggle-snap-mode' | 'action.toggle-tool-lock.menu' | 'action.toggle-tool-lock' | 'action.toggle-transparent.context-menu' | 'action.toggle-transparent.menu' | 'action.toggle-transparent' | 'action.undo' | 'action.ungroup' | 'action.zoom-in' | 'action.zoom-out' | 'action.zoom-to-100' | 'action.zoom-to-fit' | 'action.zoom-to-selection' | 'action.zoom-quick' | 'action.select-zoom-tool' | 'assets.files.size-too-big' | 'assets.files.maximum-size' | 'assets.files.type-not-allowed' | 'assets.files.upload-failed' | 'assets.files.amount-too-many' | 'assets.url.failed' | 'theme.dark' | 'theme.light' | 'theme.system' | 'color-style.white' | 'color-style.black' | 'color-style.blue' | 'color-style.green' | 'color-style.grey' | 'color-style.light-blue' | 'color-style.light-green' | 'color-style.light-red' | 'color-style.light-violet' | 'color-style.orange' | 'color-style.red' | 'color-style.violet' | 'color-style.yellow' | 'fill-style.none' | 'document.default-name' | 'fill-style.semi' | 'fill-style.solid' | 'fill-style.pattern' | 'fill-style.fill' | 'fill-style.lined-fill' | 'dash-style.dashed' | 'dash-style.dotted' | 'dash-style.draw' | 'dash-style.solid' | 'size-style.s' | 'size-style.m' | 'size-style.l' | 'size-style.xl' | 'opacity-style.0.1' | 'opacity-style.0.25' | 'opacity-style.0.5' | 'opacity-style.0.75' | 'opacity-style.1' | 'font-style.draw' | 'font-style.sans' | 'font-style.serif' | 'font-style.mono' | 'align-style.start' | 'align-style.middle' | 'align-style.end' | 'align-style.justify' | 'verticalAlign-style.start' | 'verticalAlign-style.middle' | 'verticalAlign-style.end' | 'geo-style.arrow-down' | 'geo-style.arrow-left' | 'geo-style.arrow-right' | 'geo-style.arrow-up' | 'geo-style.cloud' | 'geo-style.diamond' | 'geo-style.ellipse' | 'geo-style.heart' | 'geo-style.hexagon' | 'geo-style.octagon' | 'geo-style.oval' | 'geo-style.pentagon' | 'geo-style.rectangle' | 'geo-style.rhombus' | 'geo-style.rhombus-2' | 'geo-style.star' | 'geo-style.trapezoid' | 'geo-style.triangle' | 'geo-style.x-box' | 'geo-style.check-box' | 'arrowheadStart-style.none' | 'arrowheadStart-style.arrow' | 'arrowheadStart-style.bar' | 'arrowheadStart-style.diamond' | 'arrowheadStart-style.dot' | 'arrowheadStart-style.inverted' | 'arrowheadStart-style.pipe' | 'arrowheadStart-style.square' | 'arrowheadStart-style.triangle' | 'arrowheadEnd-style.none' | 'arrowheadEnd-style.arrow' | 'arrowheadEnd-style.bar' | 'arrowheadEnd-style.diamond' | 'arrowheadEnd-style.dot' | 'arrowheadEnd-style.inverted' | 'arrowheadEnd-style.pipe' | 'arrowheadEnd-style.square' | 'arrowheadEnd-style.triangle' | 'spline-style.line' | 'spline-style.cubic' | 'arrow-kind-style.arc' | 'arrow-kind-style.elbow' | 'tool.select' | 'tool.hand' | 'tool.draw' | 'tool.eraser' | 'tool.arrow-down' | 'tool.arrow-left' | 'tool.arrow-right' | 'tool.arrow-up' | 'tool.arrow' | 'tool.cloud' | 'tool.diamond' | 'tool.ellipse' | 'tool.heart' | 'tool.hexagon' | 'tool.highlight' | 'tool.line' | 'tool.octagon' | 'tool.oval' | 'tool.pentagon' | 'tool.rectangle' | 'tool.rhombus' | 'tool.star' | 'tool.trapezoid' | 'tool.triangle' | 'tool.x-box' | 'tool.check-box' | 'tool.media' | 'tool.frame' | 'tool.note' | 'tool.laser' | 'tool.embed' | 'tool.text' | 'tool.pointer-down' | 'tool.image-zoom' | 'tool.replace-media' | 'tool.flip-horz' | 'tool.flip-vert' | 'tool.rotate-cw' | 'tool.aspect-ratio' | 'tool.aspect-ratio.original' | 'tool.aspect-ratio.square' | 'tool.aspect-ratio.circle' | 'tool.aspect-ratio.landscape' | 'tool.aspect-ratio.portrait' | 'tool.aspect-ratio.wide' | 'tool.image-toolbar-title' | 'tool.image-crop' | 'tool.image-crop-confirm' | 'tool.media-alt-text' | 'tool.media-alt-text-desc' | 'tool.media-alt-text-confirm' | 'tool.rich-text-bold' | 'tool.rich-text-italic' | 'tool.rich-text-code' | 'tool.rich-text-highlight' | 'tool.rich-text-strikethrough' | 'tool.rich-text-link' | 'tool.rich-text-link-visit' | 'tool.rich-text-link-remove' | 'tool.rich-text-header' | 'tool.rich-text-bulletList' | 'tool.rich-text-toolbar-title' | 'tool.rich-text-orderedList' | 'tool.bookmark' | 'a11y.status' | 'a11y.skip-to-main-content' | 'a11y.shape-index' | 'a11y.shape-image' | 'a11y.shape-video' | 'a11y.multiple-shapes' | 'a11y.select-shape' | 'a11y.select-shape-direction' | 'a11y.enter-leave-container' | 'a11y.repeat-shape' | 'a11y.move-shape' | 'a11y.move-shape-faster' | 'a11y.rotate-shape-cw' | 'a11y.rotate-shape-ccw' | 'a11y.rotate-shape-cw-fine' | 'a11y.rotate-shape-ccw-fine' | 'a11y.enlarge-shape' | 'a11y.shrink-shape' | 'a11y.pan-camera' | 'a11y.adjust-shape-styles' | 'a11y.open-context-menu' | 'a11y.open-keyboard-shortcuts' | 'menu.title' | 'menu.theme' | 'menu.color-theme' | 'menu.accessibility' | 'menu.copy-as' | 'menu.edit' | 'menu.export-as' | 'menu.file' | 'menu.language' | 'menu.preferences' | 'menu.view' | 'menu.input-device' | 'context-menu.title' | 'context-menu.edit' | 'context-menu.arrange' | 'context-menu.copy-as' | 'context-menu.export-as' | 'context-menu.export-all-as' | 'context-menu.move-to-page' | 'context-menu.reorder' | 'page-menu.title' | 'page-menu.create-new-page' | 'page-menu.max-pages-reached' | 'page-menu.new-page-initial-name' | 'page-menu.edit-start' | 'page-menu.edit-done' | 'page-menu.go-to-page' | 'page-menu.resize' | 'page-menu.submenu.rename' | 'page-menu.submenu.duplicate-page' | 'page-menu.submenu.title' | 'page-menu.submenu.move-down' | 'page-menu.submenu.move-up' | 'page-menu.submenu.delete' | 'share-menu.title' | 'share-menu.save-note' | 'share-menu.fork-note' | 'share-menu.share-project' | 'share-menu.copy-link' | 'share-menu.create-snapshot-link' | 'share-menu.snapshot-link-note' | 'share-menu.copy-readonly-link' | 'share-menu.offline-note' | 'share-menu.copy-link-note' | 'share-menu.copy-readonly-link-note' | 'share-menu.project-too-large' | 'share-menu.upload-failed' | 'share-menu.creating-project' | 'share-menu.copied' | 'document-name-menu.copy-link' | 'status.offline' | 'people-menu.title' | 'people-menu.change-name' | 'people-menu.avatar-color' | 'people-menu.change-color' | 'people-menu.follow' | 'people-menu.following' | 'people-menu.leading' | 'people-menu.user' | 'people-menu.invite' | 'people-menu.anonymous-user' | 'help-menu.import-tldr-file' | 'help-menu.title' | 'help-menu.about' | 'help-menu.discord' | 'help-menu.github' | 'help-menu.keyboard-shortcuts' | 'help-menu.twitter' | 'help-menu.terms' | 'help-menu.privacy' | 'actions-menu.title' | 'edit-link-dialog.title' | 'edit-link-dialog.invalid-url' | 'edit-link-dialog.detail' | 'edit-link-dialog.url' | 'edit-link-dialog.clear' | 'edit-link-dialog.save' | 'edit-link-dialog.cancel' | 'edit-link-dialog.external-link' | 'embed-dialog.title' | 'embed-dialog.back' | 'embed-dialog.create' | 'embed-dialog.cancel' | 'embed-dialog.url' | 'embed-dialog.instruction' | 'embed-dialog.invalid-url' | 'shortcuts-dialog.title' | 'shortcuts-dialog.edit' | 'shortcuts-dialog.file' | 'shortcuts-dialog.preferences' | 'shortcuts-dialog.tools' | 'shortcuts-dialog.transform' | 'shortcuts-dialog.view' | 'shortcuts-dialog.collaboration' | 'shortcuts-dialog.a11y' | 'shortcuts-dialog.text-formatting' | 'shortcuts-dialog.disabled-notice' | 'style-panel.title' | 'style-panel.align' | 'style-panel.label-align' | 'style-panel.vertical-align' | 'style-panel.position' | 'style-panel.arrowheads' | 'style-panel.arrowhead-start' | 'style-panel.arrowhead-end' | 'style-panel.arrow-kind' | 'style-panel.color' | 'style-panel.dash' | 'style-panel.fill' | 'style-panel.font' | 'style-panel.geo' | 'style-panel.mixed' | 'style-panel.opacity' | 'style-panel.size' | 'style-panel.spline' | 'style-panel.selected' | 'tool-panel.title' | 'tool-panel.more' | 'navigation-zone.title' | 'navigation-zone.minimap' | 'navigation-zone.toggle-minimap' | 'navigation-zone.zoom' | 'focus-mode.toggle-focus-mode' | 'toast.close' | 'toast.success' | 'toast.error' | 'toast.info' | 'toast.warning' | 'file-system.file-open-error.title' | 'file-system.file-open-error.not-a-tldraw-file' | 'file-system.file-open-error.file-format-version-too-new' | 'file-system.file-open-error.generic-corrupted-file' | 'file-system.confirm-open.title' | 'file-system.confirm-open.description' | 'file-system.confirm-open.cancel' | 'file-system.confirm-open.open' | 'file-system.confirm-open.dont-show-again' | 'file-system.confirm-clear.title' | 'file-system.confirm-clear.description' | 'file-system.confirm-clear.cancel' | 'file-system.confirm-clear.continue' | 'file-system.confirm-clear.dont-show-again' | 'file-system.shared-document-file-open-error.title' | 'file-system.shared-document-file-open-error.description' | 'sharing.confirm-leave.title' | 'sharing.confirm-leave.description' | 'sharing.confirm-leave.cancel' | 'sharing.confirm-leave.leave' | 'sharing.confirm-leave.dont-show-again' | 'toast.error.export-fail.title' | 'toast.error.export-fail.desc' | 'toast.error.copy-fail.title' | 'toast.error.copy-fail.desc' | 'context.pages.new-page' | 'vscode.file-open.desc' | 'vscode.file-open.open' | 'vscode.file-open.backup' | 'vscode.file-open.backup-saved' | 'vscode.file-open.backup-failed' | 'vscode.file-open.dont-show-again' | 'cursor-chat.type-to-chat' | 'app.loading' | 'handle.resize-top' | 'handle.resize-bottom' | 'handle.resize-left' | 'handle.resize-right' | 'handle.resize-top-left' | 'handle.resize-top-right' | 'handle.resize-bottom-left' | 'handle.resize-bottom-right' | 'handle.rotate.top_left_rotate' | 'handle.rotate.top_right_rotate' | 'handle.rotate.bottom_left_rotate' | 'handle.rotate.bottom_right_rotate' | 'handle.rotate.mobile_rotate' | 'handle.crop.top' | 'handle.crop.bottom' | 'handle.crop.left' | 'handle.crop.right' | 'handle.crop.top-left' | 'handle.crop.top-right' | 'handle.crop.bottom-left' | 'handle.crop.bottom-right' | 'ui.close' | 'ui.checked' | 'ui.unchecked' | 'comments.title' | 'comments.empty' | 'comments.empty-filtered' | 'comments.thread-title' | 'comments.resolved' | 'comments.filter' | 'comments.show-resolved' | 'comments.only-my-comments' | 'comments.only-unread' | 'comments.show-all-pages' | 'comments.more-options' | 'comments.hide' | 'comments.show' | 'comments.reply-placeholder' | 'comments.edit-placeholder' | 'comments.add-placeholder' | 'comments.save' | 'comments.edit' | 'comments.resolve' | 'comments.reopen' | 'comments.delete' | 'comments.edit-comment' | 'comments.delete-comment' | 'comments.dismiss' | 'comments.copy-link' | 'comments.link-copied' | 'comments.send' | 'comments.resolved-by' | 'comments.add-reaction' | 'comments.reacted-1' | 'comments.reacted-2' | 'comments.reacted-3' | 'comments.reacted-more' | 'comments.reacted-more-one' | 'comments.mention-you' | 'comments.mention-no-matches' | 'comments.preview-more' | 'comments.replies-one' | 'comments.replies' | 'comments.pin-label' | 'comments.pin-label-resolved' | 'comments.cluster-label' | 'comments.stack-label';
 
 /** @public */
-declare const DEFAULT_EMBED_DEFINITIONS: readonly [{
-    readonly type: "tldraw";
-    readonly title: "tldraw";
-    readonly hostnames: readonly ["beta.tldraw.com", "tldraw.com", "localhost:3000"];
-    readonly minWidth: 300;
-    readonly minHeight: 300;
-    readonly width: 720;
-    readonly height: 500;
-    readonly doesResize: true;
-    readonly overridePermissions: {
-        readonly 'allow-top-navigation': true;
-    };
-    readonly toEmbedUrl: (url: string) => string | undefined;
-    readonly fromEmbedUrl: (url: string) => string | undefined;
-    readonly embedOnPaste: false;
-}, {
-    readonly type: "figma";
-    readonly title: "Figma";
-    readonly hostnames: readonly ["figma.com"];
-    readonly width: 720;
-    readonly height: 500;
-    readonly doesResize: true;
-    readonly toEmbedUrl: (url: string) => string | undefined;
-    readonly fromEmbedUrl: (url: string) => string | undefined;
-    readonly embedOnPaste: true;
-}, {
-    readonly type: "canva";
-    readonly title: "Canva";
-    readonly hostnames: readonly ["canva.com"];
-    readonly width: 720;
-    readonly height: 500;
-    readonly doesResize: true;
-    readonly toEmbedUrl: (url: string) => string | undefined;
-    readonly fromEmbedUrl: (url: string) => string | undefined;
-    readonly embedOnPaste: true;
-}, {
-    readonly type: "google_maps";
-    readonly title: "Google Maps";
-    readonly hostnames: readonly ["google.*"];
-    readonly width: 720;
-    readonly height: 500;
-    readonly doesResize: true;
-    readonly overridePermissions: {
-        readonly 'allow-presentation': true;
-    };
-    readonly toEmbedUrl: (url: string, config?: GoogleMapsEmbedConfig) => string | undefined;
-    readonly fromEmbedUrl: (url: string) => string | undefined;
-    readonly embedOnPaste: true;
-}, {
-    readonly type: "val_town";
-    readonly title: "Val Town";
-    readonly hostnames: readonly ["val.town"];
-    readonly minWidth: 260;
-    readonly minHeight: 100;
-    readonly width: 720;
-    readonly height: 500;
-    readonly doesResize: true;
-    readonly toEmbedUrl: (url: string) => string | undefined;
-    readonly fromEmbedUrl: (url: string) => string | undefined;
-    readonly embedOnPaste: true;
-}, {
-    readonly type: "codesandbox";
-    readonly title: "CodeSandbox";
-    readonly hostnames: readonly ["codesandbox.io"];
-    readonly minWidth: 300;
-    readonly minHeight: 300;
-    readonly width: 720;
-    readonly height: 500;
-    readonly doesResize: true;
-    readonly toEmbedUrl: (url: string) => string | undefined;
-    readonly fromEmbedUrl: (url: string) => string | undefined;
-    readonly embedOnPaste: true;
-}, {
-    readonly type: "codepen";
-    readonly title: "Codepen";
-    readonly hostnames: readonly ["codepen.io"];
-    readonly minWidth: 300;
-    readonly minHeight: 300;
-    readonly width: 520;
-    readonly height: 400;
-    readonly doesResize: true;
-    readonly toEmbedUrl: (url: string) => string | undefined;
-    readonly fromEmbedUrl: (url: string) => string | undefined;
-    readonly embedOnPaste: true;
-}, {
-    readonly type: "scratch";
-    readonly title: "Scratch";
-    readonly hostnames: readonly ["scratch.mit.edu"];
-    readonly width: 520;
-    readonly height: 400;
-    readonly doesResize: false;
-    readonly embedOnPaste: true;
-    readonly toEmbedUrl: (url: string) => string | undefined;
-    readonly fromEmbedUrl: (url: string) => string | undefined;
-}, {
-    readonly type: "youtube";
-    readonly title: "YouTube";
-    readonly hostnames: readonly ["*.youtube.com", "youtube.com", "youtu.be"];
-    readonly width: 800;
-    readonly height: 450;
-    readonly doesResize: true;
-    readonly overridePermissions: {
-        readonly 'allow-presentation': true;
-        readonly 'allow-popups-to-escape-sandbox': true;
-    };
-    readonly isAspectRatioLocked: true;
-    readonly embedOnPaste: true;
-    readonly toEmbedUrl: (url: string) => string | undefined;
-    readonly fromEmbedUrl: (url: string) => string | undefined;
-}, {
-    readonly type: "google_calendar";
-    readonly title: "Google Calendar";
-    readonly hostnames: readonly ["calendar.google.*"];
-    readonly width: 720;
-    readonly height: 500;
-    readonly minWidth: 460;
-    readonly minHeight: 360;
-    readonly doesResize: true;
-    readonly instructionLink: "https://support.google.com/calendar/answer/41207?hl=en";
-    readonly overridePermissions: {
-        readonly 'allow-popups-to-escape-sandbox': true;
-    };
-    readonly embedOnPaste: true;
-    readonly toEmbedUrl: (url: string) => string | undefined;
-    readonly fromEmbedUrl: (url: string) => string | undefined;
-}, {
-    readonly type: "google_slides";
-    readonly title: "Google Slides";
-    readonly hostnames: readonly ["docs.google.*"];
-    readonly width: 720;
-    readonly height: 500;
-    readonly minWidth: 460;
-    readonly minHeight: 360;
-    readonly doesResize: true;
-    readonly overridePermissions: {
-        readonly 'allow-popups-to-escape-sandbox': true;
-    };
-    readonly embedOnPaste: true;
-    readonly toEmbedUrl: (url: string) => string | undefined;
-    readonly fromEmbedUrl: (url: string) => string | undefined;
-}, {
-    readonly type: "github_gist";
-    readonly title: "GitHub Gist";
-    readonly hostnames: readonly ["gist.github.com"];
-    readonly width: 720;
-    readonly height: 500;
-    readonly doesResize: true;
-    readonly embedOnPaste: true;
-    readonly toEmbedUrl: (url: string) => string | undefined;
-    readonly fromEmbedUrl: (url: string) => string | undefined;
-}, {
-    readonly type: "replit";
-    readonly title: "Replit";
-    readonly hostnames: readonly ["replit.com"];
-    readonly width: 720;
-    readonly height: 500;
-    readonly doesResize: true;
-    readonly embedOnPaste: true;
-    readonly toEmbedUrl: (url: string) => string | undefined;
-    readonly fromEmbedUrl: (url: string) => string | undefined;
-}, {
-    readonly type: "felt";
-    readonly title: "Felt";
-    readonly hostnames: readonly ["felt.com"];
-    readonly width: 720;
-    readonly height: 500;
-    readonly doesResize: true;
-    readonly embedOnPaste: true;
-    readonly toEmbedUrl: (url: string) => string | undefined;
-    readonly fromEmbedUrl: (url: string) => string | undefined;
-}, {
-    readonly type: "spotify";
-    readonly title: "Spotify";
-    readonly hostnames: readonly ["open.spotify.com"];
-    readonly width: 720;
-    readonly height: 500;
-    readonly minHeight: 500;
-    readonly overrideOutlineRadius: 12;
-    readonly doesResize: true;
-    readonly embedOnPaste: true;
-    readonly toEmbedUrl: (url: string) => string | undefined;
-    readonly fromEmbedUrl: (url: string) => string | undefined;
-}, {
-    readonly type: "vimeo";
-    readonly title: "Vimeo";
-    readonly hostnames: readonly ["vimeo.com", "player.vimeo.com"];
-    readonly width: 640;
-    readonly height: 360;
-    readonly doesResize: true;
-    readonly isAspectRatioLocked: true;
-    readonly embedOnPaste: true;
-    readonly sizeToContentAspectRatio: true;
-    readonly toEmbedUrl: (url: string) => string | undefined;
-    readonly fromEmbedUrl: (url: string) => string | undefined;
-}, {
-    readonly type: "observable";
-    readonly title: "Observable";
-    readonly hostnames: readonly ["observablehq.com"];
-    readonly width: 720;
-    readonly height: 500;
-    readonly doesResize: true;
-    readonly isAspectRatioLocked: false;
-    readonly backgroundColor: "#fff";
-    readonly embedOnPaste: true;
-    readonly toEmbedUrl: (url: string) => string | undefined;
-    readonly fromEmbedUrl: (url: string) => string | undefined;
-}, {
-    readonly type: "desmos";
-    readonly title: "Desmos";
-    readonly hostnames: readonly ["desmos.com"];
-    readonly width: 700;
-    readonly height: 450;
-    readonly doesResize: true;
-    readonly embedOnPaste: true;
-    readonly toEmbedUrl: (url: string) => string | undefined;
-    readonly fromEmbedUrl: (url: string) => string | undefined;
-}];
-/**
- * Permissions with note inline from
- * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/iframe#attr-sandbox
- *
- * @public
- */
-declare const embedShapePermissionDefaults: {
-    readonly 'allow-downloads-without-user-activation': false;
-    readonly 'allow-downloads': false;
-    readonly 'allow-modals': false;
-    readonly 'allow-orientation-lock': false;
-    readonly 'allow-pointer-lock': false;
-    readonly 'allow-popups': true;
-    readonly 'allow-popups-to-escape-sandbox': false;
-    readonly 'allow-presentation': false;
-    readonly 'allow-storage-access-by-user-activation': false;
-    readonly 'allow-top-navigation': false;
-    readonly 'allow-top-navigation-by-user-activation': false;
-    readonly 'allow-scripts': true;
-    readonly 'allow-same-origin': true;
-    readonly 'allow-forms': true;
-};
-/** @public */
-type TLEmbedShapePermissions = {
-    [K in keyof typeof embedShapePermissionDefaults]?: boolean;
-};
-/**
- * Overrides for unknown/arbitrary embeds that aren't in the curated embed definitions list.
- * These restrict the most dangerous sandbox permissions to mitigate:
- * - Same-origin sandbox escape (allow-scripts + allow-same-origin lets the iframe remove its own sandbox)
- * - Phishing via embedded forms
- * - Popup-based social engineering
- *
- * @public
- */
-declare const unknownEmbedShapePermissionOverrides: TLEmbedShapePermissions;
-/**
- * Configuration for the default Google Maps embed. Provide an `apiKey` through
- * {@link EmbedShapeUtil}'s `embedConfig` option to render Google Maps embeds.
- *
- * @public
- */
-interface GoogleMapsEmbedConfig {
-    readonly apiKey?: string;
-}
-/**
- * Per-embed configuration for the default embed definitions, keyed by embed type.
- * Passed to an embed definition's `toEmbedUrl` when building its embed URL.
- *
- * @public
- */
-interface DefaultEmbedConfig {
-    readonly google_maps?: GoogleMapsEmbedConfig;
-}
-/** @public */
-interface EmbedDefinition<Config = never> {
-    readonly type: string;
-    readonly title: string;
-    readonly hostnames: readonly string[];
-    readonly minWidth?: number;
-    readonly minHeight?: number;
-    readonly width: number;
-    readonly height: number;
-    readonly doesResize: boolean;
-    readonly isAspectRatioLocked?: boolean;
-    readonly overridePermissions?: TLEmbedShapePermissions;
-    readonly instructionLink?: string;
-    readonly backgroundColor?: string;
-    readonly embedOnPaste?: boolean;
-    readonly canEditWhileLocked?: boolean;
-    readonly overrideOutlineRadius?: number;
-    /**
-     * When true, the embed shape corrects its size after creation to match the real aspect ratio of
-     * its content, so fixed-aspect media (like video) isn't letterboxed inside the default box. The
-     * dimensions are resolved from the URL's OpenGraph metadata via the editor's url asset handler
-     * (the same "unfurl" path used for bookmarks), so it degrades gracefully when no metadata is
-     * available.
-     */
-    readonly sizeToContentAspectRatio?: boolean;
-    readonly toEmbedUrl: (url: string, config?: Config) => string | undefined;
-    readonly fromEmbedUrl: (url: string) => string | undefined;
-}
-/** @public */
-interface CustomEmbedDefinition<Config = never> extends EmbedDefinition<Config> {
-    readonly icon: string;
-}
-/** @public */
-type TLEmbedDefinition = EmbedDefinition<any> | CustomEmbedDefinition<any>;
-/** @public */
-type DefaultEmbedDefinitionType = (typeof DEFAULT_EMBED_DEFINITIONS)[number]['type'];
-
-/** @public */
-interface TLEditorAssetUrls {
-    fonts?: {
-        tldraw_mono?: string;
-        tldraw_mono_italic?: string;
-        tldraw_mono_bold?: string;
-        tldraw_mono_italic_bold?: string;
-        tldraw_serif?: string;
-        tldraw_serif_italic?: string;
-        tldraw_serif_bold?: string;
-        tldraw_serif_italic_bold?: string;
-        tldraw_sans?: string;
-        tldraw_sans_italic?: string;
-        tldraw_sans_bold?: string;
-        tldraw_sans_italic_bold?: string;
-        tldraw_draw?: string;
-        tldraw_draw_italic?: string;
-        tldraw_draw_bold?: string;
-        tldraw_draw_italic_bold?: string;
-        [key: string]: string | undefined;
-    };
-}
-/** @public */
-declare let defaultEditorAssetUrls: TLEditorAssetUrls;
-/** @internal */
-declare function setDefaultEditorAssetUrls(assetUrls: TLEditorAssetUrls): void;
-
-/** @public */
-interface TLUiAssetUrls extends TLEditorAssetUrls {
-    icons: Record<TLUiIconType | Exclude<string, TLUiIconType>, string>;
-    translations: Record<(typeof LANGUAGES)[number]['locale'], string>;
-    embedIcons: Partial<Record<(typeof DEFAULT_EMBED_DEFINITIONS)[number]['type'], string>>;
-}
-/** @public */
-type TLUiAssetUrlOverrides = RecursivePartial<TLUiAssetUrls>;
-/** @internal */
-declare function setDefaultUiAssetUrls(urls: TLUiAssetUrls): void;
-
-/** @public */
 declare const RTL_LANGUAGES: Set<string>;
 /** @public */
 interface TLUiTranslation {
     readonly locale: string;
     readonly label: string;
     readonly messages: Record<TLUiTranslationKey, string>;
-    readonly dir: 'rtl' | 'ltr';
+    readonly dir: "rtl" | "ltr";
 }
+/** @public */
+declare function registerLocale(locale: string, translation: {
+    label: string;
+    dir?: "rtl" | "ltr";
+    messages: Partial<Record<TLUiTranslationKey, string>>;
+}): void;
 
 /** @public */
 interface TLUiTranslationProviderProps {
@@ -1556,6 +1215,315 @@ declare const defaultBindingUtils: readonly [typeof ArrowBindingUtil];
 
 /** @public */
 declare const defaultOverlayUtils: readonly [typeof ArrowBindingHintOverlayUtil, typeof ArrowHintOverlayUtil, typeof BrushOverlayUtil, typeof CollaboratorBrushOverlayUtil, typeof CollaboratorHintOverlayUtil, typeof CollaboratorScribbleOverlayUtil, typeof CollaboratorShapeIndicatorOverlayUtil, typeof ScribbleOverlayUtil, typeof SelectionForegroundOverlayUtil, typeof ShapeHandleOverlayUtil, typeof ShapeIndicatorOverlayUtil, typeof SnapIndicatorOverlayUtil, typeof ZoomBrushOverlayUtil];
+
+/** @public */
+declare const DEFAULT_EMBED_DEFINITIONS: readonly [{
+    readonly type: "tldraw";
+    readonly title: "tldraw";
+    readonly hostnames: readonly ["beta.tldraw.com", "tldraw.com", "localhost:3000"];
+    readonly minWidth: 300;
+    readonly minHeight: 300;
+    readonly width: 720;
+    readonly height: 500;
+    readonly doesResize: true;
+    readonly overridePermissions: {
+        readonly 'allow-top-navigation': true;
+    };
+    readonly toEmbedUrl: (url: string) => string | undefined;
+    readonly fromEmbedUrl: (url: string) => string | undefined;
+    readonly embedOnPaste: false;
+}, {
+    readonly type: "figma";
+    readonly title: "Figma";
+    readonly hostnames: readonly ["figma.com"];
+    readonly width: 720;
+    readonly height: 500;
+    readonly doesResize: true;
+    readonly toEmbedUrl: (url: string) => string | undefined;
+    readonly fromEmbedUrl: (url: string) => string | undefined;
+    readonly embedOnPaste: true;
+}, {
+    readonly type: "canva";
+    readonly title: "Canva";
+    readonly hostnames: readonly ["canva.com"];
+    readonly width: 720;
+    readonly height: 500;
+    readonly doesResize: true;
+    readonly toEmbedUrl: (url: string) => string | undefined;
+    readonly fromEmbedUrl: (url: string) => string | undefined;
+    readonly embedOnPaste: true;
+}, {
+    readonly type: "google_maps";
+    readonly title: "Google Maps";
+    readonly hostnames: readonly ["google.*"];
+    readonly width: 720;
+    readonly height: 500;
+    readonly doesResize: true;
+    readonly overridePermissions: {
+        readonly 'allow-presentation': true;
+    };
+    readonly toEmbedUrl: (url: string, config?: GoogleMapsEmbedConfig) => string | undefined;
+    readonly fromEmbedUrl: (url: string) => string | undefined;
+    readonly embedOnPaste: true;
+}, {
+    readonly type: "val_town";
+    readonly title: "Val Town";
+    readonly hostnames: readonly ["val.town"];
+    readonly minWidth: 260;
+    readonly minHeight: 100;
+    readonly width: 720;
+    readonly height: 500;
+    readonly doesResize: true;
+    readonly toEmbedUrl: (url: string) => string | undefined;
+    readonly fromEmbedUrl: (url: string) => string | undefined;
+    readonly embedOnPaste: true;
+}, {
+    readonly type: "codesandbox";
+    readonly title: "CodeSandbox";
+    readonly hostnames: readonly ["codesandbox.io"];
+    readonly minWidth: 300;
+    readonly minHeight: 300;
+    readonly width: 720;
+    readonly height: 500;
+    readonly doesResize: true;
+    readonly toEmbedUrl: (url: string) => string | undefined;
+    readonly fromEmbedUrl: (url: string) => string | undefined;
+    readonly embedOnPaste: true;
+}, {
+    readonly type: "codepen";
+    readonly title: "Codepen";
+    readonly hostnames: readonly ["codepen.io"];
+    readonly minWidth: 300;
+    readonly minHeight: 300;
+    readonly width: 520;
+    readonly height: 400;
+    readonly doesResize: true;
+    readonly toEmbedUrl: (url: string) => string | undefined;
+    readonly fromEmbedUrl: (url: string) => string | undefined;
+    readonly embedOnPaste: true;
+}, {
+    readonly type: "scratch";
+    readonly title: "Scratch";
+    readonly hostnames: readonly ["scratch.mit.edu"];
+    readonly width: 520;
+    readonly height: 400;
+    readonly doesResize: false;
+    readonly embedOnPaste: true;
+    readonly toEmbedUrl: (url: string) => string | undefined;
+    readonly fromEmbedUrl: (url: string) => string | undefined;
+}, {
+    readonly type: "youtube";
+    readonly title: "YouTube";
+    readonly hostnames: readonly ["*.youtube.com", "youtube.com", "youtu.be"];
+    readonly width: 800;
+    readonly height: 450;
+    readonly doesResize: true;
+    readonly overridePermissions: {
+        readonly 'allow-presentation': true;
+        readonly 'allow-popups-to-escape-sandbox': true;
+    };
+    readonly isAspectRatioLocked: true;
+    readonly embedOnPaste: true;
+    readonly toEmbedUrl: (url: string) => string | undefined;
+    readonly fromEmbedUrl: (url: string) => string | undefined;
+}, {
+    readonly type: "google_calendar";
+    readonly title: "Google Calendar";
+    readonly hostnames: readonly ["calendar.google.*"];
+    readonly width: 720;
+    readonly height: 500;
+    readonly minWidth: 460;
+    readonly minHeight: 360;
+    readonly doesResize: true;
+    readonly instructionLink: "https://support.google.com/calendar/answer/41207?hl=en";
+    readonly overridePermissions: {
+        readonly 'allow-popups-to-escape-sandbox': true;
+    };
+    readonly embedOnPaste: true;
+    readonly toEmbedUrl: (url: string) => string | undefined;
+    readonly fromEmbedUrl: (url: string) => string | undefined;
+}, {
+    readonly type: "google_slides";
+    readonly title: "Google Slides";
+    readonly hostnames: readonly ["docs.google.*"];
+    readonly width: 720;
+    readonly height: 500;
+    readonly minWidth: 460;
+    readonly minHeight: 360;
+    readonly doesResize: true;
+    readonly overridePermissions: {
+        readonly 'allow-popups-to-escape-sandbox': true;
+    };
+    readonly embedOnPaste: true;
+    readonly toEmbedUrl: (url: string) => string | undefined;
+    readonly fromEmbedUrl: (url: string) => string | undefined;
+}, {
+    readonly type: "github_gist";
+    readonly title: "GitHub Gist";
+    readonly hostnames: readonly ["gist.github.com"];
+    readonly width: 720;
+    readonly height: 500;
+    readonly doesResize: true;
+    readonly embedOnPaste: true;
+    readonly toEmbedUrl: (url: string) => string | undefined;
+    readonly fromEmbedUrl: (url: string) => string | undefined;
+}, {
+    readonly type: "replit";
+    readonly title: "Replit";
+    readonly hostnames: readonly ["replit.com"];
+    readonly width: 720;
+    readonly height: 500;
+    readonly doesResize: true;
+    readonly embedOnPaste: true;
+    readonly toEmbedUrl: (url: string) => string | undefined;
+    readonly fromEmbedUrl: (url: string) => string | undefined;
+}, {
+    readonly type: "felt";
+    readonly title: "Felt";
+    readonly hostnames: readonly ["felt.com"];
+    readonly width: 720;
+    readonly height: 500;
+    readonly doesResize: true;
+    readonly embedOnPaste: true;
+    readonly toEmbedUrl: (url: string) => string | undefined;
+    readonly fromEmbedUrl: (url: string) => string | undefined;
+}, {
+    readonly type: "spotify";
+    readonly title: "Spotify";
+    readonly hostnames: readonly ["open.spotify.com"];
+    readonly width: 720;
+    readonly height: 500;
+    readonly minHeight: 500;
+    readonly overrideOutlineRadius: 12;
+    readonly doesResize: true;
+    readonly embedOnPaste: true;
+    readonly toEmbedUrl: (url: string) => string | undefined;
+    readonly fromEmbedUrl: (url: string) => string | undefined;
+}, {
+    readonly type: "vimeo";
+    readonly title: "Vimeo";
+    readonly hostnames: readonly ["vimeo.com", "player.vimeo.com"];
+    readonly width: 640;
+    readonly height: 360;
+    readonly doesResize: true;
+    readonly isAspectRatioLocked: true;
+    readonly embedOnPaste: true;
+    readonly sizeToContentAspectRatio: true;
+    readonly toEmbedUrl: (url: string) => string | undefined;
+    readonly fromEmbedUrl: (url: string) => string | undefined;
+}, {
+    readonly type: "observable";
+    readonly title: "Observable";
+    readonly hostnames: readonly ["observablehq.com"];
+    readonly width: 720;
+    readonly height: 500;
+    readonly doesResize: true;
+    readonly isAspectRatioLocked: false;
+    readonly backgroundColor: "#fff";
+    readonly embedOnPaste: true;
+    readonly toEmbedUrl: (url: string) => string | undefined;
+    readonly fromEmbedUrl: (url: string) => string | undefined;
+}, {
+    readonly type: "desmos";
+    readonly title: "Desmos";
+    readonly hostnames: readonly ["desmos.com"];
+    readonly width: 700;
+    readonly height: 450;
+    readonly doesResize: true;
+    readonly embedOnPaste: true;
+    readonly toEmbedUrl: (url: string) => string | undefined;
+    readonly fromEmbedUrl: (url: string) => string | undefined;
+}];
+/**
+ * Permissions with note inline from
+ * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/iframe#attr-sandbox
+ *
+ * @public
+ */
+declare const embedShapePermissionDefaults: {
+    readonly 'allow-downloads-without-user-activation': false;
+    readonly 'allow-downloads': false;
+    readonly 'allow-modals': false;
+    readonly 'allow-orientation-lock': false;
+    readonly 'allow-pointer-lock': false;
+    readonly 'allow-popups': true;
+    readonly 'allow-popups-to-escape-sandbox': false;
+    readonly 'allow-presentation': false;
+    readonly 'allow-storage-access-by-user-activation': false;
+    readonly 'allow-top-navigation': false;
+    readonly 'allow-top-navigation-by-user-activation': false;
+    readonly 'allow-scripts': true;
+    readonly 'allow-same-origin': true;
+    readonly 'allow-forms': true;
+};
+/** @public */
+type TLEmbedShapePermissions = {
+    [K in keyof typeof embedShapePermissionDefaults]?: boolean;
+};
+/**
+ * Overrides for unknown/arbitrary embeds that aren't in the curated embed definitions list.
+ * These restrict the most dangerous sandbox permissions to mitigate:
+ * - Same-origin sandbox escape (allow-scripts + allow-same-origin lets the iframe remove its own sandbox)
+ * - Phishing via embedded forms
+ * - Popup-based social engineering
+ *
+ * @public
+ */
+declare const unknownEmbedShapePermissionOverrides: TLEmbedShapePermissions;
+/**
+ * Configuration for the default Google Maps embed. Provide an `apiKey` through
+ * {@link EmbedShapeUtil}'s `embedConfig` option to render Google Maps embeds.
+ *
+ * @public
+ */
+interface GoogleMapsEmbedConfig {
+    readonly apiKey?: string;
+}
+/**
+ * Per-embed configuration for the default embed definitions, keyed by embed type.
+ * Passed to an embed definition's `toEmbedUrl` when building its embed URL.
+ *
+ * @public
+ */
+interface DefaultEmbedConfig {
+    readonly google_maps?: GoogleMapsEmbedConfig;
+}
+/** @public */
+interface EmbedDefinition<Config = never> {
+    readonly type: string;
+    readonly title: string;
+    readonly hostnames: readonly string[];
+    readonly minWidth?: number;
+    readonly minHeight?: number;
+    readonly width: number;
+    readonly height: number;
+    readonly doesResize: boolean;
+    readonly isAspectRatioLocked?: boolean;
+    readonly overridePermissions?: TLEmbedShapePermissions;
+    readonly instructionLink?: string;
+    readonly backgroundColor?: string;
+    readonly embedOnPaste?: boolean;
+    readonly canEditWhileLocked?: boolean;
+    readonly overrideOutlineRadius?: number;
+    /**
+     * When true, the embed shape corrects its size after creation to match the real aspect ratio of
+     * its content, so fixed-aspect media (like video) isn't letterboxed inside the default box. The
+     * dimensions are resolved from the URL's OpenGraph metadata via the editor's url asset handler
+     * (the same "unfurl" path used for bookmarks), so it degrades gracefully when no metadata is
+     * available.
+     */
+    readonly sizeToContentAspectRatio?: boolean;
+    readonly toEmbedUrl: (url: string, config?: Config) => string | undefined;
+    readonly fromEmbedUrl: (url: string) => string | undefined;
+}
+/** @public */
+interface CustomEmbedDefinition<Config = never> extends EmbedDefinition<Config> {
+    readonly icon: string;
+}
+/** @public */
+type TLEmbedDefinition = EmbedDefinition<any> | CustomEmbedDefinition<any>;
+/** @public */
+type DefaultEmbedDefinitionType = (typeof DEFAULT_EMBED_DEFINITIONS)[number]['type'];
 
 /** @public */
 type AlertSeverity = 'success' | 'info' | 'warning' | 'error';
@@ -3846,6 +3814,43 @@ declare function getColorStyleItems(colors: TLThemeColors): StyleValuesForUi<str
 declare function getFontStyleItems(theme: TLTheme): StyleValuesForUi<string>;
 
 /** @public */
+interface TLEditorAssetUrls {
+    fonts?: {
+        tldraw_mono?: string;
+        tldraw_mono_italic?: string;
+        tldraw_mono_bold?: string;
+        tldraw_mono_italic_bold?: string;
+        tldraw_serif?: string;
+        tldraw_serif_italic?: string;
+        tldraw_serif_bold?: string;
+        tldraw_serif_italic_bold?: string;
+        tldraw_sans?: string;
+        tldraw_sans_italic?: string;
+        tldraw_sans_bold?: string;
+        tldraw_sans_italic_bold?: string;
+        tldraw_draw?: string;
+        tldraw_draw_italic?: string;
+        tldraw_draw_bold?: string;
+        tldraw_draw_italic_bold?: string;
+        [key: string]: string | undefined;
+    };
+}
+/** @public */
+declare let defaultEditorAssetUrls: TLEditorAssetUrls;
+/** @internal */
+declare function setDefaultEditorAssetUrls(assetUrls: TLEditorAssetUrls): void;
+
+/** @public */
+interface TLUiAssetUrls extends TLEditorAssetUrls {
+    icons: Record<TLUiIconType | Exclude<string, TLUiIconType>, string>;
+    embedIcons: Partial<Record<(typeof DEFAULT_EMBED_DEFINITIONS)[number]["type"], string>>;
+}
+/** @public */
+type TLUiAssetUrlOverrides = RecursivePartial<TLUiAssetUrls>;
+/** @internal */
+declare function setDefaultUiAssetUrls(urls: TLUiAssetUrls): void;
+
+/** @public */
 interface TLUiActionsMenuProps {
     children?: ReactNode;
 }
@@ -6036,5 +6041,5 @@ declare function serializeTldrawJsonBlob(editor: Editor): Promise<Blob>;
 /** @internal */
 declare function parseAndLoadDocument(editor: Editor, document: string, msg: (id: TLUiTranslationKey | Exclude<string, TLUiTranslationKey>) => string, addToast: TLUiToastsContextType['addToast'], onV1FileLoad?: () => void, forceDarkMode?: boolean): Promise<void>;
 
-export { ASPECT_RATIO_OPTIONS, ASPECT_RATIO_TO_VALUE, AccessibilityMenu, AlignMenuItems, ArrangeMenuSubmenu, ArrowBindingHintOverlayUtil, ArrowBindingUtil, ArrowDownToolbarItem, ArrowHintOverlayUtil, ArrowLeftToolbarItem, ArrowRightToolbarItem, ArrowShapeTool, ArrowShapeUtil, ArrowToolbarItem, ArrowUpToolbarItem, AssetToolbarItem, AssetUrlsProvider, BookmarkAssetUtil, BookmarkShapeUtil, BreakPointProvider, BrushOverlayUtil, CenteredTopPanelContainer, CheckBoxToolbarItem, ClipboardMenuGroup, CloudToolbarItem, CollaboratorBrushOverlayUtil, CollaboratorCursorOverlayUtil, CollaboratorHintOverlayUtil, CollaboratorScribbleOverlayUtil, CollaboratorShapeIndicatorOverlayUtil, ColorSchemeMenu, CommentToolbarItem, DefaultContextMenu as ContextMenu, ConversionsMenuGroup, ConvertToBookmarkMenuItem, ConvertToEmbedMenuItem, CopyAsMenuGroup, CopyMenuItem, CursorChatItem, CutMenuItem, DEFAULT_EMBED_DEFINITIONS, DEFAULT_MAX_ASSET_SIZE, DEFAULT_MAX_IMAGE_DIMENSION, DebugFlags, DefaultA11yAnnouncer, DefaultActionsMenu, DefaultActionsMenuContent, DefaultContextMenu, DefaultContextMenuContent, DefaultDebugMenu, DefaultDebugMenuContent, DefaultDialogs, DefaultFollowingIndicator, DefaultFontFaces, DefaultHelpMenu, DefaultHelpMenuContent, DefaultHelperButtons, DefaultHelperButtonsContent, DefaultImageToolbar, DefaultImageToolbarContent, DefaultKeyboardShortcutsDialog, DefaultKeyboardShortcutsDialogContent, DefaultMainMenu, DefaultMainMenuContent, DefaultMenuPanel, DefaultMinimap, DefaultNavigationPanel, DefaultNoteShapeAttribution, DefaultPageMenu, DefaultPeopleMenu, DefaultPeopleMenuAvatar, DefaultPeopleMenuContent, DefaultPeopleMenuFacePile, DefaultPeopleMenuItem, DefaultQuickActions, DefaultQuickActionsContent, DefaultRichTextToolbar, DefaultRichTextToolbarContent, DefaultSharePanel, DefaultStylePanel, DefaultStylePanelContent, DefaultToasts, DefaultToolbar, DefaultToolbarContent, DefaultUserPresenceEditor, DefaultVideoToolbar, DefaultVideoToolbarContent, DefaultZoomMenu, DefaultZoomMenuContent, DeleteMenuItem, DiamondToolbarItem, DistributeMenuItems, DrawShapeTool, DrawShapeUtil, DrawToolbarItem, DuplicateMenuItem, EditLinkMenuItem, EditMenuSubmenu, EditSubmenu, EllipseToolbarItem, EmbedShapeUtil, EraserTool, EraserToolbarItem, ExampleDialog, ExportAsMenuGroup, ExportFileContentSubMenu, ExtrasGroup, FeatureFlags, FitFrameToContentMenuItem, FrameShapeTool, FrameShapeUtil, FrameToolbarItem, GeoShapeTool, GeoShapeUtil, GroupMenuItem, GroupOrUngroupMenuItem, HandTool, HandToolbarItem, HeartToolbarItem, HexagonToolbarItem, HighlightShapeTool, HighlightShapeUtil, HighlightToolbarItem, ImageAssetUtil, ImageShapeUtil, InputModeMenu, KeyboardShiftEnterTweakExtension, KeyboardShortcutsMenuItem, LanguageMenu, LaserTool, LaserToolbarItem, LineShapeTool, LineShapeUtil, LineToolbarItem, LockGroup, MiscMenuGroup, MobileStylePanel, MoveToPageMenu, NoteShapeTool, NoteShapeUtil, NoteToolbarItem, OfflineIndicator, OvalToolbarItem, OverflowingToolbar, PORTRAIT_BREAKPOINT, PageItemInput, PageItemSubmenu, PasteMenuItem, PathBuilder, PathBuilderGeometry2d, DefaultPeopleMenu as PeopleMenu, PlainTextArea, PlainTextLabel, PreferencesGroup, PrintItem, RTL_LANGUAGES, RectangleToolbarItem, RemoveFrameMenuItem, ReorderMenuItems, ReorderMenuSubmenu, RhombusToolbarItem, RichTextArea, RichTextLabel, RichTextSVG, RotateCWMenuItem, ScribbleOverlayUtil, SelectAllMenuItem, SelectTool, SelectToolbarItem, SelectionForegroundOverlayUtil, ShapeHandleOverlayUtil, ShapeIndicatorOverlayUtil, SnapIndicatorOverlayUtil, Spinner, StackMenuItems, StarToolbarItem, StylePanelArrowKindPicker, StylePanelArrowheadPicker, StylePanelButtonPicker, StylePanelButtonPickerInline, StylePanelColorPicker, StylePanelContextProvider, StylePanelDashPicker, StylePanelDoubleDropdownPicker, StylePanelDoubleDropdownPickerInline, StylePanelDropdownPicker, StylePanelDropdownPickerInline, StylePanelFillPicker, StylePanelFontPicker, StylePanelGeoShapePicker, StylePanelLabelAlignPicker, StylePanelOpacityPicker, StylePanelSection, StylePanelSizePicker, StylePanelSplinePicker, StylePanelSubheading, StylePanelTextAlignPicker, TLDRAW_FILE_EXTENSION, TLV1AlignStyle, TLV1AssetType, TLV1ColorStyle, TLV1DashStyle, TLV1Decoration, TLV1FontStyle, TLV1ShapeType, TLV1SizeStyle, TextShapeTool, TextShapeUtil, TextToolbarItem, Tldraw, TldrawImage, TldrawUi, TldrawUiA11yProvider, TldrawUiButton, TldrawUiButtonCheck, TldrawUiButtonIcon, TldrawUiButtonLabel, TldrawUiColumn, TldrawUiComponentsProvider, TldrawUiContextProvider, TldrawUiContextualToolbar, TldrawUiDialogBody, TldrawUiDialogCloseButton, TldrawUiDialogFooter, TldrawUiDialogHeader, TldrawUiDialogTitle, TldrawUiDialogsProvider, TldrawUiDropdownMenuCheckboxItem, TldrawUiDropdownMenuContent, TldrawUiDropdownMenuGroup, TldrawUiDropdownMenuIndicator, TldrawUiDropdownMenuItem, TldrawUiDropdownMenuRoot, TldrawUiDropdownMenuSub, TldrawUiDropdownMenuSubContent, TldrawUiDropdownMenuSubTrigger, TldrawUiDropdownMenuTrigger, TldrawUiEventsProvider, TldrawUiGrid, TldrawUiIcon, TldrawUiInFrontOfTheCanvas, TldrawUiInput, TldrawUiKbd, TldrawUiMenuActionCheckboxItem, TldrawUiMenuActionItem, TldrawUiMenuCheckboxItem, TldrawUiMenuContextProvider, TldrawUiMenuGroup, TldrawUiMenuItem, TldrawUiMenuSubmenu, TldrawUiMenuToolItem, TldrawUiOrientationProvider, TldrawUiPopover, TldrawUiPopoverContent, TldrawUiPopoverTrigger, TldrawUiRow, TldrawUiSelect, TldrawUiSelectContent, TldrawUiSelectItem, TldrawUiSelectTrigger, TldrawUiSelectValue, TldrawUiSlider, TldrawUiToastsProvider, TldrawUiToolbar, TldrawUiToolbarButton, TldrawUiToolbarToggleGroup, TldrawUiToolbarToggleItem, TldrawUiTooltip, TldrawUiTooltipProvider, TldrawUiTranslationProvider, ToggleAutoSizeMenuItem, ToggleDebugModeItem, ToggleDynamicSizeModeItem, ToggleEdgeScrollingItem, ToggleEnhancedA11yModeItem, ToggleFocusModeItem, ToggleGridItem, ToggleInvertZoomItem, ToggleKeyboardShortcutsItem, ToggleLockMenuItem, TogglePasteAtCursorItem, ToggleReduceMotionItem, ToggleSnapModeItem, ToggleToolLockItem, ToggleToolLockedButton, ToggleTransparentBgMenuItem, ToggleWrapModeItem, ToolbarItem, TrapezoidToolbarItem, TriangleToolbarItem, UndoRedoGroup, UngroupMenuItem, UnlockAllMenuItem, VideoAssetUtil, VideoShapeUtil, ViewSubmenu, WrapSelectionExtension, XBoxToolbarItem, ZoomBrushOverlayUtil, ZoomOrRotateMenuItem, ZoomTo100MenuItem, ZoomToFitMenuItem, ZoomToSelectionMenuItem, ZoomTool, allDefaultFontFaces, buildFromV1Document, centerSelectionAroundPoint, clearArrowTargetState, containBoxSize, copyAs, createBookmarkFromUrl, createEmptyBookmarkShape, createShapesForAssets, defaultAddFontsFromNode, defaultAssetUtils, defaultBindingUtils, defaultEditorAssetUrls, defaultGeoTypeDefinitions, defaultHandleExternalEmbedContent, defaultHandleExternalExcalidrawContent, defaultHandleExternalFileAsset, defaultHandleExternalFileContent, defaultHandleExternalFileReplaceContent, defaultHandleExternalSvgTextContent, defaultHandleExternalTextContent, defaultHandleExternalTldrawContent, defaultHandleExternalUrlAsset, defaultHandleExternalUrlContent, defaultOverlayUtils, defaultShapeTools, defaultShapeUtils, defaultTools, defaultWrappingPairs, downloadFile, downsizeImage, embedShapePermissionDefaults, exportAs, fitFrameToContent, getArrowBindings, getArrowInfo, getArrowTargetState, getArrowTerminalsInArrowSpace, getAssetInfo, getColorStyleItems, getCropBox, getDefaultCrop, getDisplayValues, getEmbedInfo, getFontFamily, getFontStyleItems, getGeoTypeDefinition, getHitShapeOnCanvasPointerDown, getPointsFromDrawSegment, getPointsFromDrawSegments, getStroke, getStrokeOutlinePoints, getStrokePoints, getSvgPathFromStrokePoints, getTipTapDefaultExtensions, getUncroppedSize, handleNativeOrMenuCopy, hideAllTooltips, iconTypes, notifyIfFileNotAllowed, onDragFromToolbarToCreateShape, parseAndLoadDocument, parseTldrawJsonFile, preloadFont, putExcalidrawContent, registerDefaultExternalContentHandlers, registerDefaultSideEffects, removeFrame, renderHtmlFromRichText, renderHtmlFromRichTextForMeasurement, renderHtmlFromRichTextWithExtensions, renderPlaintextFromRichText, renderRichTextFromHTML, sanitizeSvg, serializeTldrawJson, serializeTldrawJsonBlob, setDefaultEditorAssetUrls, setDefaultUiAssetUrls, startEditingShapeWithRichText, tipTapDefaultExtensions, truncateStringWithEllipsis, unknownEmbedShapePermissionOverrides, unwrapLabel, updateArrowTargetState, useA11y, useActions, useAssetUrls, useBreakpoint, useCanApplySelectionAction, useCanRedo, useCanUndo, useCollaborationStatus, useCopyAs, useCurrentTranslation, useDefaultHelpers, useDialogs, useDirection, useEditablePlainText, useEditableRichText, useExportAs, useImageOrVideoAsset, useIsToolSelected, useKeyboardShortcuts, useLocalStorageState, useMaybeCurrentTranslation, useMenuClipboardEvents, useMenuIsOpen, useNativeClipboardEvents, usePrefersReducedMotion, useReadonly, useRelevantStyles, useSelectedShapesAnnouncer, useShowCollaborationUi, useStylePanelContext, useTldrawUiComponents, useTldrawUiOrientation, useToasts, useTools, useTranslation, useUiEvents, useUnlockedSelectedShapesCount };
+export { ASPECT_RATIO_OPTIONS, ASPECT_RATIO_TO_VALUE, AccessibilityMenu, AlignMenuItems, ArrangeMenuSubmenu, ArrowBindingHintOverlayUtil, ArrowBindingUtil, ArrowDownToolbarItem, ArrowHintOverlayUtil, ArrowLeftToolbarItem, ArrowRightToolbarItem, ArrowShapeTool, ArrowShapeUtil, ArrowToolbarItem, ArrowUpToolbarItem, AssetToolbarItem, AssetUrlsProvider, BookmarkAssetUtil, BookmarkShapeUtil, BreakPointProvider, BrushOverlayUtil, CenteredTopPanelContainer, CheckBoxToolbarItem, ClipboardMenuGroup, CloudToolbarItem, CollaboratorBrushOverlayUtil, CollaboratorCursorOverlayUtil, CollaboratorHintOverlayUtil, CollaboratorScribbleOverlayUtil, CollaboratorShapeIndicatorOverlayUtil, ColorSchemeMenu, CommentToolbarItem, DefaultContextMenu as ContextMenu, ConversionsMenuGroup, ConvertToBookmarkMenuItem, ConvertToEmbedMenuItem, CopyAsMenuGroup, CopyMenuItem, CursorChatItem, CutMenuItem, DEFAULT_EMBED_DEFINITIONS, DEFAULT_MAX_ASSET_SIZE, DEFAULT_MAX_IMAGE_DIMENSION, DebugFlags, DefaultA11yAnnouncer, DefaultActionsMenu, DefaultActionsMenuContent, DefaultContextMenu, DefaultContextMenuContent, DefaultDebugMenu, DefaultDebugMenuContent, DefaultDialogs, DefaultFollowingIndicator, DefaultFontFaces, DefaultHelpMenu, DefaultHelpMenuContent, DefaultHelperButtons, DefaultHelperButtonsContent, DefaultImageToolbar, DefaultImageToolbarContent, DefaultKeyboardShortcutsDialog, DefaultKeyboardShortcutsDialogContent, DefaultMainMenu, DefaultMainMenuContent, DefaultMenuPanel, DefaultMinimap, DefaultNavigationPanel, DefaultNoteShapeAttribution, DefaultPageMenu, DefaultPeopleMenu, DefaultPeopleMenuAvatar, DefaultPeopleMenuContent, DefaultPeopleMenuFacePile, DefaultPeopleMenuItem, DefaultQuickActions, DefaultQuickActionsContent, DefaultRichTextToolbar, DefaultRichTextToolbarContent, DefaultSharePanel, DefaultStylePanel, DefaultStylePanelContent, DefaultToasts, DefaultToolbar, DefaultToolbarContent, DefaultUserPresenceEditor, DefaultVideoToolbar, DefaultVideoToolbarContent, DefaultZoomMenu, DefaultZoomMenuContent, DeleteMenuItem, DiamondToolbarItem, DistributeMenuItems, DrawShapeTool, DrawShapeUtil, DrawToolbarItem, DuplicateMenuItem, EditLinkMenuItem, EditMenuSubmenu, EditSubmenu, EllipseToolbarItem, EmbedShapeUtil, EraserTool, EraserToolbarItem, ExampleDialog, ExportAsMenuGroup, ExportFileContentSubMenu, ExtrasGroup, FeatureFlags, FitFrameToContentMenuItem, FrameShapeTool, FrameShapeUtil, FrameToolbarItem, GeoShapeTool, GeoShapeUtil, GroupMenuItem, GroupOrUngroupMenuItem, HandTool, HandToolbarItem, HeartToolbarItem, HexagonToolbarItem, HighlightShapeTool, HighlightShapeUtil, HighlightToolbarItem, ImageAssetUtil, ImageShapeUtil, InputModeMenu, KeyboardShiftEnterTweakExtension, KeyboardShortcutsMenuItem, LanguageMenu, LaserTool, LaserToolbarItem, LineShapeTool, LineShapeUtil, LineToolbarItem, LockGroup, MiscMenuGroup, MobileStylePanel, MoveToPageMenu, NoteShapeTool, NoteShapeUtil, NoteToolbarItem, OfflineIndicator, OvalToolbarItem, OverflowingToolbar, PORTRAIT_BREAKPOINT, PageItemInput, PageItemSubmenu, PasteMenuItem, PathBuilder, PathBuilderGeometry2d, DefaultPeopleMenu as PeopleMenu, PlainTextArea, PlainTextLabel, PreferencesGroup, PrintItem, RTL_LANGUAGES, RectangleToolbarItem, RemoveFrameMenuItem, ReorderMenuItems, ReorderMenuSubmenu, RhombusToolbarItem, RichTextArea, RichTextLabel, RichTextSVG, RotateCWMenuItem, ScribbleOverlayUtil, SelectAllMenuItem, SelectTool, SelectToolbarItem, SelectionForegroundOverlayUtil, ShapeHandleOverlayUtil, ShapeIndicatorOverlayUtil, SnapIndicatorOverlayUtil, Spinner, StackMenuItems, StarToolbarItem, StylePanelArrowKindPicker, StylePanelArrowheadPicker, StylePanelButtonPicker, StylePanelButtonPickerInline, StylePanelColorPicker, StylePanelContextProvider, StylePanelDashPicker, StylePanelDoubleDropdownPicker, StylePanelDoubleDropdownPickerInline, StylePanelDropdownPicker, StylePanelDropdownPickerInline, StylePanelFillPicker, StylePanelFontPicker, StylePanelGeoShapePicker, StylePanelLabelAlignPicker, StylePanelOpacityPicker, StylePanelSection, StylePanelSizePicker, StylePanelSplinePicker, StylePanelSubheading, StylePanelTextAlignPicker, TLDRAW_FILE_EXTENSION, TLV1AlignStyle, TLV1AssetType, TLV1ColorStyle, TLV1DashStyle, TLV1Decoration, TLV1FontStyle, TLV1ShapeType, TLV1SizeStyle, TextShapeTool, TextShapeUtil, TextToolbarItem, Tldraw, TldrawImage, TldrawUi, TldrawUiA11yProvider, TldrawUiButton, TldrawUiButtonCheck, TldrawUiButtonIcon, TldrawUiButtonLabel, TldrawUiColumn, TldrawUiComponentsProvider, TldrawUiContextProvider, TldrawUiContextualToolbar, TldrawUiDialogBody, TldrawUiDialogCloseButton, TldrawUiDialogFooter, TldrawUiDialogHeader, TldrawUiDialogTitle, TldrawUiDialogsProvider, TldrawUiDropdownMenuCheckboxItem, TldrawUiDropdownMenuContent, TldrawUiDropdownMenuGroup, TldrawUiDropdownMenuIndicator, TldrawUiDropdownMenuItem, TldrawUiDropdownMenuRoot, TldrawUiDropdownMenuSub, TldrawUiDropdownMenuSubContent, TldrawUiDropdownMenuSubTrigger, TldrawUiDropdownMenuTrigger, TldrawUiEventsProvider, TldrawUiGrid, TldrawUiIcon, TldrawUiInFrontOfTheCanvas, TldrawUiInput, TldrawUiKbd, TldrawUiMenuActionCheckboxItem, TldrawUiMenuActionItem, TldrawUiMenuCheckboxItem, TldrawUiMenuContextProvider, TldrawUiMenuGroup, TldrawUiMenuItem, TldrawUiMenuSubmenu, TldrawUiMenuToolItem, TldrawUiOrientationProvider, TldrawUiPopover, TldrawUiPopoverContent, TldrawUiPopoverTrigger, TldrawUiRow, TldrawUiSelect, TldrawUiSelectContent, TldrawUiSelectItem, TldrawUiSelectTrigger, TldrawUiSelectValue, TldrawUiSlider, TldrawUiToastsProvider, TldrawUiToolbar, TldrawUiToolbarButton, TldrawUiToolbarToggleGroup, TldrawUiToolbarToggleItem, TldrawUiTooltip, TldrawUiTooltipProvider, TldrawUiTranslationProvider, ToggleAutoSizeMenuItem, ToggleDebugModeItem, ToggleDynamicSizeModeItem, ToggleEdgeScrollingItem, ToggleEnhancedA11yModeItem, ToggleFocusModeItem, ToggleGridItem, ToggleInvertZoomItem, ToggleKeyboardShortcutsItem, ToggleLockMenuItem, TogglePasteAtCursorItem, ToggleReduceMotionItem, ToggleSnapModeItem, ToggleToolLockItem, ToggleToolLockedButton, ToggleTransparentBgMenuItem, ToggleWrapModeItem, ToolbarItem, TrapezoidToolbarItem, TriangleToolbarItem, UndoRedoGroup, UngroupMenuItem, UnlockAllMenuItem, VideoAssetUtil, VideoShapeUtil, ViewSubmenu, WrapSelectionExtension, XBoxToolbarItem, ZoomBrushOverlayUtil, ZoomOrRotateMenuItem, ZoomTo100MenuItem, ZoomToFitMenuItem, ZoomToSelectionMenuItem, ZoomTool, allDefaultFontFaces, buildFromV1Document, centerSelectionAroundPoint, clearArrowTargetState, containBoxSize, copyAs, createBookmarkFromUrl, createEmptyBookmarkShape, createShapesForAssets, defaultAddFontsFromNode, defaultAssetUtils, defaultBindingUtils, defaultEditorAssetUrls, defaultGeoTypeDefinitions, defaultHandleExternalEmbedContent, defaultHandleExternalExcalidrawContent, defaultHandleExternalFileAsset, defaultHandleExternalFileContent, defaultHandleExternalFileReplaceContent, defaultHandleExternalSvgTextContent, defaultHandleExternalTextContent, defaultHandleExternalTldrawContent, defaultHandleExternalUrlAsset, defaultHandleExternalUrlContent, defaultOverlayUtils, defaultShapeTools, defaultShapeUtils, defaultTools, defaultWrappingPairs, downloadFile, downsizeImage, embedShapePermissionDefaults, exportAs, fitFrameToContent, getArrowBindings, getArrowInfo, getArrowTargetState, getArrowTerminalsInArrowSpace, getAssetInfo, getColorStyleItems, getCropBox, getDefaultCrop, getDisplayValues, getEmbedInfo, getFontFamily, getFontStyleItems, getGeoTypeDefinition, getHitShapeOnCanvasPointerDown, getPointsFromDrawSegment, getPointsFromDrawSegments, getStroke, getStrokeOutlinePoints, getStrokePoints, getSvgPathFromStrokePoints, getTipTapDefaultExtensions, getUncroppedSize, handleNativeOrMenuCopy, hideAllTooltips, iconTypes, notifyIfFileNotAllowed, onDragFromToolbarToCreateShape, parseAndLoadDocument, parseTldrawJsonFile, preloadFont, putExcalidrawContent, registerDefaultExternalContentHandlers, registerDefaultSideEffects, registerLocale, removeFrame, renderHtmlFromRichText, renderHtmlFromRichTextForMeasurement, renderHtmlFromRichTextWithExtensions, renderPlaintextFromRichText, renderRichTextFromHTML, sanitizeSvg, serializeTldrawJson, serializeTldrawJsonBlob, setDefaultEditorAssetUrls, setDefaultUiAssetUrls, startEditingShapeWithRichText, tipTapDefaultExtensions, truncateStringWithEllipsis, unknownEmbedShapePermissionOverrides, unwrapLabel, updateArrowTargetState, useA11y, useActions, useAssetUrls, useBreakpoint, useCanApplySelectionAction, useCanRedo, useCanUndo, useCollaborationStatus, useCopyAs, useCurrentTranslation, useDefaultHelpers, useDialogs, useDirection, useEditablePlainText, useEditableRichText, useExportAs, useImageOrVideoAsset, useIsToolSelected, useKeyboardShortcuts, useLocalStorageState, useMaybeCurrentTranslation, useMenuClipboardEvents, useMenuIsOpen, useNativeClipboardEvents, usePrefersReducedMotion, useReadonly, useRelevantStyles, useSelectedShapesAnnouncer, useShowCollaborationUi, useStylePanelContext, useTldrawUiComponents, useTldrawUiOrientation, useToasts, useTools, useTranslation, useUiEvents, useUnlockedSelectedShapesCount };
 export type { A11yPriority, A11yProviderProps, ASPECT_RATIO_OPTION, ActionsProviderProps, AlertSeverity, ArrowShapeOptions, ArrowShapeUtilDisplayValues, ArrowTargetState, AssetUrlsProviderProps, BasePathBuilderOpts, BookmarkShapeOptions, BookmarkShapeUtilDisplayValues, BoxWidthHeight, BreakPointProviderProps, BrushOverlayUtilDisplayValues, BrushOverlayUtilOptions, CenteredTopPanelContainerProps, CopyAsOptions, CropBoxOptions, CubicBezierToPathBuilderCommand, CustomDebugFlags, CustomEmbedDefinition, DashedPathBuilderOpts, DebugFlagsProps, DefaultEmbedConfig, DefaultEmbedDefinitionType, DefaultImageToolbarContentProps, DefaultPeopleMenuContentProps, DefaultPeopleMenuProps, DefaultRichTextToolbarContentProps, DefaultToolbarProps, DefaultVideoToolbarContentProps, DrawPathBuilderDOpts, DrawPathBuilderOpts, DrawShapeOptions, DrawShapeUtilDisplayValues, ElbowArrowBox, ElbowArrowBoxEdges, ElbowArrowBoxes, ElbowArrowEdge, ElbowArrowInfo, ElbowArrowInfoWithoutRoute, ElbowArrowMidpointHandle, ElbowArrowOptions, ElbowArrowRange, ElbowArrowRoute, ElbowArrowSide, ElbowArrowSideReason, ElbowArrowTargetBox, EmbedDefinition, EmbedShapeOptions, EmbedShapeUtilDisplayValues, EventsProviderProps, ExampleDialogProps, ExportAsOptions, FeatureFlagsProps, FrameShapeOptions, FrameShapeUtilDisplayValues, GeoShapeOptions, GeoShapeUtilDisplayValues, GeoTypeDefinition, GoogleMapsEmbedConfig, HighlightShapeOptions, HighlightShapeUtilDisplayValues, ImageShapeOptions, ImageShapeUtilDisplayValues, LineShapeOptions, LineShapeUtilDisplayValues, LineToPathBuilderCommand, MoveToPathBuilderCommand, NonePathBuilderOpts, NoteShapeOptions, NoteShapeUtilDisplayValues, OnDragFromToolbarToCreateShapesOpts, OverflowingToolbarProps, PageItemInputProps, PageItemSubmenuProps, PathBuilderCommand, PathBuilderCommandBase, PathBuilderCommandInfo, PathBuilderCommandOpts, PathBuilderLineOpts, PathBuilderOpts, PathBuilderToDOpts, DefaultPeopleMenuProps as PeopleMenuProps, PlainTextLabelProps, RichTextLabelProps, RichTextSVGProps, ShapeOptionsWithDisplayValues, SolidPathBuilderOpts, StrokeOptions, StrokePoint, StylePanelButtonPickerProps, StylePanelContext, StylePanelContextProviderProps, StylePanelDoubleDropdownPickerProps, StylePanelDropdownPickerProps, StylePanelSectionProps, StylePanelSubheadingProps, StyleValuesForUi, TLArcArrowInfo, TLArcInfo, TLArrowBindingHintOverlay, TLArrowBindings, TLArrowHintOverlay, TLArrowInfo, TLArrowPoint, TLBrushOverlay, TLCollaboratorBrushOverlay, TLCollaboratorCursorOverlay, TLCollaboratorHintOverlay, TLCollaboratorScribbleOverlay, TLCollaboratorShapeIndicatorOverlay, TLComponents, TLCopyType, TLDefaultExternalContentHandlerOpts, TLDefaultFont, TLDefaultFonts, TLEditorAssetUrls, TLElbowArrowInfo, TLEmbedDefinition, TLEmbedResult, TLEmbedShapePermissions, TLExternalContentProps, TLNoteShapeAttributionComponent, TLNoteShapeAttributionProps, TLScribbleOverlay, TLSelectionForegroundOverlay, TLShapeHandleOverlay, TLShapeIndicatorOverlay, TLSnapIndicatorOverlay, TLStraightArrowInfo, TLTypeFace, TLUiA11y, TLUiA11yContextType, TLUiActionItem, TLUiActionsContextType, TLUiActionsMenuProps, TLUiAssetUrlOverrides, TLUiAssetUrls, TLUiButtonCheckProps, TLUiButtonIconProps, TLUiButtonLabelProps, TLUiButtonProps, TLUiComponents, TLUiComponentsProviderProps, TLUiContextMenuProps, TLUiContextProviderProps, TLUiContextualToolbarProps, TLUiDebugMenuProps, TLUiDialog, TLUiDialogBodyProps, TLUiDialogFooterProps, TLUiDialogHeaderProps, TLUiDialogProps, TLUiDialogTitleProps, TLUiDialogsContextType, TLUiDialogsProviderProps, TLUiDropdownMenuCheckboxItemProps, TLUiDropdownMenuContentProps, TLUiDropdownMenuGroupProps, TLUiDropdownMenuItemProps, TLUiDropdownMenuRootProps, TLUiDropdownMenuSubContentProps, TLUiDropdownMenuSubProps, TLUiDropdownMenuSubTriggerProps, TLUiDropdownMenuTriggerProps, TLUiEventContextType, TLUiEventData, TLUiEventHandler, TLUiEventMap, TLUiEventSource, TLUiHelpMenuProps, TLUiHelperButtonsProps, TLUiIconJsx, TLUiIconProps, TLUiIconType, TLUiImageToolbarProps, TLUiInputProps, TLUiKbdProps, TLUiKeyboardShortcutsDialogProps, TLUiLayoutProps, TLUiMainMenuProps, TLUiMenuActionCheckboxItemProps, TLUiMenuActionItemProps, TLUiMenuCheckboxItemProps, TLUiMenuContextProviderProps, TLUiMenuContextType, TLUiMenuGroupProps, TLUiMenuItemProps, TLUiMenuSubmenuProps, TLUiMenuToolItemProps, TLUiOverrideHelpers, TLUiOverrides, TLUiPeopleMenuAvatarProps, TLUiPeopleMenuFacePileProps, TLUiPeopleMenuItemProps, TLUiPopoverContentProps, TLUiPopoverProps, TLUiPopoverTriggerProps, TLUiQuickActionsProps, TLUiRichTextToolbarProps, TLUiSelectContentProps, TLUiSelectItemProps, TLUiSelectProps, TLUiSelectTriggerProps, TLUiSelectValueProps, TLUiSliderProps, TLUiStylePanelProps, TLUiToast, TLUiToastAction, TLUiToastsContextType, TLUiToastsProviderProps, TLUiToolItem, TLUiToolbarButtonProps, TLUiToolbarProps, TLUiToolbarToggleGroupProps, TLUiToolbarToggleItemProps, TLUiToolsContextType, TLUiToolsProviderProps, TLUiTranslation, TLUiTranslationContextType, TLUiTranslationKey, TLUiTranslationProviderProps, TLUiVideoToolbarProps, TLUiZoomMenuProps, TLV1ArrowBinding, TLV1ArrowShape, TLV1Asset, TLV1BaseAsset, TLV1BaseBinding, TLV1BaseShape, TLV1Binding, TLV1Bounds, TLV1Document, TLV1DrawShape, TLV1EllipseShape, TLV1GroupShape, TLV1Handle, TLV1ImageAsset, TLV1ImageShape, TLV1Page, TLV1PageState, TLV1RectangleShape, TLV1Shape, TLV1ShapeStyles, TLV1StickyShape, TLV1TextShape, TLV1TriangleShape, TLV1VideoAsset, TLV1VideoShape, TLZoomBrushOverlay, TextAreaProps, TextShapeOptions, TextShapeUtilDisplayValues, TldrawBaseProps, TldrawFile, TldrawFileParseError, TldrawImageProps, TldrawProps, TldrawUiOrientationContext, TldrawUiOrientationProviderProps, TldrawUiProps, TldrawUiTooltipProps, TldrawUiTooltipProviderProps, ToggleToolLockedButtonProps, ToolbarItemProps, UpdateArrowTargetStateOpts, UseImageOrVideoAssetOptions, VideoShapeOptions, VideoShapeUtilDisplayValues, WrapSelectionOptions };

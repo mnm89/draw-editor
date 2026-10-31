@@ -1,13 +1,14 @@
 {
   "name": "@draw-editor/core",
-  "version": "0.0.1",
+  "version": "1.0.0",
   "type": "module",
   "files": [
     "index.js",
-    "index.js.map",
+    "fonts",
     "styles.css",
     "styles.css.d.ts",
-    "index.d.ts"
+    "index.d.ts",
+    "merged.svg"
   ],
   "exports": {
     ".": {

@@ -19,10 +19,22 @@ for (const name of readdirSync(publishDir)) {
   if (name.endsWith('.tgz')) rmSync(join(publishDir, name))
 }
 
-for (const file of ['index.js', 'index.js.map',"index.d.ts"]) {
-  cpSync(join(coreDir, 'dist', file), join(publishDir, file))
+for (const file of readdirSync(join(coreDir, 'dist'))) {
+    cpSync(join(coreDir, 'dist', file), join(publishDir, file))
 }
 cpSync(join(coreDir, 'styles.css'), join(publishDir, 'styles.css'))
+
+cpSync(
+  join(coreDir, 'src/lib/ui/assets/icon/merged.svg'),
+  join(publishDir, 'merged.svg')
+)
+
+cpSync(
+  join(coreDir, 'src/lib/utils/static-assets/fonts'),
+  join(publishDir, 'fonts'),
+  { recursive: true }
+)
+
 writeFileSync(join(publishDir, 'styles.css.d.ts'), 'export {}\n')
 
 const dependencies = {}
@@ -55,9 +67,9 @@ visit('@draw-editor/core')
 
 const manifest = {
   name: '@draw-editor/core',
-  version: '0.0.1',
+  version: '1.0.0',
   type: 'module',
-  files: ['index.js', 'index.js.map', 'styles.css', 'styles.css.d.ts',"index.d.ts"],
+  files: ['index.js', 'fonts', 'styles.css', 'styles.css.d.ts',"index.d.ts","merged.svg"],
   exports: {
     ".": {
       "types": "./index.d.ts",
