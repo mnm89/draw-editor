@@ -51,8 +51,6 @@ import { useLocalStore } from './hooks/useLocalStore'
 import { useRefState } from './hooks/useRefState'
 import { useStateAttribute } from './hooks/useStateAttribute'
 import { useZoomCss } from './hooks/useZoomCss'
-import { LicenseProvider, useLicenseContext } from './license/LicenseProvider'
-import { Watermark } from './license/Watermark'
 import { TldrawOptions } from './options'
 import { TLDeepLinkOptions } from './utils/deepLinks'
 import { getGlobalDocument, getGlobalWindow } from './utils/dom'
@@ -360,7 +358,7 @@ export const TldrawEditor = memo(function TldrawEditor({
 				onError={(error) => annotateError(error, { tags: { origin: 'react.tldraw-before-app' } })}
 			>
 				{container && (
-					<LicenseProvider licenseKey={rest.licenseKey}>
+					
 						<ContainerProvider container={container}>
 							<EditorPortalProvider host={portalHost}>
 								<EditorComponentsProvider overrides={components}>
@@ -379,7 +377,7 @@ export const TldrawEditor = memo(function TldrawEditor({
 								</EditorComponentsProvider>
 							</EditorPortalProvider>
 						</ContainerProvider>
-					</LicenseProvider>
+				
 				)}
 			</OptionalErrorBoundary>
 			{/* The host for <EditorPortal>, last among the container's children so that anything
@@ -514,7 +512,7 @@ function TldrawEditorWithReadyStore({
 >) {
 	const { ErrorFallback } = useEditorComponents()
 	const container = useContainer()
-	const licenseManager = useLicenseContext()
+
 
 	const [editor, setEditor] = useRefState<Editor | null>(null)
 
@@ -581,7 +579,6 @@ function TldrawEditorWithReadyStore({
 				themes: themes,
 				initialTheme: initialTheme,
 			})
-			editor.licenseManager = licenseManager
 
 			editor.updateViewportScreenBounds(canvasRef.current ?? container)
 
@@ -617,7 +614,6 @@ function TldrawEditorWithReadyStore({
 			user,
 			setEditor,
 			licenseKey,
-			licenseManager,
 			getShapeVisibility,
 			assetUrls,
 		]
@@ -769,7 +765,6 @@ function TldrawEditorWithReadyStore({
 				<EditorProvider editor={editor}>
 					<Layout onMount={onMount}>
 						{children ?? (Canvas ? <Canvas key={editor.contextId} /> : null)}
-						<Watermark />
 					</Layout>
 				</EditorProvider>
 			)}

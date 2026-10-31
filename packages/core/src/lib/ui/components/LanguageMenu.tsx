@@ -1,5 +1,6 @@
-import { LANGUAGES, useMaybeEditor, useValue } from '@draw-editor/editor'
+import { useMaybeEditor, useValue } from '@draw-editor/editor'
 import { useUiEvents } from '../context/events'
+import { getAvailableLocales } from '../hooks/useTranslation/translations'
 import { TldrawUiMenuCheckboxItem } from './primitives/menus/TldrawUiMenuCheckboxItem'
 import { TldrawUiMenuGroup } from './primitives/menus/TldrawUiMenuGroup'
 import { TldrawUiMenuSubmenu } from './primitives/menus/TldrawUiMenuSubmenu'
@@ -15,7 +16,7 @@ export function LanguageMenu() {
 	return (
 		<TldrawUiMenuSubmenu id="help menu language" label="menu.language">
 			<TldrawUiMenuGroup id="languages" className="tlui-language-menu">
-				{LANGUAGES.map(({ locale, label }) => (
+				{getAvailableLocales().map(({ locale, label }) => (
 					<TldrawUiMenuCheckboxItem
 						id={`language-${locale}`}
 						lang={locale}

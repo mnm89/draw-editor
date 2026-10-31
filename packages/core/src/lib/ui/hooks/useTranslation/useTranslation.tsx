@@ -58,7 +58,6 @@ export function TldrawUiTranslationProvider({
 	locale,
 	children,
 }: TLUiTranslationProviderProps) {
-	const getAssetUrl = useAssetUrls()
 
 	const [currentTranslation, setCurrentTranslation] = React.useState<TLUiTranslation>(() => ({
 		locale: 'en',
@@ -71,7 +70,7 @@ export function TldrawUiTranslationProvider({
 		let isCancelled = false
 
 		async function loadTranslation() {
-			const translation = await fetchTranslation(locale, getAssetUrl)
+			const translation = await fetchTranslation(locale)
 			if (isCancelled) return
 
 			const localeOverrides = overrides?.[locale]
@@ -87,7 +86,7 @@ export function TldrawUiTranslationProvider({
 		return () => {
 			isCancelled = true
 		}
-	}, [getAssetUrl, locale, overrides])
+	}, [ locale, overrides])
 
 	return (
 		<TranslationsContext.Provider value={currentTranslation}>

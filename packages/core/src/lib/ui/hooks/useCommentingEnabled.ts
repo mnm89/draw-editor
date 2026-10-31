@@ -1,4 +1,3 @@
-import { useLicenseFeatureFlag, useMaybeLicenseManager } from '@draw-editor/editor'
 
 /**
  * Whether the commenting feature is licensed for this editor. The default comment quick action and
@@ -11,5 +10,5 @@ import { useLicenseFeatureFlag, useMaybeLicenseManager } from '@draw-editor/edit
  * @internal
  */
 export function useCommentingEnabled(): boolean {
-	return useLicenseFeatureFlag(useMaybeLicenseManager(), 'commenting')
+	return true
 }

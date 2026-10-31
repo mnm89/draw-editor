@@ -132,10 +132,7 @@ export function _getDefaultTranslationLocale(locales: readonly string[]): TLLang
  * @public
  */
 const DEFAULT_LOCALE_REGIONS: { [locale: string]: TLLanguage['locale'] } = {
-	zh: 'zh-cn',
-	pt: 'pt-br',
-	ko: 'ko-kr',
-	hi: 'hi-in',
+
 }
 
 /**

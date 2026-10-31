@@ -9,8 +9,12 @@ import {
   type TLEditorSnapshot,
   type TLRecord,
   type TLStoreSnapshot,
+  registerLocale,
 } from "@draw-editor/core";
 import "@draw-editor/core/styles.css";
+
+import es from './es.json'
+registerLocale('es', { label: 'Español', messages: es })
 
 export const DRAWING_IMAGE_MIME_TYPES = [
   "image/jpeg",
@@ -29,12 +33,7 @@ export const MAX_DRAWING_DOCUMENT_BYTES = 2 * 1024 * 1024;
 const NO_VIDEOS: readonly string[] = [];
 
 const COMPONENTS: TLComponents = {
-  DebugMenu: null,
-  DebugPanel: null,
-  MainMenu: null,
-  Minimap: null,
-  HelperButtons: null,
-  PageMenu: null,
+
 };
 
 type DrawEditorProps = {
@@ -80,6 +79,7 @@ export function DrawEditor({
 
   return (
       <Tldraw
+        className={className}
         persistenceKey={persistenceKey}
         assets={assets}
         maxImageDimension={MAX_DRAWING_IMAGE_DIMENSION}

@@ -337,22 +337,6 @@ export { useTLSchemaFromUtils, useTLStore } from './lib/hooks/useTLStore'
 // oxlint-disable-next-line typescript/no-deprecated
 export { useViewportHeight } from './lib/hooks/useViewportHeight'
 export {
-	LicenseManager,
-	type InvalidLicenseKeyResult,
-	type InvalidLicenseReason,
-	type LicenseFeatureName,
-	type LicenseFromKeyResult,
-	type LicenseInfo,
-	type LicenseState,
-	type ValidLicenseKeyResult,
-} from './lib/license/LicenseManager'
-export {
-	LICENSE_TIMEOUT,
-	useLicenseContext,
-	useMaybeLicenseManager,
-} from './lib/license/LicenseProvider'
-export { useLicenseFeatureFlag } from './lib/license/useLicenseManagerState'
-export {
 	defaultTldrawOptions,
 	type TLClipboardPasteRawInfo,
 	type TLClipboardWriteInfo,

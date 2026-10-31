@@ -42,6 +42,7 @@ import { TLUiOverrideHelpers, useDefaultHelpers } from '../overrides'
 import { useA11y } from './a11y'
 import { useTldrawUiComponents } from './components'
 import { TLUiEventSource, useUiEvents } from './events'
+import { shapeIsOfType } from '../../../../../editor/src/lib/editor/Editor'
 
 /** @public */
 export interface TLUiActionItem<
@@ -380,7 +381,7 @@ export function ActionsProvider({ overrides, children }: ActionsProviderProps) {
 							.getSelectedShapes()
 							.filter(
 								(shape): shape is TLTextShape =>
-									editor.isShapeOfType(shape, 'text') && shape.props.autoSize === false
+									editor.isShapeOfType(shape, 'text') &&  shapeIsOfType(shape, 'text') && shape.props.autoSize === false
 							)
 						editor.updateShapes(
 							shapes.map((shape) => {
@@ -407,7 +408,7 @@ export function ActionsProvider({ overrides, children }: ActionsProviderProps) {
 						return
 					}
 					const shape = editor.getShape(ids[0])
-					if (!shape || !editor.isShapeOfType(shape, 'embed')) {
+					if (!shape || !editor.isShapeOfType(shape, 'embed') || !shapeIsOfType(shape, 'embed')) {
 						console.error(warnMsg)
 						return
 					}
@@ -454,13 +455,14 @@ export function ActionsProvider({ overrides, children }: ActionsProviderProps) {
 					const creationPromises: Promise<Result<any, any>>[] = []
 
 					for (const shape of shapes) {
-						if (!shape || !editor.isShapeOfType(shape, 'embed') || !shape.props.url) continue
+						if (!shape || !editor.isShapeOfType(shape, 'embed') || shapeIsOfType(shape, 'embed') && !shape.props.url) continue
 
 						const center = editor.getShapePageBounds(shape)?.center
 
 						if (!center) continue
 						editor.deleteShapes([shape.id])
 
+						if(!shapeIsOfType(shape, 'embed')) continue
 						creationPromises.push(
 							createBookmarkFromUrl(editor, { url: shape.props.url, center }).then((res) => {
 								if (!res.ok) {
@@ -490,7 +492,7 @@ export function ActionsProvider({ overrides, children }: ActionsProviderProps) {
 						const createList: TLShapePartial[] = []
 						const deleteList: TLShapeId[] = []
 						for (const shape of editor.getSelectedShapes()) {
-							if (!editor.isShapeOfType(shape, 'bookmark')) continue
+							if (!editor.isShapeOfType(shape, 'bookmark') || !shapeIsOfType(shape, 'bookmark')) continue
 
 							const { url } = shape.props
 
