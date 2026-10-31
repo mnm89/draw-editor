@@ -4,7 +4,8 @@
   "scripts": {
     "dev": "pnpm --filter @draw-editor/web dev",
     "build": "pnpm --filter @draw-editor/web build",
-    "typecheck": "pnpm -r typecheck"
+    "typecheck": "pnpm -r typecheck",
+    "pack:core": "node scripts/pack-core.mjs"
   },
   "packageManager": "pnpm@12.16.1"
 }

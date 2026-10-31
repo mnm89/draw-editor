@@ -1,0 +1,43 @@
+{
+  "name": "@draw-editor/core",
+  "version": "0.0.1",
+  "type": "module",
+  "files": [
+    "index.js",
+    "index.js.map",
+    "styles.css",
+    "styles.css.d.ts"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./styles.css": "./styles.css"
+  },
+  "sideEffects": [
+    "*.css"
+  ],
+  "peerDependencies": {
+    "react": "^18.2.0 || ^19.2.1",
+    "react-dom": "^18.2.0 || ^19.2.1"
+  },
+  "dependencies": {
+    "@tiptap/core": "^3.12.1",
+    "@tiptap/extension-code": "^3.12.1",
+    "@tiptap/extension-highlight": "^3.12.1",
+    "@tiptap/extension-list": "^3.12.1",
+    "@tiptap/extension-typography": "3.13.0",
+    "@tiptap/pm": "^3.12.1",
+    "@tiptap/react": "^3.12.1",
+    "@tiptap/starter-kit": "^3.12.1",
+    "classnames": "^2.5.1",
+    "eventemitter3": "^4.0.7",
+    "idb": "^7.1.1",
+    "is-plain-object": "^5.0.0",
+    "lodash.isequal": "^4.5.0",
+    "lodash.isequalwith": "^4.4.0",
+    "lodash.throttle": "^4.1.1",
+    "lodash.uniq": "^4.5.0",
+    "lz-string": "^1.5.0",
+    "radix-ui": "^1.4.2",
+    "rbush": "^3.0.1"
+  }
+}

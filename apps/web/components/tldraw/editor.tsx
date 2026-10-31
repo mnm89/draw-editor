@@ -79,9 +79,6 @@ export function DrawEditor({
   );
 
   return (
-    <div
-      className="relative h-full w-full min-h-0 overflow-hidden"
-    >
       <Tldraw
         persistenceKey={persistenceKey}
         assets={assets}
@@ -92,6 +89,5 @@ export function DrawEditor({
         onMount={handleMount}
         components={COMPONENTS}
       />
-    </div>
   );
 }
