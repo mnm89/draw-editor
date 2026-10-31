@@ -8,11 +8,23 @@ const publishDir = join(root, 'publish')
 const packagesDir = join(root, 'packages')
 const coreDir = join(packagesDir, 'core')
 
+const types = spawnSync('pnpm', ['build:types'], {
+  cwd: root,
+  stdio: 'inherit',
+})
+if (types.status !== 0) process.exit(types.status ?? 1)
+
 const build = spawnSync('pnpm', ['--filter', '@draw-editor/core', 'exec', 'tsup'], {
   cwd: root,
   stdio: 'inherit',
 })
 if (build.status !== 0) process.exit(build.status ?? 1)
+
+const assemble = spawnSync('node', ['scripts/assemble-types.mjs'], {
+  cwd: root,
+  stdio: 'inherit',
+})
+if (assemble.status !== 0) process.exit(assemble.status ?? 1)
 
 mkdirSync(publishDir, { recursive: true })
 for (const name of readdirSync(publishDir)) {
@@ -20,7 +32,7 @@ for (const name of readdirSync(publishDir)) {
 }
 
 for (const file of readdirSync(join(coreDir, 'dist'))) {
-    cpSync(join(coreDir, 'dist', file), join(publishDir, file))
+    cpSync(join(coreDir, 'dist', file), join(publishDir, file),{ recursive: true })
 }
 cpSync(join(coreDir, 'styles.css'), join(publishDir, 'styles.css'))
 
@@ -69,7 +81,7 @@ const manifest = {
   name: '@draw-editor/core',
   version: '1.0.0',
   type: 'module',
-  files: ['index.js', 'fonts', 'styles.css', 'styles.css.d.ts',"index.d.ts","merged.svg"],
+  files: ['index.js', 'index.d.ts', 'lib', 'types', 'fonts', 'styles.css', 'styles.css.d.ts', 'merged.svg'],
   exports: {
     ".": {
       "types": "./index.d.ts",

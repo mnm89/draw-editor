@@ -1,7 +1,7 @@
 import { EMPTY_ARRAY } from '@draw-editor/state'
 import { TLGroupShape, TLParentId, TLShape, TLShapeId } from '@draw-editor/tlschema'
 import { IndexKey, compact, getIndexAbove, getIndexBetween } from '@draw-editor/utils'
-import { Editor } from '../editor/Editor'
+import { Editor, shapeIsOfType } from '../editor/Editor'
 import { intersectPolygonPolygon } from '../primitives/intersect'
 
 /**
@@ -217,7 +217,7 @@ export function getDroppedShapesToNewParents(
 
 	for (const shape of shapes) {
 		const parent = editor.getShapeParent(shape)
-		if (parent && editor.isShapeOfType(parent, 'group')) {
+		if (parent && shapeIsOfType(parent, 'group')) {
 			if (!movingGroups.has(parent)) {
 				movingGroups.add(parent)
 			}

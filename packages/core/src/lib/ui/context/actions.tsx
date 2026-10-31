@@ -22,6 +22,7 @@ import {
 	fetch,
 	kickoutOccludedShapes,
 	openWindow,
+	shapeIsOfType,
 	useMaybeEditor,
 } from '@draw-editor/editor'
 import * as React from 'react'
@@ -42,7 +43,6 @@ import { TLUiOverrideHelpers, useDefaultHelpers } from '../overrides'
 import { useA11y } from './a11y'
 import { useTldrawUiComponents } from './components'
 import { TLUiEventSource, useUiEvents } from './events'
-import { shapeIsOfType } from '../../../../../editor/src/lib/editor/Editor'
 
 /** @public */
 export interface TLUiActionItem<

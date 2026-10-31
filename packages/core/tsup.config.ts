@@ -10,10 +10,9 @@ export default defineConfig({
   splitting: false,
   banner: { js: '"use client";' },
   // Inline every @draw-editor/* package. Leave real npm packages external.
+  // Declarations are emitted by tsc (see scripts/assemble-types.mjs), not tsup.
   noExternal: [/^@draw-editor\//],
-  dts: {
-    resolve: true,
-  },
+  dts: false,
   external: [
     "react",
     "react-dom",

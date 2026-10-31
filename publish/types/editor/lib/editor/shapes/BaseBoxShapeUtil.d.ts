@@ -1,0 +1,16 @@
+import { ExtractShapeByProps } from '../../../../tlschema/index';
+import { Geometry2d } from '../../primitives/geometry/Geometry2d';
+import { HandleSnapGeometry } from '../managers/SnapManager/HandleSnaps';
+import { ShapeUtil, TLResizeInfo } from './ShapeUtil';
+/** @public */
+export type TLBaseBoxShape = ExtractShapeByProps<{
+    w: number;
+    h: number;
+}>;
+/** @public */
+export declare abstract class BaseBoxShapeUtil<Shape extends TLBaseBoxShape> extends ShapeUtil<Shape> {
+    getGeometry(shape: Shape): Geometry2d;
+    onResize(shape: any, info: TLResizeInfo<any>): any;
+    getHandleSnapGeometry(shape: Shape): HandleSnapGeometry;
+    getInterpolatedProps(startShape: Shape, endShape: Shape, t: number): Shape['props'];
+}

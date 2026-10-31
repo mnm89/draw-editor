@@ -9,17 +9,10 @@
     "./styles.css": "./styles.css"
   },
   "scripts": {
+    "build:types": "tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@draw-editor/driver": "workspace:*",
-    "@draw-editor/editor": "workspace:*",
-    "@draw-editor/state": "workspace:*",
-    "@draw-editor/state-react": "workspace:*",
-    "@draw-editor/store": "workspace:*",
-    "@draw-editor/tlschema": "workspace:*",
-    "@draw-editor/utils": "workspace:*",
-    "@draw-editor/validate": "workspace:*",
     "@tiptap/core": "^3.12.1",
     "@tiptap/extension-code": "^3.12.1",
     "@tiptap/extension-highlight": "^3.12.1",
@@ -38,6 +31,14 @@
     "react-dom": "^18.2.0 || ^19.2.1"
   },
   "devDependencies": {
+    "@draw-editor/driver": "workspace:*",
+    "@draw-editor/editor": "workspace:*",
+    "@draw-editor/state": "workspace:*",
+    "@draw-editor/state-react": "workspace:*",
+    "@draw-editor/store": "workspace:*",
+    "@draw-editor/tlschema": "workspace:*",
+    "@draw-editor/utils": "workspace:*",
+    "@draw-editor/validate": "workspace:*",
     "@types/node": "^26.6.6",
     "@types/react": "^19.2.2",
     "@types/react-dom": "^19.2.2",

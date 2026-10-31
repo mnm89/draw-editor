@@ -106,6 +106,7 @@ export {
 } from './lib/editor/bindings/BindingUtil'
 export {
 	Editor,
+	shapeIsOfType,
 	type TLEditorOptions,
 	type TLEditorRunOptions,
 	type TLRenderingShape,

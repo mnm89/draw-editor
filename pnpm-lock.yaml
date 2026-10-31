@@ -196,30 +196,6 @@ importers:
 
   packages/core:
     dependencies:
-      '@draw-editor/driver':
-        specifier: workspace:*
-        version: link:../driver
-      '@draw-editor/editor':
-        specifier: workspace:*
-        version: link:../editor
-      '@draw-editor/state':
-        specifier: workspace:*
-        version: link:../state
-      '@draw-editor/state-react':
-        specifier: workspace:*
-        version: link:../state-react
-      '@draw-editor/store':
-        specifier: workspace:*
-        version: link:../store
-      '@draw-editor/tlschema':
-        specifier: workspace:*
-        version: link:../tlschema
-      '@draw-editor/utils':
-        specifier: workspace:*
-        version: link:../utils
-      '@draw-editor/validate':
-        specifier: workspace:*
-        version: link:../validate
       '@tiptap/core':
         specifier: ^3.12.1
         version: 3.32.1(@tiptap/pm@3.32.1)
@@ -263,6 +239,30 @@ importers:
         specifier: ^18.2.0 || ^19.2.1
         version: 19.3.1(react@19.3.1)
     devDependencies:
+      '@draw-editor/driver':
+        specifier: workspace:*
+        version: link:../driver
+      '@draw-editor/editor':
+        specifier: workspace:*
+        version: link:../editor
+      '@draw-editor/state':
+        specifier: workspace:*
+        version: link:../state
+      '@draw-editor/state-react':
+        specifier: workspace:*
+        version: link:../state-react
+      '@draw-editor/store':
+        specifier: workspace:*
+        version: link:../store
+      '@draw-editor/tlschema':
+        specifier: workspace:*
+        version: link:../tlschema
+      '@draw-editor/utils':
+        specifier: workspace:*
+        version: link:../utils
+      '@draw-editor/validate':
+        specifier: workspace:*
+        version: link:../validate
       '@types/node':
         specifier: ^26.6.6
         version: 26.6.6

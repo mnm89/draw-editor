@@ -1,0 +1,7 @@
+/** @public */
+export interface TLUiKbdProps {
+    children: string;
+    visibleOnMobileLayout?: boolean;
+}
+/** @public @react */
+export declare function TldrawUiKbd({ children, visibleOnMobileLayout }: TLUiKbdProps): import("react").JSX.Element | null;
