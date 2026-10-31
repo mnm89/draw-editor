@@ -362,9 +362,18 @@ export interface Editor {
 
 	hasShapeUtil(shape: TLShape | TLShapePartial<TLShape>): boolean
 	hasShapeUtil(type: TLShape['type']): boolean
+	hasShapeUtil<T extends ShapeUtil>(
+		type: T extends ShapeUtil<infer R> ? R['type'] : string
+	): boolean
 
 	getBindingUtil<K extends TLBinding['type']>(type: K): BindingUtil<Extract<TLBinding, { type: K }>>
 	getBindingUtil<S extends TLBinding>(binding: S | { type: S['type'] }): BindingUtil<S>
+	getBindingUtil<T extends BindingUtil>(
+		type: T extends BindingUtil<infer R> ? R['type'] : string
+	): T
+
+	getAssetUtil<S extends TLAsset>(asset: S | { type: S['type'] }): AssetUtil<S>
+	getAssetUtil(type: string): AssetUtil
 
 	isShapeOfType<K extends TLShape['type']>(
 		shape: TLShape,
@@ -1496,9 +1505,6 @@ export class Editor extends EventEmitter<TLEventMap> {
 	 *
 	 * @param shape - A shape, shape partial, or shape type.
 	 */
-	hasShapeUtil<T extends ShapeUtil>(
-		type: T extends ShapeUtil<infer R> ? R['type'] : string
-	): boolean
 	hasShapeUtil(arg: string | { type: string }): boolean {
 		const type = typeof arg === 'string' ? arg : arg.type
 		return hasOwnProperty(this.shapeUtils, type)
@@ -1539,9 +1545,6 @@ export class Editor extends EventEmitter<TLEventMap> {
 	 *
 	 * @public
 	 */
-	getBindingUtil<T extends BindingUtil>(
-		type: T extends BindingUtil<infer R> ? R['type'] : string
-	): T
 	getBindingUtil(arg: string | { type: string }) {
 		const type = typeof arg === 'string' ? arg : arg.type
 		const bindingUtil = getOwnProperty(this.bindingUtils, type)
@@ -1565,8 +1568,6 @@ export class Editor extends EventEmitter<TLEventMap> {
 	 *
 	 * @public
 	 */
-	getAssetUtil<S extends TLAsset>(asset: S | { type: S['type'] }): AssetUtil<S>
-	getAssetUtil(type: string): AssetUtil
 	getAssetUtil(arg: string | { type: string }) {
 		const type = typeof arg === 'string' ? arg : arg.type
 		const assetUtil = getOwnProperty(this.assetUtils, type)
@@ -6016,7 +6017,7 @@ export class Editor extends EventEmitter<TLEventMap> {
 				(isShapeFrameLike ||
 					((this.isShapeOfType(shape, 'note') ||
 						this.isShapeOfType(shape, 'arrow') ||
-						(this.isShapeOfType(shape, 'geo') && shape.props.fill === 'none')) &&
+						(this.isShapeOfType(shape, 'geo') && shapeIsOfType(shape, 'geo') && shape.props.fill === 'none')) &&
 						shapeUtil.getText(shape)?.trim()))
 			) {
 				for (const childGeometry of geometry.children) {
@@ -8956,7 +8957,7 @@ export class Editor extends EventEmitter<TLEventMap> {
 		const groups: TLGroupShape[] = []
 
 		shapesToUngroup.forEach((shape) => {
-			if (this.isShapeOfType(shape, 'group')) {
+			if (this.isShapeOfType(shape, 'group') && shapeIsOfType(shape, 'group')) {
 				groups.push(shape)
 			} else {
 				idsToSelect.add(shape.id)
@@ -11755,3 +11756,10 @@ function getCameraFitXFitY(editor: Editor, cameraOptions: TLCameraOptions) {
 	const zy = (vsb.h - py * 2) / bounds.h
 	return { zx, zy }
 }
+
+function shapeIsOfType<K extends TLShape["type"]>(
+	shape: TLShape,
+	type: K,
+  ): shape is Extract<TLShape, { type: K }> {
+	return shape.type === type;
+  }
