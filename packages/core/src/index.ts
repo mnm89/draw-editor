@@ -26,8 +26,14 @@ export { usePrefersReducedMotion } from './lib/shapes/shared/usePrefersReducedMo
 export { startEditingShapeWithRichText } from './lib/tools/SelectTool/selectHelpers'
 export { DefaultA11yAnnouncer, useSelectedShapesAnnouncer } from './lib/ui/components/A11y'
 export { AccessibilityMenu } from './lib/ui/components/AccessibilityMenu'
+export { CanvasGrid } from './lib/ui/components/CanvasGrid'
+export { DefaultCanvasBackground } from './lib/ui/components/DefaultCanvasBackground'
 export { ColorSchemeMenu } from './lib/ui/components/ColorSchemeMenu'
+export { DefaultProtractor } from './lib/ui/components/Protractor/DefaultProtractor'
+export { DefaultRuler } from './lib/ui/components/Ruler/DefaultRuler'
+export { CanvasHelpersControl } from './lib/ui/components/Toolbar/CanvasHelpersControl'
 export { DefaultFollowingIndicator } from './lib/ui/components/DefaultFollowingIndicator'
+export { DefaultFilmstrip } from './lib/ui/components/Filmstrip/DefaultFilmstrip'
 export { DefaultDialogs } from './lib/ui/components/Dialogs'
 export {
 	TldrawUiColumn,
@@ -207,6 +213,10 @@ export {
 	type EmbedShapeOptions,
 	type EmbedShapeUtilDisplayValues,
 } from './lib/shapes/embed/EmbedShapeUtil'
+export { EquationShapeTool } from './lib/shapes/equation/EquationShapeTool'
+export { EquationShapeUtil } from './lib/shapes/equation/EquationShapeUtil'
+export { FunctionGraphShapeTool } from './lib/shapes/functionGraph/FunctionGraphShapeTool'
+export { FunctionGraphShapeUtil } from './lib/shapes/functionGraph/FunctionGraphShapeUtil'
 export { FrameShapeTool } from './lib/shapes/frame/FrameShapeTool'
 export {
 	FrameShapeUtil,
@@ -680,6 +690,8 @@ export {
 	LaserToolbarItem,
 	LineToolbarItem,
 	NoteToolbarItem,
+	EquationToolbarItem,
+	FunctionGraphToolbarItem,
 	OvalToolbarItem,
 	RectangleToolbarItem,
 	RhombusToolbarItem,
@@ -800,6 +812,7 @@ export { useCopyAs } from './lib/ui/hooks/useCopyAs'
 export { useExportAs } from './lib/ui/hooks/useExportAs'
 export { useKeyboardShortcuts } from './lib/ui/hooks/useKeyboardShortcuts'
 export { useLocalStorageState } from './lib/ui/hooks/useLocalStorageState'
+export { useCanvasHelperPrefs } from './lib/ui/hooks/useCanvasHelperPrefs'
 export { useMenuIsOpen } from './lib/ui/hooks/useMenuIsOpen'
 export { useReadonly } from './lib/ui/hooks/useReadonly'
 export { useRelevantStyles } from './lib/ui/hooks/useRelevantStyles'

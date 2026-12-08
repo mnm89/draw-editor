@@ -23,7 +23,9 @@
     "@tiptap/starter-kit": "^3.12.1",
     "classnames": "^2.5.1",
     "idb": "^7.1.1",
+    "katex": "^0.19.1",
     "lz-string": "^1.5.0",
+    "mathjs": "^15.3.0",
     "radix-ui": "^1.4.2"
   },
   "peerDependencies": {
@@ -39,6 +41,7 @@
     "@draw-editor/tlschema": "workspace:*",
     "@draw-editor/utils": "workspace:*",
     "@draw-editor/validate": "workspace:*",
+    "@types/katex": "^0.16.8",
     "@types/node": "^26.6.6",
     "@types/react": "^19.2.2",
     "@types/react-dom": "^19.2.2",

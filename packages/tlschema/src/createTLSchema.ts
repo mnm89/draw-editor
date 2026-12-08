@@ -40,6 +40,8 @@ import { type TLBaseShape } from './shapes/TLBaseShape'
 import { bookmarkShapeMigrations, bookmarkShapeProps } from './shapes/TLBookmarkShape'
 import { drawShapeMigrations, drawShapeProps } from './shapes/TLDrawShape'
 import { embedShapeMigrations, embedShapeProps } from './shapes/TLEmbedShape'
+import { equationShapeMigrations, equationShapeProps } from './shapes/TLEquationShape'
+import { functionGraphShapeMigrations, functionGraphShapeProps } from './shapes/TLFunctionGraphShape'
 import { frameShapeMigrations, frameShapeProps } from './shapes/TLFrameShape'
 import { geoShapeMigrations, geoShapeProps } from './shapes/TLGeoShape'
 import { groupShapeMigrations, groupShapeProps } from './shapes/TLGroupShape'
@@ -152,7 +154,12 @@ export const defaultShapeSchemas = {
 	bookmark: { migrations: bookmarkShapeMigrations, props: bookmarkShapeProps },
 	draw: { migrations: drawShapeMigrations, props: drawShapeProps },
 	embed: { migrations: embedShapeMigrations, props: embedShapeProps },
+	equation: { migrations: equationShapeMigrations, props: equationShapeProps },
 	frame: { migrations: frameShapeMigrations, props: frameShapeProps },
+	'function-graph': {
+		migrations: functionGraphShapeMigrations,
+		props: functionGraphShapeProps,
+	},
 	geo: { migrations: geoShapeMigrations, props: geoShapeProps },
 	group: { migrations: groupShapeMigrations, props: groupShapeProps },
 	highlight: { migrations: highlightShapeMigrations, props: highlightShapeProps },
@@ -161,12 +168,7 @@ export const defaultShapeSchemas = {
 	note: { migrations: noteShapeMigrations, props: noteShapeProps },
 	text: { migrations: textShapeMigrations, props: textShapeProps },
 	video: { migrations: videoShapeMigrations, props: videoShapeProps },
-} satisfies {
-	[T in TLDefaultShape['type']]: {
-		migrations: SchemaPropsInfo['migrations']
-		props: RecordProps<TLBaseShape<T, Extract<TLDefaultShape, { type: T }>['props']>>
-	}
-}
+} satisfies Record<string, SchemaPropsInfo>
 
 /**
  * Default binding schema configurations for all built-in tldraw binding types.

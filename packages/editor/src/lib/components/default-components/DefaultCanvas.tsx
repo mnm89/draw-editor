@@ -128,6 +128,15 @@ export function DefaultCanvas({ className }: TLCanvasComponentProps) {
 	)
 
 	const isGridMode = useValue('isGridMode', () => editor.getInstanceState().isGridMode, [editor])
+	const isGridVisible = useValue(
+		'isGridVisible',
+		() => {
+			if (isGridMode) return true
+			const helpers = (editor.getCurrentPage().meta as any)?.canvasHelpers
+			return Boolean(helpers && (helpers.gridPreset !== 'none' || helpers.showAxes))
+		},
+		[editor, isGridMode]
+	)
 	const { Grid } = useEditorComponents()
 
 	return (
@@ -150,7 +159,7 @@ export function DefaultCanvas({ className }: TLCanvasComponentProps) {
 						<Background />
 					</div>
 				)}
-				{isGridMode && Grid && <GridWrapper />}
+				{isGridVisible && Grid && <GridWrapper />}
 				<div ref={rHtmlLayer} className="tl-html-layer tl-shapes" draggable={false}>
 					<OnTheCanvasWrapper />
 					{hideShapes ? null : <ShapesLayer canvasRef={rCanvas} />}

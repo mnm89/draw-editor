@@ -1,8 +1,10 @@
 /* THIS CSS FILE IS GENERATED! DO NOT EDIT. OR EDIT. I'M A COMMENT NOT A COP */ 
 /* This file is created by the copy-css-files.mjs script in packages/tldraw. */
 /* It combines @draw-editor/editor's editor.css and tldraw's ui.css */
+@import 'katex/dist/katex.min.css';
 
 /* @draw-editor/editor */
+
 
 .tl-container {
 	width: 100%;
@@ -1629,7 +1631,255 @@ it from receiving any pointer events or affecting the cursor. */
 	}
 }
 
+/* ------------------------- Canvas helpers ------------------------- */
+
+.tl-canvas-ruler {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	overflow: hidden;
+}
+
+.tl-canvas-ruler svg {
+	overflow: visible;
+}
+
+.tl-canvas-ruler__label {
+	fill: var(--tl-color-text-3);
+	font-family: var(--tl-font-mono, monospace);
+	font-size: 9px;
+	user-select: none;
+}
+
+.tl-canvas-ruler__selection {
+	fill: var(--tl-color-selected);
+	opacity: 0.18;
+}
+
+.tl-canvas-ruler__cursor {
+	stroke: var(--tl-color-selected);
+	stroke-width: 1.5;
+}
+
+.tl-canvas-ruler__corner {
+	position: absolute;
+	top: 0;
+	left: 0;
+	background: color-mix(in srgb, var(--tl-color-panel) 92%, transparent);
+	border-right: 1px solid var(--tl-color-divider);
+	border-bottom: 1px solid var(--tl-color-divider);
+}
+
+.tl-protractor {
+	position: absolute;
+	user-select: none;
+}
+
+.tl-protractor__body {
+	fill: color-mix(in srgb, var(--tl-color-primary) 14%, transparent);
+	stroke: var(--tl-color-primary);
+	stroke-width: 1.5;
+}
+
+.tl-protractor__tick,
+.tl-protractor__edge {
+	stroke: var(--tl-color-primary);
+}
+
+.tl-protractor__edge {
+	stroke-width: 1.5;
+}
+
+.tl-protractor__label {
+	fill: var(--tl-color-primary);
+	font-family: var(--tl-font-mono, monospace);
+	font-size: 9px;
+	user-select: none;
+}
+
+.tl-protractor__arc {
+	stroke: var(--tl-color-primary);
+	stroke-width: 1.5;
+}
+
+.tl-protractor__pivot {
+	fill: var(--tl-color-primary);
+}
+
+.tl-protractor__readout {
+	position: absolute;
+	left: 50%;
+	bottom: 2px;
+	transform: translateX(-50%);
+	white-space: nowrap;
+	padding: 2px 6px;
+	border-radius: 4px;
+	font-family: var(--tl-font-mono, monospace);
+	font-size: 10px;
+	color: var(--tl-color-text);
+	background: var(--tl-color-panel);
+	border: 1px solid var(--tl-color-divider);
+}
+
+.tl-protractor__nudge {
+	position: absolute;
+	left: 50%;
+	bottom: -22px;
+	transform: translateX(-50%);
+	display: flex;
+	gap: 4px;
+}
+
+.tl-protractor__nudge button {
+	width: 22px;
+	height: 20px;
+	border-radius: 4px;
+	border: 1px solid var(--tl-color-divider);
+	background: var(--tl-color-panel);
+	color: var(--tl-color-text);
+	cursor: pointer;
+}
+
+/* ---------------------------- Slides ---------------------------- */
+
+.tl-slide-background {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+}
+
+.tl-slide-background__dim {
+	fill: color-mix(in srgb, var(--tl-color-text) 9%, transparent);
+}
+
+.tl-slide-background__sheet {
+	fill: var(--tl-color-background);
+	stroke: var(--tl-color-divider);
+	stroke-width: 2px;
+	vector-effect: non-scaling-stroke;
+}
+
+.tl-slide-background__number {
+	fill: var(--tl-color-text-3);
+	font-size: 140px;
+	font-weight: 700;
+	text-anchor: middle;
+	dominant-baseline: middle;
+	opacity: 0.14;
+}
+
+.tl-slide-mask {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	pointer-events: none;
+}
+
+.tl-slide-mask__dim {
+	fill: var(--tl-color-background);
+	fill-opacity: 0.96;
+}
+
+.tl-slide-mask__border {
+	fill: none;
+	stroke: var(--tl-color-divider);
+	stroke-width: 1.5px;
+	vector-effect: non-scaling-stroke;
+}
+
+/* ---------------------------- Math shapes ---------------------------- */
+
+.tl-equation-body {
+	width: 100%;
+	overflow: hidden;
+}
+
+.tl-equation-body .katex-display {
+	margin: 0;
+}
+
+.tl-equation-input {
+	width: 100%;
+	height: 100%;
+	min-height: 64px;
+	resize: none;
+	border: none;
+	outline: none;
+	background: transparent;
+	color: var(--tl-color-text);
+	font-family: var(--tl-font-mono, monospace);
+	font-size: 13px;
+}
+
+.tl-graph-editor {
+	position: absolute;
+	top: 0;
+	inset-inline-start: 0;
+	transform: translateY(-100%);
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	width: 300px;
+	padding: 8px;
+	border-radius: 8px;
+	background: var(--tl-color-panel);
+	border: 1px solid var(--tl-color-divider);
+	box-shadow: 0 6px 24px rgba(0, 0, 0, 0.2);
+	font-size: 12px;
+}
+
+.tl-graph-editor textarea {
+	width: 100%;
+	height: 72px;
+	resize: vertical;
+	font-family: var(--tl-font-mono, monospace);
+	font-size: 12px;
+	padding: 6px;
+	border-radius: 5px;
+	border: 1px solid var(--tl-color-divider);
+	background: var(--tl-color-low);
+	color: var(--tl-color-text);
+}
+
+.tl-graph-editor__range {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 4px;
+}
+
+.tl-graph-editor__range label {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+}
+
+.tl-graph-editor__range input {
+	width: 100%;
+	padding: 4px;
+	border-radius: 4px;
+	border: 1px solid var(--tl-color-divider);
+	background: var(--tl-color-low);
+	color: var(--tl-color-text);
+}
+
+.tl-graph-editor__actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 6px;
+}
+
+.tl-graph-editor__actions button {
+	padding: 4px 10px;
+	border-radius: 5px;
+	border: 1px solid var(--tl-color-divider);
+	background: var(--tl-color-low);
+	cursor: pointer;
+}
+
 /* @draw-editor/ui */
+
 
 .tl-container {
 	/*
@@ -3974,3 +4224,197 @@ tldraw? probably.
 	}
 }
 
+/* ------------------------- Canvas helpers ------------------------- */
+
+.tlui-canvas-helpers {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	width: 232px;
+	padding: 4px;
+}
+
+.tlui-canvas-helpers__title {
+	font-weight: 600;
+	font-size: 12px;
+	padding: 2px 4px;
+}
+
+.tlui-canvas-helpers__row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	min-height: 32px;
+}
+
+.tlui-canvas-helpers__label {
+	font-size: 12px;
+	color: var(--tl-color-text-2);
+}
+
+.tlui-canvas-helpers__row .tlui-input {
+	flex: 1;
+}
+
+.tlui-canvas-helpers__toggles {
+	display: flex;
+	gap: 4px;
+}
+
+/* ---------------------------- Filmstrip ---------------------------- */
+
+.tlui-slides-drawer {
+	position: fixed;
+	inset-block: 10px;
+	inset-inline-start: 10px;
+	width: 256px;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding: 10px;
+	border-radius: 12px;
+	background: var(--tl-color-panel);
+	border: 1px solid var(--tl-color-divider);
+	box-shadow: 0 10px 40px rgba(0, 0, 0, 0.24);
+	z-index: 400;
+	pointer-events: all;
+}
+
+.tlui-filmstrip {
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	min-height: 0;
+	padding: 6px;
+	gap: 6px;
+	border-radius: 10px;
+	background: var(--tl-color-panel-transparent);
+	backdrop-filter: blur(8px);
+	border: 1px solid var(--tl-color-divider);
+}
+
+.tlui-filmstrip__header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	font-size: 12px;
+	font-weight: 600;
+	padding: 0 2px;
+	color: var(--tl-color-text-2);
+}
+
+.tlui-filmstrip__title {
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.tlui-filmstrip__list {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	overflow-y: auto;
+	min-height: 0;
+	padding-inline-end: 2px;
+}
+
+.tlui-filmstrip__item {
+	position: relative;
+	flex: 0 0 auto;
+}
+
+.tlui-filmstrip__item[data-dragging="true"] {
+	opacity: 0.6;
+}
+
+.tlui-filmstrip__item-button {
+	display: block;
+	width: 100%;
+	padding: 0;
+	border: 2px solid transparent;
+	border-radius: 6px;
+	overflow: hidden;
+	cursor: pointer;
+	background: var(--tl-color-low);
+	touch-action: none;
+}
+
+.tlui-filmstrip__item[data-current="true"] .tlui-filmstrip__item-button {
+	border-color: var(--tl-color-selected);
+}
+
+.tlui-filmstrip__thumb {
+	aspect-ratio: 16 / 9;
+	width: 100%;
+	background: var(--tl-color-background);
+}
+
+.tlui-filmstrip__thumb svg {
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+
+.tlui-filmstrip__index {
+	position: absolute;
+	bottom: 3px;
+	inset-inline-start: 4px;
+	font-size: 10px;
+	padding: 0 4px;
+	border-radius: 4px;
+	background: var(--tl-color-panel);
+	color: var(--tl-color-text);
+}
+
+.tlui-filmstrip__actions {
+	position: absolute;
+	top: 2px;
+	inset-inline-end: 2px;
+	display: none;
+	gap: 2px;
+}
+
+.tlui-filmstrip__item:hover .tlui-filmstrip__actions {
+	display: flex;
+}
+
+.tlui-filmstrip__add {
+	justify-content: center;
+}
+
+/* ---------------------- Touch / pen ergonomics ---------------------- */
+
+@media (pointer: coarse) {
+	.tlui-main-toolbar .tlui-button__tool {
+		min-width: 44px;
+		min-height: 44px;
+	}
+
+	.tlui-menu-zone .tlui-button__menu {
+		min-height: 38px;
+	}
+
+	.tlui-filmstrip__item-button {
+		border-width: 3px;
+	}
+
+	.tlui-filmstrip__actions {
+		display: flex;
+	}
+
+	.tlui-canvas-helpers__row {
+		min-height: 42px;
+	}
+
+	.tlui-canvas-helpers__toggles .tlui-button {
+		min-width: 40px;
+		min-height: 40px;
+	}
+
+	.tl-protractor__nudge button {
+		width: 34px;
+		height: 30px;
+		font-size: 16px;
+	}
+}

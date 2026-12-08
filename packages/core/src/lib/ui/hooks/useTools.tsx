@@ -296,6 +296,38 @@ export function ToolsProvider({ overrides, children }: TLUiToolsProviderProps) {
 				},
 			},
 			{
+				id: 'equation',
+				label: 'tool.equation',
+				icon: 'tool-equation',
+				kbd: 'shift+e',
+				onSelect(source) {
+					editor.setCurrentTool('equation')
+					onToolSelect(source, this)
+				},
+				onDragStart(source, info) {
+					onDragFromToolbarToCreateShape(editor, info, {
+						createShape: (id) => editor.createShape({ id, type: 'equation' }),
+					})
+					trackEvent('drag-tool', { source, id: 'equation' })
+				},
+			},
+			{
+				id: 'function-graph',
+				label: 'tool.graph',
+				icon: 'tool-graph',
+				kbd: 'shift+x',
+				onSelect(source) {
+					editor.setCurrentTool('function-graph')
+					onToolSelect(source, this)
+				},
+				onDragStart(source, info) {
+					onDragFromToolbarToCreateShape(editor, info, {
+						createShape: (id) => editor.createShape({ id, type: 'function-graph' }),
+					})
+					trackEvent('drag-tool', { source, id: 'function-graph' })
+				},
+			},
+			{
 				id: 'laser',
 				label: 'tool.laser',
 				readonlyOk: true,

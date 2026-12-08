@@ -96,6 +96,11 @@ export type TLUiIconType =
 	| 'geo-triangle'
 	| 'geo-x-box'
 	| 'github'
+	| 'grid'
+	| 'grid-coordinate'
+	| 'grid-dot'
+	| 'grid-lined'
+	| 'grid-none'
 	| 'group'
 	| 'heading'
 	| 'help-circle'
@@ -109,18 +114,21 @@ export type TLUiIconType =
 	| 'link'
 	| 'list'
 	| 'lock'
+	| 'magnet'
 	| 'manual'
 	| 'menu'
 	| 'minus'
 	| 'mixed'
 	| 'pack'
 	| 'plus'
+	| 'protractor'
 	| 'question-mark-circle'
 	| 'question-mark'
 	| 'redo'
 	| 'reset-zoom'
 	| 'rotate-ccw'
 	| 'rotate-cw'
+	| 'ruler'
 	| 'send-backward'
 	| 'send-to-back'
 	| 'share-1'
@@ -128,6 +136,7 @@ export type TLUiIconType =
 	| 'size-large'
 	| 'size-medium'
 	| 'size-small'
+	| 'slides'
 	| 'spline-cubic'
 	| 'spline-line'
 	| 'stack-horizontal'
@@ -142,8 +151,10 @@ export type TLUiIconType =
 	| 'toggle-off'
 	| 'toggle-on'
 	| 'tool-arrow'
+	| 'tool-equation'
 	| 'tool-eraser'
 	| 'tool-frame'
+	| 'tool-graph'
 	| 'tool-hand'
 	| 'tool-highlight'
 	| 'tool-laser'
@@ -275,18 +286,21 @@ export const iconTypes = [
 	'link',
 	'list',
 	'lock',
+	'magnet',
 	'manual',
 	'menu',
 	'minus',
 	'mixed',
 	'pack',
 	'plus',
+	'protractor',
 	'question-mark-circle',
 	'question-mark',
 	'redo',
 	'reset-zoom',
 	'rotate-ccw',
 	'rotate-cw',
+	'ruler',
 	'send-backward',
 	'send-to-back',
 	'share-1',
@@ -294,6 +308,7 @@ export const iconTypes = [
 	'size-large',
 	'size-medium',
 	'size-small',
+	'slides',
 	'spline-cubic',
 	'spline-line',
 	'stack-horizontal',
@@ -308,8 +323,10 @@ export const iconTypes = [
 	'toggle-off',
 	'toggle-on',
 	'tool-arrow',
+	'tool-equation',
 	'tool-eraser',
 	'tool-frame',
+	'tool-graph',
 	'tool-hand',
 	'tool-highlight',
 	'tool-laser',

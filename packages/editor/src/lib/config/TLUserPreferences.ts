@@ -28,6 +28,11 @@ export interface TLUserPreferences {
 	enhancedA11yMode?: boolean | null
 	inputMode?: 'trackpad' | 'mouse' | null
 	isZoomDirectionInverted?: boolean | null
+	canvasHelperPrefs?: {
+		showRulers: boolean
+		rulerOrigin: 'page-origin' | 'slide-topleft'
+		rulerUnits: 'px' | 'cm'
+	} | null
 }
 
 interface UserDataSnapshot {
@@ -59,6 +64,13 @@ export const userTypeValidator: T.Validator<TLUserPreferences> = T.object<TLUser
 	enhancedA11yMode: T.boolean.nullable().optional(),
 	inputMode: T.literalEnum('trackpad', 'mouse').nullable().optional(),
 	isZoomDirectionInverted: T.boolean.nullable().optional(),
+	canvasHelperPrefs: T.object<NonNullable<TLUserPreferences['canvasHelperPrefs']>>({
+		showRulers: T.boolean,
+		rulerOrigin: T.literalEnum('page-origin', 'slide-topleft'),
+		rulerUnits: T.literalEnum('px', 'cm'),
+	})
+		.nullable()
+		.optional(),
 })
 
 const Versions = {
@@ -75,6 +87,7 @@ const Versions = {
 	AddPointerPeripheral: 11,
 	RenameShowUiLabelsToEnhancedA11yMode: 12,
 	AddZoomDirectionInverted: 13,
+	AddCanvasHelperPrefs: 14,
 } as const
 
 const CURRENT_VERSION = Math.max(...Object.values(Versions))
@@ -129,6 +142,14 @@ function migrateSnapshot(data: { version: number; user: any }) {
 		data.user.isZoomDirectionInverted = false
 	}
 
+	if (data.version < Versions.AddCanvasHelperPrefs) {
+		data.user.canvasHelperPrefs = {
+			showRulers: false,
+			rulerOrigin: 'page-origin',
+			rulerUnits: 'px',
+		}
+	}
+
 	// finally
 	data.version = CURRENT_VERSION
 }
@@ -180,6 +201,11 @@ export const defaultUserPreferences = Object.freeze({
 	colorScheme: 'light',
 	inputMode: null,
 	isZoomDirectionInverted: false,
+	canvasHelperPrefs: {
+		showRulers: false,
+		rulerOrigin: 'page-origin' as const,
+		rulerUnits: 'px' as const,
+	},
 }) satisfies Readonly<Omit<TLUserPreferences, 'id'>>
 
 /** @public */

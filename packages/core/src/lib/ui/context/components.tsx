@@ -12,6 +12,7 @@ import {
 import { CursorChatBubble } from '../components/CursorChatBubble'
 import { DefaultDebugMenu } from '../components/DebugMenu/DefaultDebugMenu'
 import { DefaultDebugPanel } from '../components/DefaultDebugPanel'
+import { DefaultFilmstrip } from '../components/Filmstrip/DefaultFilmstrip'
 import { DefaultFollowingIndicator } from '../components/DefaultFollowingIndicator'
 import { DefaultMenuPanel } from '../components/DefaultMenuPanel'
 import { DefaultDialogs } from '../components/Dialogs'
@@ -87,6 +88,7 @@ export interface TLUiComponents {
 	Toasts?: ComponentType | null
 	A11y?: ComponentType | null
 	FollowingIndicator?: ComponentType | null
+	Filmstrip?: ComponentType | null
 	PeopleMenu?: ComponentType | null
 	PeopleMenuAvatar?: ComponentType<TLUiPeopleMenuAvatarProps> | null
 	PeopleMenuItem?: ComponentType<TLUiPeopleMenuItemProps> | null
@@ -140,6 +142,7 @@ export function TldrawUiComponentsProvider({
 					Toasts: DefaultToasts,
 					A11y: DefaultA11yAnnouncer,
 					FollowingIndicator: DefaultFollowingIndicator,
+					Filmstrip: DefaultFilmstrip,
 					PeopleMenu: DefaultPeopleMenu,
 					PeopleMenuAvatar: DefaultPeopleMenuAvatar,
 					PeopleMenuItem: DefaultPeopleMenuItem,

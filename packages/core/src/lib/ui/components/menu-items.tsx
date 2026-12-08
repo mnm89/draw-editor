@@ -1,4 +1,4 @@
-import { useEditor, useValue } from '@draw-editor/editor'
+import { getPageHelpers, useEditor, useValue } from '@draw-editor/editor'
 import { getFrameableShapeIds } from '../../utils/frames/frames'
 import { supportsDownloadingOriginal, useActions } from '../context/actions'
 import { useUiEvents } from '../context/events'
@@ -590,9 +590,49 @@ export function ToggleToolLockItem() {
 /** @public @react */
 export function ToggleGridItem() {
 	const editor = useEditor()
-	const isGridMode = useValue('isGridMode', () => editor.getInstanceState().isGridMode, [editor])
+	const gridVisible = useValue(
+		'isGridVisible',
+		() => getPageHelpers(editor.getCurrentPage()).gridPreset !== 'none',
+		[editor]
+	)
 
-	return <TldrawUiMenuActionCheckboxItem actionId="toggle-grid" checked={isGridMode} />
+	return <TldrawUiMenuActionCheckboxItem actionId="toggle-grid" checked={gridVisible} />
+}
+
+/** @public @react */
+export function ToggleRulersItem() {
+	const editor = useEditor()
+	const showRulers = useValue(
+		'showRulers',
+		() => Boolean(editor.user.getUserPreferences().canvasHelperPrefs?.showRulers),
+		[editor]
+	)
+
+	return <TldrawUiMenuActionCheckboxItem actionId="toggle-rulers" checked={showRulers} />
+}
+
+/** @public @react */
+export function ToggleProtractorItem() {
+	const editor = useEditor()
+	const hasProtractor = useValue(
+		'hasProtractor',
+		() => Boolean(getPageHelpers(editor.getCurrentPage()).protractor),
+		[editor]
+	)
+
+	return <TldrawUiMenuActionCheckboxItem actionId="toggle-protractor" checked={hasProtractor} />
+}
+
+/** @public @react */
+export function ToggleGridSnapItem() {
+	const editor = useEditor()
+	const snapToGrid = useValue(
+		'snapToGrid',
+		() => getPageHelpers(editor.getCurrentPage()).snapToGrid,
+		[editor]
+	)
+
+	return <TldrawUiMenuActionCheckboxItem actionId="toggle-grid-snap" checked={snapToGrid} />
 }
 
 /** @public @react */

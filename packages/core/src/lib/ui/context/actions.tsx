@@ -1,5 +1,8 @@
 import {
 	Box,
+	DEFAULT_PAGE_HELPERS,
+	DEFAULT_SLIDE,
+	DEFAULT_USER_CANVAS_PREFS,
 	DefaultColorStyle,
 	DefaultFillStyle,
 	Editor,
@@ -20,8 +23,11 @@ import {
 	compact,
 	createShapeId,
 	fetch,
+	fitSlide,
+	getPageHelpers,
 	kickoutOccludedShapes,
 	openWindow,
+	setPageHelpers,
 	shapeIsOfType,
 	useMaybeEditor,
 } from '@draw-editor/editor'
@@ -1459,9 +1465,155 @@ export function ActionsProvider({ overrides, children }: ActionsProviderProps) {
 				kbd: "cmd+',ctrl+'",
 				onSelect(source) {
 					trackEvent('toggle-grid-mode', { source })
-					editor.updateInstanceState({ isGridMode: !editor.getInstanceState().isGridMode })
+					const helpers = getPageHelpers(editor.getCurrentPage())
+					const show = helpers.gridPreset === 'none'
+					setPageHelpers(editor, { gridPreset: show ? 'grid' : 'none', snapToGrid: show })
 				},
 				checkbox: true,
+			},
+			{
+				id: 'toggle-rulers',
+				label: 'action.toggle-rulers',
+				readonlyOk: true,
+				kbd: 'shift+r',
+				icon: 'ruler',
+				onSelect(source) {
+					trackEvent('toggle-rulers', { source })
+					const prefs = editor.user.getUserPreferences().canvasHelperPrefs
+					editor.user.updateUserPreferences({
+						canvasHelperPrefs: {
+							...DEFAULT_USER_CANVAS_PREFS,
+							...(prefs ?? {}),
+							showRulers: !prefs?.showRulers,
+						},
+					})
+				},
+				checkbox: true,
+			},
+			{
+				id: 'toggle-protractor',
+				label: 'action.toggle-protractor',
+				kbd: 'shift+p',
+				icon: 'protractor',
+				onSelect(source) {
+					trackEvent('toggle-protractor', { source })
+					const helpers = getPageHelpers(editor.getCurrentPage())
+					if (helpers.protractor) {
+						setPageHelpers(editor, { protractor: null })
+					} else {
+						const center = editor.getViewportPageBounds().center
+						setPageHelpers(editor, { protractor: { x: center.x, y: center.y, rotation: 0 } })
+					}
+				},
+				checkbox: true,
+			},
+			{
+				id: 'toggle-grid-snap',
+				label: 'action.toggle-grid-snap',
+				readonlyOk: true,
+				kbd: 'shift+g',
+				icon: 'magnet',
+				onSelect(source) {
+					trackEvent('toggle-grid-snap', { source })
+					const helpers = getPageHelpers(editor.getCurrentPage())
+					setPageHelpers(editor, { snapToGrid: !helpers.snapToGrid })
+				},
+				checkbox: true,
+			},
+			{
+				id: 'cycle-grid-preset',
+				label: 'action.cycle-grid-preset',
+				readonlyOk: true,
+				icon: 'grid-lined',
+				onSelect(source) {
+					trackEvent('cycle-grid-preset', { source })
+					const helpers = getPageHelpers(editor.getCurrentPage())
+					const presets = ['none', 'lined', 'grid', 'dot', 'coordinate'] as const
+					const index = presets.indexOf(helpers.gridPreset)
+					setPageHelpers(editor, { gridPreset: presets[(index + 1) % presets.length] })
+				},
+			},
+			{
+				id: 'reset-canvas-helpers',
+				label: 'action.reset-canvas-helpers',
+				icon: 'reset-zoom',
+				onSelect(source) {
+					trackEvent('reset-canvas-helpers', { source })
+					setPageHelpers(editor, { ...DEFAULT_PAGE_HELPERS })
+				},
+			},
+			{
+				id: 'slide-next',
+				label: 'action.slide-next',
+				readonlyOk: true,
+				kbd: 'PageDown',
+				icon: 'chevron-right',
+				onSelect(source) {
+					trackEvent('change-page', { source })
+					const pages = editor.getPages()
+					const index = pages.findIndex((p) => p.id === editor.getCurrentPageId())
+					const next = pages[index + 1]
+					if (next) editor.setCurrentPage(next.id)
+				},
+			},
+			{
+				id: 'slide-previous',
+				label: 'action.slide-previous',
+				readonlyOk: true,
+				kbd: 'PageUp',
+				icon: 'chevron-left',
+				onSelect(source) {
+					trackEvent('change-page', { source })
+					const pages = editor.getPages()
+					const index = pages.findIndex((p) => p.id === editor.getCurrentPageId())
+					const previous = pages[index - 1]
+					if (previous) editor.setCurrentPage(previous.id)
+				},
+			},
+			{
+				id: 'slide-fit',
+				label: 'action.slide-fit',
+				readonlyOk: true,
+				kbd: 'shift+f',
+				icon: 'reset-zoom',
+				onSelect() {
+					fitSlide(editor)
+				},
+			},
+			{
+				id: 'slide-add',
+				label: 'action.slide-add',
+				icon: 'plus',
+				onSelect() {
+					const id = PageRecordType.createId()
+					editor.run(() => {
+						editor.markHistoryStoppingPoint('add-slide')
+						editor.createPage({
+							id,
+							meta: { slide: { ...DEFAULT_SLIDE }, canvasHelpers: { ...DEFAULT_PAGE_HELPERS } } as any,
+						})
+						editor.setCurrentPage(id)
+					})
+				},
+			},
+			{
+				id: 'slide-duplicate',
+				label: 'action.slide-duplicate',
+				icon: 'duplicate',
+				onSelect() {
+					editor.markHistoryStoppingPoint('duplicate-slide')
+					editor.duplicatePage(editor.getCurrentPageId())
+				},
+			},
+			{
+				id: 'slide-delete',
+				label: 'action.slide-delete',
+				icon: 'trash',
+				onSelect() {
+					if (editor.getPages().length <= 1) return
+					editor.markHistoryStoppingPoint('delete-slide')
+					editor.deletePage(editor.getCurrentPageId())
+				},
 			},
 			{
 				id: 'toggle-debug-mode',

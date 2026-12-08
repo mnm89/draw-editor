@@ -101,6 +101,11 @@ export interface TLUiEventMap {
 	'toggle-snap-mode': null
 	'toggle-tool-lock': null
 	'toggle-grid-mode': null
+	'toggle-rulers': null
+	'toggle-protractor': null
+	'toggle-grid-snap': null
+	'cycle-grid-preset': null
+	'reset-canvas-helpers': null
 	'toggle-wrap-mode': null
 	'toggle-focus-mode': null
 	'input-mode': { value: string }

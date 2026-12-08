@@ -26,6 +26,8 @@ export function DefaultKeyboardShortcutsDialogContent() {
 				<TldrawUiMenuToolItem toolId="text" />
 				<TldrawUiMenuToolItem toolId="frame" />
 				<TldrawUiMenuToolItem toolId="note" />
+				<TldrawUiMenuToolItem toolId="equation" />
+				<TldrawUiMenuToolItem toolId="function-graph" />
 				<TldrawUiMenuToolItem toolId="laser" />
 				<TldrawUiMenuItem id="pointer-down" label="tool.pointer-down" kbd="," onSelect={noop} />
 			</TldrawUiMenuGroup>
@@ -33,6 +35,9 @@ export function DefaultKeyboardShortcutsDialogContent() {
 				<TldrawUiMenuActionItem actionId="toggle-dark-mode" />
 				<TldrawUiMenuActionItem actionId="toggle-focus-mode" />
 				<TldrawUiMenuActionItem actionId="toggle-grid" />
+				<TldrawUiMenuActionItem actionId="toggle-rulers" />
+				<TldrawUiMenuActionItem actionId="toggle-protractor" />
+				<TldrawUiMenuActionItem actionId="toggle-grid-snap" />
 			</TldrawUiMenuGroup>
 			<TldrawUiMenuGroup label="shortcuts-dialog.edit" id="edit">
 				<TldrawUiMenuActionItem actionId="undo" />
@@ -54,6 +59,9 @@ export function DefaultKeyboardShortcutsDialogContent() {
 				<TldrawUiMenuActionItem actionId="zoom-to-100" />
 				<TldrawUiMenuActionItem actionId="zoom-to-fit" />
 				<TldrawUiMenuActionItem actionId="zoom-to-selection" />
+				<TldrawUiMenuActionItem actionId="slide-previous" />
+				<TldrawUiMenuActionItem actionId="slide-next" />
+				<TldrawUiMenuActionItem actionId="slide-fit" />
 				<TldrawUiMenuItem id="zoom-quick" label="action.zoom-quick" kbd="shift+z" onSelect={noop} />
 			</TldrawUiMenuGroup>
 			<TldrawUiMenuGroup label="shortcuts-dialog.transform" id="transform">

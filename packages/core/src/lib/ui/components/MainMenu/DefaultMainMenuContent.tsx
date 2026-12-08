@@ -22,8 +22,11 @@ import {
 	ToggleEdgeScrollingItem,
 	ToggleFocusModeItem,
 	ToggleGridItem,
+	ToggleGridSnapItem,
 	ToggleLockMenuItem,
 	TogglePasteAtCursorItem,
+	ToggleProtractorItem,
+	ToggleRulersItem,
 	ToggleSnapModeItem,
 	ToggleToolLockItem,
 	ToggleTransparentBgMenuItem,
@@ -139,6 +142,14 @@ export function ViewSubmenu() {
 				<ZoomToFitMenuItem />
 				<ZoomToSelectionMenuItem />
 			</TldrawUiMenuGroup>
+			<TldrawUiMenuGroup id="slide-actions">
+				<TldrawUiMenuActionItem actionId="slide-previous" />
+				<TldrawUiMenuActionItem actionId="slide-next" />
+				<TldrawUiMenuActionItem actionId="slide-fit" />
+				<TldrawUiMenuActionItem actionId="slide-add" />
+				<TldrawUiMenuActionItem actionId="slide-duplicate" />
+				<TldrawUiMenuActionItem actionId="slide-delete" />
+			</TldrawUiMenuGroup>
 		</TldrawUiMenuSubmenu>
 	)
 }
@@ -164,6 +175,9 @@ export function PreferencesGroup() {
 					<ToggleSnapModeItem />
 					<ToggleToolLockItem />
 					<ToggleGridItem />
+					<ToggleGridSnapItem />
+					<ToggleRulersItem />
+					<ToggleProtractorItem />
 					<ToggleWrapModeItem />
 					<ToggleFocusModeItem />
 					<ToggleEdgeScrollingItem />

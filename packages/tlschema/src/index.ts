@@ -263,6 +263,12 @@ export {
 	type TLEmbedShapeProps,
 } from './shapes/TLEmbedShape'
 export {
+	equationShapeMigrations,
+	equationShapeProps,
+	type TLEquationShape,
+	type TLEquationShapeProps,
+} from './shapes/TLEquationShape'
+export {
 	frameShapeMigrations,
 	frameShapeProps,
 	type TLFrameShape,
@@ -276,6 +282,13 @@ export {
 	type TLGeoShapeGeoStyle,
 	type TLGeoShapeProps,
 } from './shapes/TLGeoShape'
+export {
+	functionGraphShapeMigrations,
+	functionGraphShapeProps,
+	type TLFunctionGraphShape,
+	type TLFunctionGraphShapeProps,
+	type TLGraphExpression,
+} from './shapes/TLFunctionGraphShape'
 export {
 	groupShapeMigrations,
 	groupShapeProps,

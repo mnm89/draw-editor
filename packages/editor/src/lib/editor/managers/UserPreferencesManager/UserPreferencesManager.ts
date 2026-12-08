@@ -66,7 +66,12 @@ export class UserPreferencesManager {
 			enhancedA11yMode: this.getEnhancedA11yMode(),
 			inputMode: this.getInputMode(),
 			isZoomDirectionInverted: this.getIsZoomDirectionInverted(),
+			canvasHelperPrefs: this.getCanvasHelperPrefs(),
 		}
+	}
+
+	@computed getCanvasHelperPrefs() {
+		return this.user.userPreferences.get().canvasHelperPrefs ?? null
 	}
 
 	@computed getIsDarkMode() {
