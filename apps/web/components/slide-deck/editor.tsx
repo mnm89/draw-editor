@@ -55,6 +55,7 @@ import {
   setSquareSvgIconDataUrl,
   SetSquareTool,
 } from "./tools/set-square";
+import { geoToolsSvgIconDataUrl } from "./geometry-toolbar-item";
 
 const Tldraw = dynamic(
   () => import("@draw-editor/core").then((m) => m.Tldraw),
@@ -108,6 +109,7 @@ const assetsUrls: RecursivePartial<TLUiAssetUrls> = {
     ruler: rulerSvgIconDataUrl,
     protractor: protractorSvgIconDataUrl,
     "set-square": setSquareSvgIconDataUrl,
+    "geo-tools": geoToolsSvgIconDataUrl,
   },
 };
 

@@ -1,38 +1,16 @@
 import {
-  ArrowDownToolbarItem,
-  ArrowLeftToolbarItem,
-  ArrowRightToolbarItem,
   ArrowToolbarItem,
-  ArrowUpToolbarItem,
-  AssetToolbarItem,
-  CheckBoxToolbarItem,
-  CloudToolbarItem,
   DefaultToolbar,
-  DiamondToolbarItem,
   DrawToolbarItem,
-  EllipseToolbarItem,
   EraserToolbarItem,
   FrameToolbarItem,
   HandToolbarItem,
-  HeartToolbarItem,
-  HexagonToolbarItem,
-  HighlightToolbarItem,
-  LaserToolbarItem,
   LineToolbarItem,
-  NoteToolbarItem,
-  OvalToolbarItem,
-  RectangleToolbarItem,
-  RhombusToolbarItem,
   SelectToolbarItem,
-  StarToolbarItem,
   TextToolbarItem,
-  TriangleToolbarItem,
-  XBoxToolbarItem,
+  ToolbarItem,
 } from "@draw-editor/core";
-import { FormulaToobarItem } from "./tools/formula";
-import { RulerToobarItem } from "./tools/ruler";
-import { ProtractorToobarItem } from "./tools/protractor";
-import { SetSquareToobarItem } from "./tools/set-square";
+import { GeometryToolsToolbarItem } from "./geometry-toolbar-item";
 
 export function Toolbar() {
   return (
@@ -41,14 +19,12 @@ export function Toolbar() {
       <HandToolbarItem />
       <DrawToolbarItem />
       <EraserToolbarItem />
+      <GeometryToolsToolbarItem />
       <ArrowToolbarItem />
       <TextToolbarItem />
-      <FormulaToobarItem />
+      <ToolbarItem tool="formula" />
       <FrameToolbarItem />
-      <RulerToobarItem />
-      <ProtractorToobarItem />
       <LineToolbarItem />
-      <SetSquareToobarItem />
 
       {/*    <NoteToolbarItem />
       <AssetToolbarItem />

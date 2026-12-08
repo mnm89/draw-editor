@@ -141,9 +141,6 @@ export class FormulaTool extends BaseBoxShapeTool {
   override shapeType = "formula" as const;
 }
 
-export function FormulaToobarItem() {
-  return <ToolbarItem tool="formula" />;
-}
 export const formulaSvgIconDataUrl = `data:image/svg+xml;utf8,${encodeURIComponent(
   `<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 20 20">
 	    <path d="M0 0h20v20H0z" fill="none" />
