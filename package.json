@@ -1,5 +1,4 @@
 {
-  "name": "draw-editor",
   "private": true,
   "scripts": {
     "dev": "pnpm --filter @draw-editor/web dev",
