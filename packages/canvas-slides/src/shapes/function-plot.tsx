@@ -109,10 +109,11 @@ export class FunctionPlotShapeUtil extends BaseBoxShapeUtil<FunctionPlotShape> {
     return true;
   }
   override canResize() {
-    return false;
-  }
-  override hideResizeHandles() {
     return true;
+  }
+
+  override hideResizeHandles() {
+    return false;
   }
   override hideRotateHandle() {
     return true;
@@ -342,71 +343,6 @@ export class FunctionPlotShapeUtil extends BaseBoxShapeUtil<FunctionPlotShape> {
               </div>
             ))}
           </div>
-          {/* Top-right Edit & Remove pill (always clickable even when not editing) */}
-          {!isEditing && (
-            <div
-              onPointerDown={(e) => e.stopPropagation()}
-              style={{
-                position: "absolute",
-                top: 0,
-                right: 0,
-                display: "flex",
-                alignItems: "center",
-                gap: 8,
-                padding: "8px 12px",
-                borderRadius: 10,
-                backgroundColor: isDarkMode
-                  ? "rgba(24, 24, 27, 0.9)"
-                  : "rgba(255, 255, 255, 0.92)",
-                border: `1.5px solid ${isDarkMode ? "rgba(255,255,255,0.18)" : "rgba(0,0,0,0.14)"}`,
-                boxShadow: "0 4px 14px rgba(0, 0, 0, 0.12)",
-                pointerEvents: "all",
-                zIndex: 15,
-              }}
-            >
-              <button
-                type="button"
-                onClick={() => {
-                  this.editor.select(shape.id);
-                  this.editor.setEditingShape(shape.id);
-                }}
-                style={{
-                  padding: "6px 12px",
-                  fontSize: 16,
-                  fontWeight: 600,
-                  borderRadius: 6,
-                  border: "1px solid var(--tl-color-divider)",
-                  background: "var(--tl-color-low)",
-                  color: isDarkMode ? "#f4f4f5" : "#18181b",
-                  cursor: "pointer",
-                }}
-              >
-                Edit Plot
-              </button>
-
-              <button
-                type="button"
-                title="Remove coordinate plot from slide"
-                onClick={() => this.editor.deleteShapes([shape.id])}
-                style={{
-                  width: 34,
-                  height: 34,
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  fontSize: 20,
-                  fontWeight: 700,
-                  borderRadius: 6,
-                  border: "none",
-                  background: "#ef4444",
-                  color: "#ffffff",
-                  cursor: "pointer",
-                }}
-              >
-                ×
-              </button>
-            </div>
-          )}
 
           {isEditing && (
             <div

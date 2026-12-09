@@ -28,10 +28,11 @@ import { SlideOuterClipMask } from "./components/slide/outer-clip";
 import { PageMenu } from "./components/menus/page";
 import { MainMenu } from "./components/menus/main";
 import { Toolbar } from "./components/toolbar";
-import { useMemo, useState } from "react";
 import { PresentationController } from "./components/controllers/presentation";
 import { actionsOverride } from "./utilities/actions-override";
 import { FocusModeMenu } from "./components/menus/focus";
+import { MiniMap } from "./components/mini-map";
+import { ContextMenu } from "./components/menus/context";
 
 const SLIDE_COMPONENTS: TLComponents = {
   OnTheCanvas: SlideSurface,
@@ -42,7 +43,9 @@ const SLIDE_COMPONENTS: TLComponents = {
   StylePanel: null,
   QuickActions: null,
   ActionsMenu: null,
+  ContextMenu: ContextMenu,
   FocusModeContent: FocusModeMenu,
+  Minimap: MiniMap,
 };
 
 const SLIDE_OVERRIDES: TLUiOverrides = {

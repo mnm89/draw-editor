@@ -1,19 +1,14 @@
 import {
-  BaseBoxShapeTool,
   BaseBoxShapeUtil,
-  createShapeId,
-  Editor,
   HTMLContainer,
   Polygon2d,
   RecordProps,
   T,
   TLShape,
-  TLUiToolItem,
-  ToolbarItem,
   useValue,
   Vec,
 } from "@draw-editor/core";
-import { InstrumentCloseButton } from "../instrument-close";
+import { InstrumentCloseButton } from "../components/instrument-close";
 
 declare module "@draw-editor/core" {
   export interface TLGlobalShapePropsMap {
@@ -259,55 +254,4 @@ export class SetSquareShapeUtil extends BaseBoxShapeUtil<SetSquareShape> {
       </HTMLContainer>
     );
   }
-}
-export function SetSquareToobarItem() {
-  return <ToolbarItem tool="set-square" />;
-}
-export class SetSquareTool extends BaseBoxShapeTool {
-  static override id = "set-square";
-  static override initial = "idle";
-  override shapeType = "set-square" as const;
-}
-
-export const setSquareSvgIconDataUrl = `data:image/svg+xml;utf8,${encodeURIComponent(
-  `<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 20 20">
-	<path d="M0 0h20v20H0z" fill="none" />
-	<path fill="currentColor" d="M2.309 2.038a.5.5 0 0 1 .545.108l15 15A.5.5 0 0 1 17.5 18h-15a.5.5 0 0 1-.5-.5v-15a.5.5 0 0 1 .309-.462M3 17h13.293L3 3.707z" />
-	<path fill="currentColor" d="M5.226 8.705a.5.5 0 0 1 .545.108l5.416 5.416a.5.5 0 0 1-.354.854H5.417a.5.5 0 0 1-.5-.5V9.167a.5.5 0 0 1 .309-.462m.691 5.378h3.709l-3.709-3.709z" />
-</svg>
-
-`,
-)}`;
-
-export function registerSetSquareTool(
-  editor: Editor,
-  tools: Record<string, TLUiToolItem<string, string>>,
-) {
-  tools["set-square"] = {
-    id: "set-square",
-    icon: "set-square",
-    label: "Set Square",
-    kbd: "t",
-    onSelect: () => {
-      const currentShapes = editor.getCurrentPageShapes();
-      const existing = currentShapes.find((s) => s.type === "set-square");
-      if (existing) {
-        editor.deleteShapes([existing.id]);
-        editor.setCurrentTool("select");
-        return;
-      }
-      const { w, h } = { w: 440, h: 440 };
-      const id = createShapeId();
-
-      editor.createShape({
-        id,
-        type: "set-square",
-        x: (1920 - w) / 2,
-        y: (1080 - h) / 2,
-      });
-
-      editor.select(id);
-      editor.setCurrentTool("select");
-    },
-  };
 }

@@ -75,6 +75,28 @@ export function PresentationController() {
       window.removeEventListener("keydown", handleKeyDown);
     };
   }, [editor, isFocusMode, pages, currentIndex]);
+  useEffect(() => {
+    if (!isFocusMode) return;
+
+    editor.selectNone();
+    editor.setEditingShape(null);
+    editor.setCurrentTool("hand"); // Or 'laser' if you want a presentation laser pointer
+
+    // Prevent keyboard shortcuts (like 'V' or 'D') from switching back to select/draw tools
+    const unsubscribe = editor.sideEffects.registerAfterChangeHandler(
+      "instance",
+      (prev, next) => {
+        if (next.isFocusMode) {
+          editor.setCurrentTool("laser");
+        }
+      },
+    );
+
+    return () => {
+      unsubscribe();
+      editor.setCurrentTool("select");
+    };
+  }, [editor, isFocusMode]);
 
   return null;
 }

@@ -1,76 +1,40 @@
 import {
-  ArrowToolbarItem,
   DefaultToolbar,
   DrawToolbarItem,
   EraserToolbarItem,
   FrameToolbarItem,
-  HandToolbarItem,
-  LineToolbarItem,
-  SelectToolbarItem,
   TextToolbarItem,
   ToolbarItem,
-  RectangleToolbarItem,
   NoteToolbarItem,
   AssetToolbarItem,
   TldrawUiMenuGroup,
+  HighlightToolbarItem,
 } from "@draw-editor/core";
-import { CoreGroupToolBar } from "./core-group";
-import { ShapesGroupToolBar } from "./shapes-groups";
+import { CoreToolBarGroup } from "./core-group";
+import { ShapesToolBarGroup } from "./shapes-group";
 import { GeometryToolbarGroup } from "./geo-group";
 
 export function Toolbar() {
   return (
     <DefaultToolbar maxItems={100}>
-      <CoreGroupToolBar />
-      <DrawToolbarItem />
-      <TextToolbarItem />
-      <EraserToolbarItem />
-      <ShapesGroupToolBar />
+      <CoreToolBarGroup />
+      <TldrawUiMenuGroup id="edit">
+        <DrawToolbarItem />
+        <TextToolbarItem />
+        <HighlightToolbarItem />
+        <EraserToolbarItem />
+      </TldrawUiMenuGroup>
       <GeometryToolbarGroup />
-      <NoteToolbarItem />
-      <AssetToolbarItem />
-      <FrameToolbarItem />
-      <TldrawUiMenuGroup id="math">
+      <TldrawUiMenuGroup id="element">
+        <NoteToolbarItem />
+        <AssetToolbarItem />
+        <FrameToolbarItem />
+      </TldrawUiMenuGroup>
+      <ShapesToolBarGroup />
+      <TldrawUiMenuGroup id="formula">
         <ToolbarItem tool="formula" />
         <ToolbarItem tool="function-plot" />
       </TldrawUiMenuGroup>
-      {/*   <SelectToolbarItem />
-      <HandToolbarItem />
-     
-  
-      <ArrowToolbarItem />
-     
-      <ToolbarItem tool="formula" />
-
-      <ToolbarItem tool="function-plot" />
-    
-      <LineToolbarItem />
-
-       
-
-      <RectangleToolbarItem />
-      <EllipseToolbarItem />
-      <TriangleToolbarItem />
-      <DiamondToolbarItem />
-
-      <HexagonToolbarItem />
-      <OvalToolbarItem />
-      <RhombusToolbarItem />
-      <StarToolbarItem />
-
-      <CloudToolbarItem />
-      <HeartToolbarItem />
-      <XBoxToolbarItem />
-      <CheckBoxToolbarItem />
-
-      <ArrowLeftToolbarItem />
-      <ArrowUpToolbarItem />
-      <ArrowDownToolbarItem />
-      <ArrowRightToolbarItem />
-
-      <LineToolbarItem />
-      <HighlightToolbarItem />
-      <LaserToolbarItem /> */}
     </DefaultToolbar>
   );
 }

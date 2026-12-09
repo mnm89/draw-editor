@@ -1,42 +1,38 @@
 import {
   TldrawUiButton,
   TldrawUiButtonIcon,
-  TldrawUiGrid,
+  TldrawUiMenuGroup,
   TldrawUiPopover,
   TldrawUiPopoverContent,
   TldrawUiPopoverTrigger,
   ToolbarItem,
-  useEditor,
-  useTools,
   useTranslation,
-  useValue,
 } from "@draw-editor/core";
 
-const CORE_GROUP_ITEMS = ["select", "hand", "highlight", "laser"];
+const CORE_GROUP_ITEMS = ["select", "hand", "laser"];
 
-export function CoreGroupToolBar() {
-  const editor = useEditor();
+export function CoreToolBarGroup() {
   const msg = useTranslation();
 
   return (
-    <TldrawUiPopover id="core-tools-popover">
-      <TldrawUiPopoverTrigger>
-        <TldrawUiButton
-          type="tool"
-          className="tlui-button tlui-button__tool"
-          title={msg("tool-panel.core")}
-        >
-          <TldrawUiButtonIcon icon="core-tools" />
-        </TldrawUiButton>
-      </TldrawUiPopoverTrigger>
+    <TldrawUiMenuGroup id="core">
+      <TldrawUiPopover id="core-tools-popover">
+        <TldrawUiPopoverTrigger>
+          <TldrawUiButton
+            type="tool"
+            className="tlui-button tlui-button__tool"
+            title={msg("tool-panel.core")}
+          >
+            <TldrawUiButtonIcon icon="core-tools" />
+          </TldrawUiButton>
+        </TldrawUiPopoverTrigger>
 
-      <TldrawUiPopoverContent side="top" align="center" sideOffset={8}>
-        <TldrawUiGrid>
+        <TldrawUiPopoverContent side="top" align="center" sideOffset={8}>
           {CORE_GROUP_ITEMS.map((id) => (
             <ToolbarItem key={id} tool={id} />
           ))}
-        </TldrawUiGrid>
-      </TldrawUiPopoverContent>
-    </TldrawUiPopover>
+        </TldrawUiPopoverContent>
+      </TldrawUiPopover>
+    </TldrawUiMenuGroup>
   );
 }

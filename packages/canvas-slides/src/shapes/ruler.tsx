@@ -1,17 +1,12 @@
-import { InstrumentCloseButton } from "@/components/slide-deck/instrument-close";
 import {
-  BaseBoxShapeTool,
   BaseBoxShapeUtil,
-  createShapeId,
-  Editor,
   HTMLContainer,
   RecordProps,
   T,
   TLShape,
-  TLUiToolItem,
-  ToolbarItem,
   useValue,
 } from "@draw-editor/core";
+import { InstrumentCloseButton } from "../components/instrument-close";
 
 declare module "@draw-editor/core" {
   export interface TLGlobalShapePropsMap {
@@ -133,53 +128,4 @@ export class RulerShapeUtil extends BaseBoxShapeUtil<RulerShape> {
       </HTMLContainer>
     );
   }
-}
-export function RulerToobarItem() {
-  return <ToolbarItem tool="ruler" />;
-}
-export class RulerTool extends BaseBoxShapeTool {
-  static override id = "ruler";
-  static override initial = "idle";
-  override shapeType = "ruler" as const;
-}
-
-export const rulerSvgIconDataUrl = `data:image/svg+xml;utf8,${encodeURIComponent(
-  `<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 20 20">
-	<path d="M0 0h20v20H0z" fill="none" />
-	<path fill="currentColor" d="M12.5 2A1.5 1.5 0 0 1 14 3.5v13a1.5 1.5 0 0 1-1.5 1.5h-5A1.5 1.5 0 0 1 6 16.5v-13A1.5 1.5 0 0 1 7.5 2zm-5 1a.5.5 0 0 0-.5.5v1h2.5a.5.5 0 0 1 0 1H7V7h3.5a.5.5 0 0 1 0 1H7v1.5h2.5a.5.5 0 0 1 0 1H7v1.504h3.5a.5.5 0 0 1 0 1H7V14.5h2.5a.5.5 0 0 1 0 1H7v1a.5.5 0 0 0 .5.5h5a.5.5 0 0 0 .5-.5v-13a.5.5 0 0 0-.5-.5z" />
-</svg>
-`,
-)}`;
-
-export function registerRulerTool(
-  editor: Editor,
-  tools: Record<string, TLUiToolItem<string, string>>,
-) {
-  tools.ruler = {
-    id: "ruler",
-    icon: "ruler",
-    label: "Ruler",
-    kbd: "r",
-    onSelect: () => {
-      const currentShapes = editor.getCurrentPageShapes();
-      const existing = currentShapes.find((s) => s.type === "ruler");
-      if (existing) {
-        editor.deleteShapes([existing.id]);
-        editor.setCurrentTool("select");
-        return;
-      }
-      const { w, h } = { w: 600, h: 84 };
-      const id = createShapeId();
-
-      editor.createShape({
-        id,
-        type: "ruler",
-        x: (1920 - w) / 2,
-        y: (1080 - h) / 2,
-      });
-
-      editor.select(id);
-      editor.setCurrentTool("select");
-    },
-  };
 }

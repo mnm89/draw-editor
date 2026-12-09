@@ -8,7 +8,25 @@ import {
   FunctionPlotTool,
   register as registerFunctionPlot,
 } from "./function-plot";
+import { CompassTool, register as registerCompass } from "./compass";
+import { ProtractorTool, register as registerProtractor } from "./protractor";
+import { RulerTool, register as registerRuler } from "./ruler";
+import { SetSquareTool, register as registerSetSquare } from "./set-square";
 
-export const tools: TLStateNodeConstructor[] = [FormulaTool, FunctionPlotTool];
+export const tools: TLStateNodeConstructor[] = [
+  FormulaTool,
+  FunctionPlotTool,
+  CompassTool,
+  ProtractorTool,
+  RulerTool,
+  SetSquareTool,
+];
 
-export const overrides = [registerFormula, registerFunctionPlot];
+export const overrides = [
+  registerFormula,
+  registerFunctionPlot,
+  registerCompass,
+  registerProtractor,
+  registerRuler,
+  registerSetSquare,
+];

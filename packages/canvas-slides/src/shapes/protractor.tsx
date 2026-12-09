@@ -1,17 +1,12 @@
 import {
-  BaseBoxShapeTool,
   BaseBoxShapeUtil,
-  createShapeId,
-  Editor,
   HTMLContainer,
   RecordProps,
   T,
   TLShape,
-  TLUiToolItem,
-  ToolbarItem,
   useValue,
 } from "@draw-editor/core";
-import { InstrumentCloseButton } from "../instrument-close";
+import { InstrumentCloseButton } from "../components/instrument-close";
 
 declare module "@draw-editor/core" {
   export interface TLGlobalShapePropsMap {
@@ -294,56 +289,4 @@ export class ProtractorShapeUtil extends BaseBoxShapeUtil<ProtractorShape> {
       </HTMLContainer>
     );
   }
-}
-
-export function ProtractorToobarItem() {
-  return <ToolbarItem tool="protractor" />;
-}
-
-export class ProtractorTool extends BaseBoxShapeTool {
-  static override id = "protractor";
-  static override initial = "idle";
-  override shapeType = "protractor" as const;
-}
-
-export const protractorSvgIconDataUrl = `data:image/svg+xml;utf8,${encodeURIComponent(
-  `<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 20 20">
-	<path d="M0 0h20v20H0z" fill="none" />
-	<path fill="currentColor" d="M10 6.167A8.833 8.833 0 0 1 18.833 15a.5.5 0 0 1-.5.5H1.667a.5.5 0 0 1-.5-.5A8.833 8.833 0 0 1 10 6.167m0 1A7.83 7.83 0 0 0 2.185 14.5h15.63A7.83 7.83 0 0 0 10 7.167" />
-	<path fill="currentColor" d="M4.477 11.234a.5.5 0 0 1-.5.866l-1.444-.834l.5-.866zM7.1 8.978a.5.5 0 1 1-.866.5L5.4 8.033l.866-.5zm2.4-.645V6.667h1v1.666a.5.5 0 0 1-1 0m5.1-.3l-.834 1.445a.5.5 0 0 1-.866-.5l.834-1.445zm2.867 3.233l-1.444.834a.5.5 0 1 1-.5-.866l1.444-.834zM10 12.833c1.196 0 2.167.97 2.167 2.167h-1a1.168 1.168 0 0 0-2.334 0h-1c0-1.196.97-2.167 2.167-2.167" />
-</svg>
-
-`,
-)}`;
-export function registerProtractorTool(
-  editor: Editor,
-  tools: Record<string, TLUiToolItem<string, string>>,
-) {
-  tools.protractor = {
-    id: "protractor",
-    icon: "protractor", // Or custom Lucide SVG via assetUrls.icons
-    label: "Protractor",
-    kbd: "p",
-    onSelect: () => {
-      const currentShapes = editor.getCurrentPageShapes();
-      const existing = currentShapes.find((s) => s.type === "protractor");
-      if (existing) {
-        editor.deleteShapes([existing.id]);
-        editor.setCurrentTool("select");
-        return;
-      }
-      const { w, h } = { w: 440, h: 220 };
-      const id = createShapeId();
-
-      editor.createShape({
-        id,
-        type: "protractor",
-        x: (1920 - w) / 2,
-        y: (1080 - h) / 2,
-      });
-
-      editor.select(id);
-      editor.setCurrentTool("select");
-    },
-  };
 }
