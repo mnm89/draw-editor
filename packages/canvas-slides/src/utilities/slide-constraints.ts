@@ -29,6 +29,8 @@ export function setupSlideConstraints(editor: Editor) {
   });
 
   editor.sideEffects.registerBeforeChangeHandler("shape", (prev, next) => {
+    if (editor.getInstanceState().isFocusMode) return prev;
+
     // 1. Clamp freehand draw & highlight segments using b64Vecs
     if (next.type === "draw" || next.type === "highlight") {
       const strokeShape = next as TLDrawShape | TLHighlightShape;

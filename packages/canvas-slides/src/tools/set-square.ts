@@ -1,4 +1,15 @@
 import { BaseBoxShapeTool, createShapeId, Editor } from "@draw-editor/core";
+import { triggerToggleInstrument } from "../components/instruments-provider";
+
+declare module "@draw-editor/core" {
+  export interface TLGlobalShapePropsMap {
+    "set-square": {
+      w: number;
+      h: number;
+      variant: "45-45-90" | "30-60-90";
+    };
+  }
+}
 
 export class SetSquareTool extends BaseBoxShapeTool {
   static override id = "set-square";
@@ -12,26 +23,12 @@ export function register(editor: Editor) {
     icon: "set-square",
     label: "Set Square",
     kbd: "t",
+    readonlyOk: true,
     onSelect: () => {
-      const currentShapes = editor.getCurrentPageShapes();
-      const existing = currentShapes.find((s) => s.type === "set-square");
-      if (existing) {
-        editor.deleteShapes([existing.id]);
-        editor.setCurrentTool("select");
-        return;
-      }
-      const { w, h } = { w: 440, h: 440 };
-      const id = createShapeId();
-
-      editor.createShape({
-        id,
-        type: "set-square",
-        x: (1920 - w) / 2,
-        y: (1080 - h) / 2,
-      });
-
-      editor.select(id);
-      editor.setCurrentTool("select");
+      triggerToggleInstrument("set-square");
+      editor.setCurrentTool(
+        editor.getInstanceState().isReadonly ? "hand" : "select",
+      );
     },
   };
 }

@@ -15,10 +15,10 @@ import { SetSquareTool, register as registerSetSquare } from "./set-square";
 
 export const tools: TLStateNodeConstructor[] = [
   FormulaTool,
+  RulerTool,
   FunctionPlotTool,
   CompassTool,
   ProtractorTool,
-  RulerTool,
   SetSquareTool,
 ];
 

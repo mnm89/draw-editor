@@ -1,5 +1,13 @@
 import { BaseBoxShapeTool, createShapeId, Editor } from "@draw-editor/core";
-
+import { triggerToggleInstrument } from "../components/instruments-provider";
+declare module "@draw-editor/core" {
+  export interface TLGlobalShapePropsMap {
+    ruler: {
+      w: number;
+      h: number;
+    };
+  }
+}
 export class RulerTool extends BaseBoxShapeTool {
   static override id = "ruler";
   static override initial = "idle";
@@ -12,26 +20,12 @@ export function register(editor: Editor) {
     icon: "ruler",
     label: "Ruler",
     kbd: "r",
+    readonlyOk: true,
     onSelect: () => {
-      const currentShapes = editor.getCurrentPageShapes();
-      const existing = currentShapes.find((s) => s.type === "ruler");
-      if (existing) {
-        editor.deleteShapes([existing.id]);
-        editor.setCurrentTool("select");
-        return;
-      }
-      const { w, h } = { w: 600, h: 84 };
-      const id = createShapeId();
-
-      editor.createShape({
-        id,
-        type: "ruler",
-        x: (1920 - w) / 2,
-        y: (1080 - h) / 2,
-      });
-
-      editor.select(id);
-      editor.setCurrentTool("select");
+      triggerToggleInstrument("ruler");
+      editor.setCurrentTool(
+        editor.getInstanceState().isReadonly ? "hand" : "select",
+      );
     },
   };
 }

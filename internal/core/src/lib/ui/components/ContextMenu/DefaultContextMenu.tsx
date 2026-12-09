@@ -172,7 +172,6 @@ export const DefaultContextMenu = memo(function DefaultContextMenu({
   // override. If there's no menu content, then the user has set it to null,
   // so skip rendering the menu.
   const content = children ?? <DefaultContextMenuContent />;
-  console.log({ content });
 
   return (
     <ContextMenuRoot

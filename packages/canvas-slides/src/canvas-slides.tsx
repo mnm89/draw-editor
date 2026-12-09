@@ -23,8 +23,6 @@ import {
   MAX_IMAGE_DIMENSION,
 } from "./constants";
 import { assetsUrls } from "./assets";
-import { SlideSurface } from "./components/slide/surface";
-import { SlideOuterClipMask } from "./components/slide/outer-clip";
 import { PageMenu } from "./components/menus/page";
 import { MainMenu } from "./components/menus/main";
 import { Toolbar } from "./components/toolbar";
@@ -33,10 +31,13 @@ import { actionsOverride } from "./utilities/actions-override";
 import { FocusModeMenu } from "./components/menus/focus";
 import { MiniMap } from "./components/mini-map";
 import { ContextMenu } from "./components/menus/context";
+import { ForegroundLayer } from "./components/ForegroundLayer";
+import { InstrumentsProvider } from "./components/instruments-provider";
+import { CanvasLayer } from "./components/canvas-layer";
 
 const SLIDE_COMPONENTS: TLComponents = {
-  OnTheCanvas: SlideSurface,
-  InFrontOfTheCanvas: SlideOuterClipMask,
+  OnTheCanvas: CanvasLayer,
+  InFrontOfTheCanvas: ForegroundLayer,
   PageMenu: PageMenu,
   MainMenu: MainMenu,
   Toolbar: Toolbar,
@@ -73,25 +74,27 @@ function CanvasSildes(props: CanvasSildesProps) {
   const onMount = useOnMount(props);
 
   return (
-    <Tldraw
-      tools={tools}
-      shapeUtils={shapeUtils}
-      assetUrls={assetsUrls}
-      assets={props.assetStore}
-      components={SLIDE_COMPONENTS}
-      overrides={SLIDE_OVERRIDES}
-      maxImageDimension={MAX_IMAGE_DIMENSION}
-      maxAssetSize={MAX_ASSET_SIZE}
-      acceptedImageMimeTypes={ACCEPTED_IMAGE_MIME_TYPES}
-      acceptedVideoMimeTypes={ACCEPTED_VIDEOS_MIME_TYPES}
-      onMount={(editor) => {
-        setupSlideConstraints(editor);
-        onMount(editor);
-      }}
-    >
-      <PresentationController />
-      <PageCameraController />
-    </Tldraw>
+    <InstrumentsProvider>
+      <Tldraw
+        tools={tools}
+        shapeUtils={shapeUtils}
+        assetUrls={assetsUrls}
+        assets={props.assetStore}
+        components={SLIDE_COMPONENTS}
+        overrides={SLIDE_OVERRIDES}
+        maxImageDimension={MAX_IMAGE_DIMENSION}
+        maxAssetSize={MAX_ASSET_SIZE}
+        acceptedImageMimeTypes={ACCEPTED_IMAGE_MIME_TYPES}
+        acceptedVideoMimeTypes={ACCEPTED_VIDEOS_MIME_TYPES}
+        onMount={(editor) => {
+          setupSlideConstraints(editor);
+          onMount(editor);
+        }}
+      >
+        <PresentationController />
+        <PageCameraController />
+      </Tldraw>
+    </InstrumentsProvider>
   );
 }
 export default CanvasSildes;

@@ -7,7 +7,9 @@ import {
   TldrawUiPopoverTrigger,
   useTranslation,
   ToolbarItem,
+  TldrawUiMenuToolItem,
 } from "@draw-editor/core";
+import { useInstruments } from "../instruments-provider";
 
 const GEOMETRY_TOOL_IDS = [
   "ruler",
@@ -18,6 +20,15 @@ const GEOMETRY_TOOL_IDS = [
 
 export function GeometryToolbarGroup() {
   const msg = useTranslation();
+
+  const { ruler, protractor, setSquare, compass } = useInstruments();
+
+  const activeMap = {
+    ruler: Boolean(ruler),
+    protractor: Boolean(protractor),
+    "set-square": Boolean(setSquare),
+    compass: Boolean(compass),
+  };
 
   return (
     <TldrawUiMenuGroup id="geo">
@@ -34,7 +45,11 @@ export function GeometryToolbarGroup() {
 
         <TldrawUiPopoverContent side="top" align="center">
           {GEOMETRY_TOOL_IDS.map((id) => (
-            <ToolbarItem key={id} tool={id} />
+            <TldrawUiMenuToolItem
+              key={id}
+              toolId={id}
+              isSelected={activeMap[id]}
+            />
           ))}
         </TldrawUiPopoverContent>
       </TldrawUiPopover>
