@@ -30,6 +30,8 @@ import { MainMenu } from "./components/menus/main";
 import { Toolbar } from "./components/toolbar";
 import { useMemo, useState } from "react";
 import { PresentationController } from "./components/controllers/presentation";
+import { actionsOverride } from "./utilities/actions-override";
+import { FocusModeMenu } from "./components/menus/focus";
 
 const SLIDE_COMPONENTS: TLComponents = {
   OnTheCanvas: SlideSurface,
@@ -38,6 +40,9 @@ const SLIDE_COMPONENTS: TLComponents = {
   MainMenu: MainMenu,
   Toolbar: Toolbar,
   StylePanel: null,
+  QuickActions: null,
+  ActionsMenu: null,
+  FocusModeContent: FocusModeMenu,
 };
 
 const SLIDE_OVERRIDES: TLUiOverrides = {
@@ -48,6 +53,7 @@ const SLIDE_OVERRIDES: TLUiOverrides = {
     });
     return tools;
   },
+  actions: actionsOverride,
 };
 
 export interface CanvasSildesProps {

@@ -11,6 +11,7 @@ import {
   useEditor,
   useValue,
 } from "@draw-editor/core";
+import { exportSlidesToPdf } from "../../utilities/export-pdf";
 
 export function PageMenu() {
   const editor = useEditor();
@@ -67,16 +68,7 @@ export function PageMenu() {
   };
 
   return (
-    <div style={{ display: "flex", alignItems: "center", gap: 2 }}>
-      <TldrawUiButton
-        type="icon"
-        title="Previous slide"
-        disabled={currentIndex <= 0}
-        onClick={() => editor.setCurrentPage(pages[currentIndex - 1].id)}
-      >
-        <TldrawUiButtonIcon icon="chevron-left" />
-      </TldrawUiButton>
-
+    <div style={{ display: "flex", alignItems: "center", gap: 0 }}>
       <TldrawUiPopover id="slide-switcher-popover">
         <TldrawUiPopoverTrigger>
           <TldrawUiButton
@@ -224,22 +216,20 @@ export function PageMenu() {
           </div>
         </TldrawUiPopoverContent>
       </TldrawUiPopover>
-
-      <TldrawUiButton
-        type="icon"
-        title="Next slide"
-        disabled={currentIndex >= pages.length - 1}
-        onClick={() => editor.setCurrentPage(pages[currentIndex + 1].id)}
-      >
-        <TldrawUiButtonIcon icon="chevron-right" />
-      </TldrawUiButton>
-
       {!isReadonly && (
         <TldrawUiButton type="icon" title="Add new slide" onClick={addSlide}>
-          <TldrawUiButtonIcon icon="plus" />
+          <TldrawUiButtonIcon icon="slide-add" />
         </TldrawUiButton>
       )}
-
+      <TldrawUiButton
+        type="normal"
+        title="PDF version"
+        onClick={() => {
+          exportSlidesToPdf(editor);
+        }}
+      >
+        <TldrawUiButtonIcon icon="pdf" />
+      </TldrawUiButton>
       <TldrawUiButton
         type="normal"
         title="Present slideshow"

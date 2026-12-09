@@ -53,7 +53,7 @@ export function PageCameraController() {
     observer.observe(container);
 
     return () => observer.disconnect();
-  }, [editor, currentPageId]);
+  }, [editor, currentPageId, isFocusMode]);
 
   return null;
 }

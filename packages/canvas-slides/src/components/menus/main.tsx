@@ -7,6 +7,7 @@ import {
   useEditor,
   ColorSchemeMenu,
   KeyboardShortcutsMenuItem,
+  DefaultMainMenuContent,
 } from "@draw-editor/core";
 import { exportSlidesToPdf } from "../../utilities/export-pdf";
 
@@ -15,21 +16,7 @@ export function MainMenu() {
 
   return (
     <DefaultMainMenu>
-      <EditSubmenu />
-      <TldrawUiMenuGroup id="theme-and-language">
-        <ColorSchemeMenu />
-        <LanguageMenu />
-      </TldrawUiMenuGroup>
-      <TldrawUiMenuGroup id="">
-        <TldrawUiMenuItem
-          id="export-pdf"
-          label="Export (PDF)"
-          icon="file"
-          readonlyOk
-          onSelect={() => exportSlidesToPdf(editor)}
-        />
-        <KeyboardShortcutsMenuItem />
-      </TldrawUiMenuGroup>
+      <DefaultMainMenuContent />
     </DefaultMainMenu>
   );
 }
