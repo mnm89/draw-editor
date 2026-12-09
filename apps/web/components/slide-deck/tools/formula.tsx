@@ -14,6 +14,7 @@ import {
   TLUiToolItem,
   ToolbarItem,
   TLUiIconType,
+  createShapeId,
 } from "@draw-editor/core";
 
 declare module "@draw-editor/core" {
@@ -22,7 +23,7 @@ declare module "@draw-editor/core" {
       w: number;
       h: number;
       latex: string;
-      color: TLDefaultColorStyle;
+      color?: TLDefaultColorStyle;
     };
   }
 }
@@ -34,7 +35,7 @@ export type FormulaShape = TLBaseShape<
     w: number;
     h: number;
     latex: string;
-    color: TLDefaultColorStyle;
+    color?: TLDefaultColorStyle;
   }
 >;
 
@@ -159,7 +160,18 @@ export function registerFormulaTool(
     label: "Formula",
     kbd: "f",
     onSelect: () => {
-      editor.setCurrentTool("formula");
+      const { w, h } = { w: 550, h: 200 };
+      const id = createShapeId();
+
+      editor.createShape({
+        id,
+        type: "formula",
+        x: (1920 - w) / 2,
+        y: (1080 - h) / 2,
+      });
+
+      editor.select(id);
+      editor.setCurrentTool("select");
     },
   };
 }

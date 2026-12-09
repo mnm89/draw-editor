@@ -1,15 +1,19 @@
 import {
   BaseBoxShapeTool,
   BaseBoxShapeUtil,
+  createShapeId,
   Editor,
   HTMLContainer,
+  Polygon2d,
   RecordProps,
   T,
   TLShape,
   TLUiToolItem,
   ToolbarItem,
   useValue,
+  Vec,
 } from "@draw-editor/core";
+import { InstrumentCloseButton } from "../instrument-close";
 
 declare module "@draw-editor/core" {
   export interface TLGlobalShapePropsMap {
@@ -34,6 +38,13 @@ export class SetSquareShapeUtil extends BaseBoxShapeUtil<SetSquareShape> {
     h: T.number,
     variant: T.literalEnum("45-45-90", "30-60-90"),
   };
+  override getGeometry(shape: SetSquareShape) {
+    const { w, h } = shape.props;
+    return new Polygon2d({
+      points: [new Vec(0, 0), new Vec(0, h), new Vec(w, h)],
+      isFilled: true,
+    });
+  }
 
   override getDefaultProps(): SetSquareShape["props"] {
     return {
@@ -182,6 +193,11 @@ export class SetSquareShapeUtil extends BaseBoxShapeUtil<SetSquareShape> {
     return (
       <HTMLContainer style={{ width: w, height: h, pointerEvents: "none" }}>
         <svg width={w} height={h} style={{ overflow: "visible" }}>
+          <InstrumentCloseButton
+            x={w - 22}
+            y={h - 22}
+            onClose={() => this.editor.deleteShapes([shape.id])}
+          />
           {/* Translucent drafting triangle with hollow center */}
           <path
             d={`${outerTriangle} ${innerCutout}`}
@@ -272,6 +288,26 @@ export function registerSetSquareTool(
     icon: "set-square",
     label: "Set Square",
     kbd: "t",
-    onSelect: () => editor.setCurrentTool("set-square"),
+    onSelect: () => {
+      const currentShapes = editor.getCurrentPageShapes();
+      const existing = currentShapes.find((s) => s.type === "set-square");
+      if (existing) {
+        editor.deleteShapes([existing.id]);
+        editor.setCurrentTool("select");
+        return;
+      }
+      const { w, h } = { w: 440, h: 440 };
+      const id = createShapeId();
+
+      editor.createShape({
+        id,
+        type: "set-square",
+        x: (1920 - w) / 2,
+        y: (1080 - h) / 2,
+      });
+
+      editor.select(id);
+      editor.setCurrentTool("select");
+    },
   };
 }

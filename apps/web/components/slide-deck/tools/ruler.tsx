@@ -1,6 +1,8 @@
+import { InstrumentCloseButton } from "@/components/slide-deck/instrument-close";
 import {
   BaseBoxShapeTool,
   BaseBoxShapeUtil,
+  createShapeId,
   Editor,
   HTMLContainer,
   RecordProps,
@@ -112,6 +114,11 @@ export class RulerShapeUtil extends BaseBoxShapeUtil<RulerShape> {
             boxShadow: "0 4px 12px rgba(0,0,0,0.12)",
           }}
         >
+          <InstrumentCloseButton
+            x={w - 16}
+            y={16}
+            onClose={() => this.editor.deleteShapes([shape.id])}
+          />
           {ticks}
           <text
             x={12}
@@ -153,6 +160,26 @@ export function registerRulerTool(
     icon: "ruler",
     label: "Ruler",
     kbd: "r",
-    onSelect: () => editor.setCurrentTool("ruler"),
+    onSelect: () => {
+      const currentShapes = editor.getCurrentPageShapes();
+      const existing = currentShapes.find((s) => s.type === "ruler");
+      if (existing) {
+        editor.deleteShapes([existing.id]);
+        editor.setCurrentTool("select");
+        return;
+      }
+      const { w, h } = { w: 600, h: 84 };
+      const id = createShapeId();
+
+      editor.createShape({
+        id,
+        type: "ruler",
+        x: (1920 - w) / 2,
+        y: (1080 - h) / 2,
+      });
+
+      editor.select(id);
+      editor.setCurrentTool("select");
+    },
   };
 }

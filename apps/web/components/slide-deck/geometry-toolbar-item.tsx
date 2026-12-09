@@ -5,13 +5,17 @@ import {
   TldrawUiPopover,
   TldrawUiPopoverContent,
   TldrawUiPopoverTrigger,
-  ToolbarItem,
   useEditor,
   useTranslation,
-  useValue,
+  ToolbarItem,
 } from "@draw-editor/core";
 
-const GEOMETRY_TOOL_IDS = ["ruler", "protractor", "set-square"] as const;
+const GEOMETRY_TOOL_IDS = [
+  "ruler",
+  "protractor",
+  "set-square",
+  "compass",
+] as const;
 
 export const geoToolsSvgIconDataUrl = `data:image/svg+xml;utf8,${encodeURIComponent(
   `<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 31.87 32">
@@ -25,22 +29,13 @@ export function GeometryToolsToolbarItem() {
   const editor = useEditor();
   const msg = useTranslation();
 
-  const activeToolId = useValue(
-    "activeToolId",
-    () => editor.getCurrentToolId(),
-    [editor],
-  );
-  const isAnyGeometryActive = GEOMETRY_TOOL_IDS.includes(activeToolId as any);
-
   return (
     <TldrawUiPopover id="geometry-tools-popover">
       <TldrawUiPopoverTrigger>
         <TldrawUiButton
           type="tool"
           className="tlui-button tlui-button__tool"
-          data-state={isAnyGeometryActive ? "selected" : undefined}
           title={msg("tool-panel.geo")}
-          isActive={isAnyGeometryActive}
         >
           <TldrawUiButtonIcon icon="geo-tools" />
         </TldrawUiButton>

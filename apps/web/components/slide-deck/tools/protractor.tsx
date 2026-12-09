@@ -1,6 +1,7 @@
 import {
   BaseBoxShapeTool,
   BaseBoxShapeUtil,
+  createShapeId,
   Editor,
   HTMLContainer,
   RecordProps,
@@ -10,6 +11,7 @@ import {
   ToolbarItem,
   useValue,
 } from "@draw-editor/core";
+import { InstrumentCloseButton } from "../instrument-close";
 
 declare module "@draw-editor/core" {
   export interface TLGlobalShapePropsMap {
@@ -203,6 +205,11 @@ export class ProtractorShapeUtil extends BaseBoxShapeUtil<ProtractorShape> {
     return (
       <HTMLContainer style={{ width: w, height: h, pointerEvents: "none" }}>
         <svg width={w} height={h} style={{ overflow: "visible" }}>
+          <InstrumentCloseButton
+            x={cx}
+            y={18}
+            onClose={() => this.editor.deleteShapes([shape.id])}
+          />
           {/* Translucent semicircular body */}
           <path
             d={`M 0 ${h} A ${r} ${r} 0 0 1 ${w} ${h} Z`}
@@ -317,6 +324,26 @@ export function registerProtractorTool(
     icon: "protractor", // Or custom Lucide SVG via assetUrls.icons
     label: "Protractor",
     kbd: "p",
-    onSelect: () => editor.setCurrentTool("protractor"),
+    onSelect: () => {
+      const currentShapes = editor.getCurrentPageShapes();
+      const existing = currentShapes.find((s) => s.type === "protractor");
+      if (existing) {
+        editor.deleteShapes([existing.id]);
+        editor.setCurrentTool("select");
+        return;
+      }
+      const { w, h } = { w: 440, h: 220 };
+      const id = createShapeId();
+
+      editor.createShape({
+        id,
+        type: "protractor",
+        x: (1920 - w) / 2,
+        y: (1080 - h) / 2,
+      });
+
+      editor.select(id);
+      editor.setCurrentTool("select");
+    },
   };
 }

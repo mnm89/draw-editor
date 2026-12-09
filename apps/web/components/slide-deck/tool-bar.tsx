@@ -23,6 +23,8 @@ export function Toolbar() {
       <ArrowToolbarItem />
       <TextToolbarItem />
       <ToolbarItem tool="formula" />
+
+      <ToolbarItem tool="function-plot" />
       <FrameToolbarItem />
       <LineToolbarItem />
 

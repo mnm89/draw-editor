@@ -9,6 +9,13 @@ import { PAGE_BOUNDS } from "./constants";
 function clamp(val: number, min: number, max: number) {
   return Math.min(Math.max(val, min), max);
 }
+
+const INSTRUMENT_TYPES = new Set([
+  "ruler",
+  "protractor",
+  "set-square",
+  "compass",
+]);
 export function setupSlideConstraints(editor: Editor) {
   const slideLeft = PAGE_BOUNDS.x;
   const slideRight = PAGE_BOUNDS.x + PAGE_BOUNDS.w;
@@ -90,5 +97,20 @@ export function setupSlideConstraints(editor: Editor) {
 
     if (clampedX === next.x && clampedY === next.y) return next;
     return { ...next, x: clampedX, y: clampedY };
+  });
+
+  editor.sideEffects.registerAfterCreateHandler("shape", (shape) => {
+    // If a non-instrument shape (like a compass-arc or line) was just created,
+    // bring any active geometry instruments back on top of it
+    if (!INSTRUMENT_TYPES.has(shape.type)) {
+      const instruments = editor
+        .getCurrentPageShapes()
+        .filter((s) => INSTRUMENT_TYPES.has(s.type))
+        .map((s) => s.id);
+
+      if (instruments.length > 0) {
+        editor.bringToFront(instruments);
+      }
+    }
   });
 }

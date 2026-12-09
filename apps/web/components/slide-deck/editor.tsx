@@ -56,6 +56,19 @@ import {
   SetSquareTool,
 } from "./tools/set-square";
 import { geoToolsSvgIconDataUrl } from "./geometry-toolbar-item";
+import {
+  CompassArcShapeUtil,
+  CompassShapeUtil,
+  compassSvgIconDataUrl,
+  CompassTool,
+  registerCompassTool,
+} from "./tools/compass";
+import {
+  FunctionPlotShapeUtil,
+  functionPlotSvgIconDataUrl,
+  FunctionPlotTool,
+  registerFunctionPlotTool,
+} from "./tools/function-plot";
 
 const Tldraw = dynamic(
   () => import("@draw-editor/core").then((m) => m.Tldraw),
@@ -80,6 +93,8 @@ const overrides: TLUiOverrides = {
     registerRulerTool(editor, tools);
     registerProtractorTool(editor, tools);
     registerSetSquareTool(editor, tools);
+    registerCompassTool(editor, tools);
+    registerFunctionPlotTool(editor, tools);
     return tools;
   },
   actions(editor, actions) {
@@ -110,6 +125,8 @@ const assetsUrls: RecursivePartial<TLUiAssetUrls> = {
     protractor: protractorSvgIconDataUrl,
     "set-square": setSquareSvgIconDataUrl,
     "geo-tools": geoToolsSvgIconDataUrl,
+    compass: compassSvgIconDataUrl,
+    "function-plot": functionPlotSvgIconDataUrl,
   },
 };
 
@@ -118,12 +135,17 @@ export const shapeUtils: TLAnyShapeUtilConstructor[] = [
   RulerShapeUtil,
   ProtractorShapeUtil,
   SetSquareShapeUtil,
+  CompassShapeUtil,
+  CompassArcShapeUtil,
+  FunctionPlotShapeUtil,
 ];
 export const tools: TLStateNodeConstructor[] = [
   FormulaTool,
   RulerTool,
   ProtractorTool,
   SetSquareTool,
+  CompassTool,
+  FunctionPlotTool,
 ];
 
 export type SlideDeckEditorProps = {
