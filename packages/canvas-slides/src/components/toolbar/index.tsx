@@ -9,25 +9,44 @@ import {
   SelectToolbarItem,
   TextToolbarItem,
   ToolbarItem,
+  RectangleToolbarItem,
+  NoteToolbarItem,
+  AssetToolbarItem,
+  TldrawUiMenuGroup,
 } from "@draw-editor/core";
+import { CoreGroupToolBar } from "./core-group";
+import { ShapesGroupToolBar } from "./shapes-groups";
+import { GeometryToolbarGroup } from "./geo-group";
 
 export function Toolbar() {
   return (
     <DefaultToolbar maxItems={100}>
-      <SelectToolbarItem />
-      <HandToolbarItem />
+      <CoreGroupToolBar />
       <DrawToolbarItem />
-      <EraserToolbarItem />
-      <ArrowToolbarItem />
       <TextToolbarItem />
+      <EraserToolbarItem />
+      <ShapesGroupToolBar />
+      <GeometryToolbarGroup />
+      <NoteToolbarItem />
+      <AssetToolbarItem />
+      <FrameToolbarItem />
+      <TldrawUiMenuGroup id="math">
+        <ToolbarItem tool="formula" />
+        <ToolbarItem tool="function-plot" />
+      </TldrawUiMenuGroup>
+      {/*   <SelectToolbarItem />
+      <HandToolbarItem />
+     
+  
+      <ArrowToolbarItem />
+     
       <ToolbarItem tool="formula" />
 
       <ToolbarItem tool="function-plot" />
-      <FrameToolbarItem />
+    
       <LineToolbarItem />
 
-      {/*    <NoteToolbarItem />
-      <AssetToolbarItem />
+       
 
       <RectangleToolbarItem />
       <EllipseToolbarItem />

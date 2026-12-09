@@ -1,12 +1,13 @@
 import {
   BaseBoxShapeUtil,
   DefaultColorStyle,
+  HTMLContainer,
   RecordProps,
   T,
   TLBaseShape,
   TLDefaultColorStyle,
 } from "@draw-editor/core";
-import { FormulaShape } from "../components/shapes/formula";
+import katex from "katex";
 
 declare module "@draw-editor/core" {
   export interface TLGlobalShapePropsMap {
@@ -58,6 +59,68 @@ export class FormulaShapeUtil extends BaseBoxShapeUtil<FormulaShape> {
   }
 
   override component(shape: FormulaShape) {
-    return <FormulaShape shape={shape} />;
+    const isEditing = this.editor.getEditingShapeId() === shape.id;
+
+    const html = katex.renderToString(
+      shape.props.latex || "\\text{Empty formula}",
+      {
+        throwOnError: false,
+        displayMode: true,
+      },
+    );
+
+    return (
+      <HTMLContainer
+        id={shape.id}
+        style={{
+          width: shape.props.w,
+          height: shape.props.h,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+
+          pointerEvents: isEditing ? "all" : "none",
+          padding: 8,
+        }}
+      >
+        {isEditing ? (
+          <textarea
+            autoFocus
+            value={shape.props.latex}
+            onPointerDown={(e) => e.stopPropagation()}
+            onChange={(e) =>
+              this.editor.updateShape({
+                id: shape.id,
+                type: "formula" as any,
+                props: { latex: e.target.value },
+              })
+            }
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === "Escape") {
+                this.editor.setEditingShape(null);
+              }
+            }}
+            style={{
+              width: "100%",
+              padding: "6px 10px",
+              fontSize: 16,
+              fontFamily: "monospace",
+              borderRadius: 6,
+              height: "100%",
+              border: "1px solid var(--tl-color-selected)",
+              background: "var(--tl-color-panel)",
+              color: "var(--tl-color-text)",
+            }}
+          />
+        ) : (
+          <div
+            style={{
+              fontSize: Math.max(16, Math.min(shape.props.h * 0.45, 48)),
+            }}
+            dangerouslySetInnerHTML={{ __html: html }}
+          />
+        )}
+      </HTMLContainer>
+    );
   }
 }
