@@ -2,11 +2,14 @@ import {
   Editor,
   HistoryEntry,
   TLAssetStore,
+  TLComponents,
   Tldraw,
+  TLEditorComponents,
   TLEditorSnapshot,
   TLPageId,
   TLRecord,
   TLStoreSnapshot,
+  TLUiOverrides,
 } from "@draw-editor/core";
 import { PageCameraController } from "./components/controllers/page-camera";
 import { overrides, tools } from "./tools";
@@ -25,6 +28,27 @@ import { SlideOuterClipMask } from "./components/slide/outer-clip";
 import { PageMenu } from "./components/menus/page";
 import { MainMenu } from "./components/menus/main";
 import { Toolbar } from "./components/toolbar";
+import { useMemo, useState } from "react";
+import { PresentationController } from "./components/controllers/presentation";
+
+const SLIDE_COMPONENTS: TLComponents = {
+  OnTheCanvas: SlideSurface,
+  InFrontOfTheCanvas: SlideOuterClipMask,
+  PageMenu: PageMenu,
+  MainMenu: MainMenu,
+  Toolbar: Toolbar,
+  StylePanel: null,
+};
+
+const SLIDE_OVERRIDES: TLUiOverrides = {
+  tools(editor, tools) {
+    overrides.forEach((overrideFn) => {
+      const override = overrideFn(editor);
+      tools[override.id] = override;
+    });
+    return tools;
+  },
+};
 
 export interface CanvasSildesProps {
   readOnly?: boolean;
@@ -38,31 +62,15 @@ export interface CanvasSildesProps {
 
 function CanvasSildes(props: CanvasSildesProps) {
   const onMount = useOnMount(props);
+
   return (
     <Tldraw
-      className="h-full w-full"
       tools={tools}
       shapeUtils={shapeUtils}
-      components={{
-        OnTheCanvas: SlideSurface,
-        InFrontOfTheCanvas: SlideOuterClipMask,
-        Minimap: null,
-        PageMenu: PageMenu,
-        StylePanel: null,
-        ActionsMenu: null,
-        MainMenu: MainMenu,
-        Toolbar: Toolbar,
-      }}
-      overrides={{
-        tools(editor, tools) {
-          overrides.forEach((overrideFn) => {
-            const override = overrideFn(editor);
-            tools[override.id] = override;
-          });
-          return tools;
-        },
-      }}
+      assetUrls={assetsUrls}
       assets={props.assetStore}
+      components={SLIDE_COMPONENTS}
+      overrides={SLIDE_OVERRIDES}
       maxImageDimension={MAX_IMAGE_DIMENSION}
       maxAssetSize={MAX_ASSET_SIZE}
       acceptedImageMimeTypes={ACCEPTED_IMAGE_MIME_TYPES}
@@ -71,8 +79,8 @@ function CanvasSildes(props: CanvasSildesProps) {
         setupSlideConstraints(editor);
         onMount(editor);
       }}
-      assetUrls={assetsUrls}
     >
+      <PresentationController />
       <PageCameraController />
     </Tldraw>
   );

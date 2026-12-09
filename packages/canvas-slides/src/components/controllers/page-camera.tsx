@@ -10,6 +10,11 @@ export function PageCameraController() {
     () => editor.getCurrentPageId(),
     [editor],
   );
+  const isFocusMode = useValue(
+    "isFocusMode",
+    () => editor.getInstanceState().isFocusMode,
+    [editor],
+  );
 
   useEffect(() => {
     const fitPageToScreen = () => {
@@ -18,9 +23,10 @@ export function PageCameraController() {
       // Wait until the container actually has width and height
       if (viewport.w <= 0 || viewport.h <= 0) return;
 
+      const targetPadding = isFocusMode ? 0 : PADDING;
       // Prevent padding from exceeding the available viewport space
-      const padX = Math.min(PADDING, Math.floor(viewport.w * 0.2));
-      const padY = Math.min(PADDING, Math.floor(viewport.h * 0.2));
+      const padX = Math.min(targetPadding, Math.floor(viewport.w * 0.2));
+      const padY = Math.min(targetPadding, Math.floor(viewport.h * 0.2));
 
       editor.setCameraOptions({
         zoomSteps: [1, 1.5, 2, 3, 4],
