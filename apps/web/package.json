@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
-    "@mnm-dev/canvas-slides": "file:../../out/canvas-slides/mnm-dev-canvas-slides-1.0.0.tgz",
+    "@mnm-dev/canvas-slides": "workspace:*",
     "@tailwindcss/postcss": "^4.3.5",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",

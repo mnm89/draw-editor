@@ -176,8 +176,8 @@ importers:
         specifier: ^1.9.0
         version: 1.9.0(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@mnm-dev/canvas-slides':
-        specifier: file:../../out/canvas-slides/mnm-dev-canvas-slides-1.0.0.tgz
-        version: file:out/canvas-slides/mnm-dev-canvas-slides-1.0.0.tgz(@floating-ui/dom@1.8.0)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: workspace:*
+        version: link:../../packages/canvas-slides
       '@tailwindcss/postcss':
         specifier: ^4.3.5
         version: 4.3.5
@@ -1113,13 +1113,6 @@ packages:
 
   '@juggle/resize-observer@3.4.0':
     resolution: {integrity: sha512-dfLbk+PwWvFzSxwk3n5ySL0hfBog779o8h68wK/7/APo/7cgyWp5jcXockbxdk5kFRkbeXWm4Fbi9FrdN381sA==}
-
-  '@mnm-dev/canvas-slides@file:out/canvas-slides/mnm-dev-canvas-slides-1.0.0.tgz':
-    resolution: {integrity: sha512-aRdD+lqR1S9CFfUnw1CNIrXCZKqxr/2MEulxsL7MWPenX/XOwXAcij6UOZeEHPUY93MH2pQ2vu7N3EZ4RiZ1Ow==, tarball: file:out/canvas-slides/mnm-dev-canvas-slides-1.0.0.tgz}
-    version: 1.0.0
-    peerDependencies:
-      react: ^18.2.0 || ^19.2.1
-      react-dom: ^18.2.0 || ^19.2.1
 
   '@modelcontextprotocol/core@2.4.0':
     resolution: {integrity: sha512-z8QBKqdfXLPzkLQuG4xp8hrVEMm1PZ1IgxMN2sMbJiFiAKOWXnAzogXn2W4aqIBlP1ea6U5yiqVquvUNM1Cj6Q==}
@@ -4405,31 +4398,6 @@ snapshots:
       '@jridgewell/sourcemap-codec': 1.6.0
 
   '@juggle/resize-observer@3.4.0': {}
-
-  '@mnm-dev/canvas-slides@file:out/canvas-slides/mnm-dev-canvas-slides-1.0.0.tgz(@floating-ui/dom@1.8.0)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
-    dependencies:
-      '@tiptap/core': 3.32.1(@tiptap/pm@3.32.1)
-      '@tiptap/extension-code': 3.32.1(@tiptap/core@3.32.1(@tiptap/pm@3.32.1))
-      '@tiptap/extension-highlight': 3.32.1(@tiptap/core@3.32.1(@tiptap/pm@3.32.1))
-      '@tiptap/extension-list': 3.32.1(@tiptap/core@3.32.1(@tiptap/pm@3.32.1))(@tiptap/pm@3.32.1)
-      '@tiptap/extension-typography': 3.13.0(@tiptap/core@3.32.1(@tiptap/pm@3.32.1))
-      '@tiptap/pm': 3.32.1
-      '@tiptap/react': 3.32.1(@floating-ui/dom@1.8.0)(@tiptap/core@3.32.1(@tiptap/pm@3.32.1))(@tiptap/pm@3.32.1)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@tiptap/starter-kit': 3.32.1
-      classnames: 2.5.1
-      idb: 7.1.1
-      jspdf: 4.2.1
-      katex: 0.19.1
-      lz-string: 1.5.0
-      mafs: 0.21.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      mathjs: 15.3.0
-      radix-ui: 1.8.1(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      react: 19.3.1
-      react-dom: 19.3.1(react@19.3.1)
-    transitivePeerDependencies:
-      - '@floating-ui/dom'
-      - '@types/react'
-      - '@types/react-dom'
 
   '@modelcontextprotocol/core@2.4.0':
     dependencies:

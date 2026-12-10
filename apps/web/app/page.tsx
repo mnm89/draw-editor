@@ -5,11 +5,11 @@ export default function Home() {
   return (
     <main className="relative flex h-screen w-full flex-col bg-zinc-950 text-white overflow-hidden">
       <Editor
-      // brand={{
-      //   iconUrl: "/icon.png",
-      //   logoUrl: "/logo.png",
-      //   watermarkUrl: "/watermark.png",
-      // }}
+        brand={{
+          iconUrl: "/icon.png",
+          logoUrl: "/logo.png",
+          watermarkUrl: "/watermark.png",
+        }}
       />
     </main>
   );
