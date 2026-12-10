@@ -6,10 +6,9 @@ import {
   TldrawUiPopoverContent,
   TldrawUiPopoverTrigger,
   useTranslation,
-  ToolbarItem,
   TldrawUiMenuToolItem,
 } from "@draw-editor/core";
-import { useInstruments } from "../instruments-provider";
+import { useInstruments } from "../instruments/provider";
 
 const GEOMETRY_TOOL_IDS = [
   "ruler",

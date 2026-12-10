@@ -17,7 +17,7 @@ export function PageCameraController() {
   );
 
   useEffect(() => {
-    const fitPageToScreen = () => {
+    const updateCameraConstraints = (shouldResetZoom: boolean) => {
       const viewport = editor.getViewportScreenBounds();
 
       // Wait until the container actually has width and height
@@ -36,20 +36,29 @@ export function PageCameraController() {
           origin: { x: 0.5, y: 0.5 },
           initialZoom: "fit-max",
           baseZoom: "fit-max",
-          behavior: "fixed",
+          behavior: "contain",
         },
       });
 
-      editor.zoomToBounds(PAGE_BOUNDS, {
-        inset: Math.min(padX, padY),
-        force: true,
-      });
+      if (shouldResetZoom) {
+        editor.zoomToBounds(PAGE_BOUNDS, {
+          inset: Math.min(padX, padY),
+          force: true,
+        });
+      } else {
+        // Re-apply constraints to the current camera without resetting zoom
+        editor.setCamera(editor.getCamera());
+      }
     };
 
-    fitPageToScreen();
+    // Fit slide on mount, page change, or focus mode toggle
+    updateCameraConstraints(true);
 
     const container = editor.getContainer();
-    const observer = new ResizeObserver(fitPageToScreen);
+    const observer = new ResizeObserver(() => {
+      // Update padding/bounds on resize, but keep the user's current zoom level
+      updateCameraConstraints(false);
+    });
     observer.observe(container);
 
     return () => observer.disconnect();

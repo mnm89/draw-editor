@@ -1,4 +1,4 @@
-export function InstrumentCloseButton({
+export function CloseBadge({
   x,
   y,
   onClose,
@@ -15,12 +15,11 @@ export function InstrumentCloseButton({
       }}
       style={{ pointerEvents: "all", cursor: "pointer" }}
     >
-      {/* Generous invisible hit circle for easy clicking */}
       <circle cx={x} cy={y} r={16} fill="transparent" />
       <circle
         cx={x}
         cy={y}
-        r={10}
+        r={11}
         fill="#ef4444"
         stroke="#ffffff"
         strokeWidth={1.75}
@@ -31,7 +30,7 @@ export function InstrumentCloseButton({
         x2={x + 3.5}
         y2={y + 3.5}
         stroke="#ffffff"
-        strokeWidth={1.8}
+        strokeWidth={2}
         strokeLinecap="round"
       />
       <line
@@ -40,7 +39,7 @@ export function InstrumentCloseButton({
         x2={x - 3.5}
         y2={y + 3.5}
         stroke="#ffffff"
-        strokeWidth={1.8}
+        strokeWidth={2}
         strokeLinecap="round"
       />
     </g>

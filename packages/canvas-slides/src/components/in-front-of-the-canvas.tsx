@@ -1,6 +1,6 @@
 import { SlideOuterClipMask } from "./slide/outer-clip";
 
-export function ForegroundLayer() {
+export function InFrontOfTheCanvas() {
   return (
     <>
       <SlideOuterClipMask />

@@ -16,7 +16,7 @@ import { GeometryToolbarGroup } from "./geo-group";
 
 export function Toolbar() {
   return (
-    <DefaultToolbar maxItems={100}>
+    <DefaultToolbar maxItems={13}>
       <CoreToolBarGroup />
       <TldrawUiMenuGroup id="edit">
         <DrawToolbarItem />

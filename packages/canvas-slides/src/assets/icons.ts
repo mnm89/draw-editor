@@ -84,6 +84,34 @@ export const svgs = {
       </g>
     </svg>
   `,
+  "fill-icon": `
+    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 48 48">
+      <path d="M0 0h48v48H0z" fill="none" />
+      <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4">
+        <rect width="36" height="36" x="6" y="6" rx="3" />
+        <path d="M14 14h20v20H14zm20 9L23 34m2-20L14 25m20-11L14 34" />
+        <path d="M14 22v12h12m-4-20h12v12" />
+      </g>
+    </svg>
+  `,
+  "dash-icon": `
+    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 32 32">
+      <path d="M0 0h32v32H0z" fill="none" />
+      <path fill="currentColor" d="M7.7 4.7a14.7 14.7 0 0 0-3 3.1L6.3 9a13.3 13.3 0 0 1 2.6-2.7Zm-3.1 7.6l-1.9-.6A12.5 12.5 0 0 0 2 16h2a11.5 11.5 0 0 1 .6-3.7m-1.9 8.1a14.4 14.4 0 0 0 2 3.9l1.6-1.2a12.9 12.9 0 0 1-1.7-3.3Zm5.1 6.9a14.4 14.4 0 0 0 3.9 2l.6-1.9A12.9 12.9 0 0 1 9 25.7Zm3.9-24.6l.6 1.9A11.5 11.5 0 0 1 16 4V2a12.5 12.5 0 0 0-4.3.7m12.5 24.6a15.2 15.2 0 0 0 3.1-3.1L25.7 23a11.5 11.5 0 0 1-2.7 2.7Zm3.2-7.6l1.9.6A15.5 15.5 0 0 0 30 16h-2a11.5 11.5 0 0 1-.6 3.7m1.8-8.1a14.4 14.4 0 0 0-2-3.9l-1.6 1.2a12.9 12.9 0 0 1 1.7 3.3Zm-5.1-7a14.4 14.4 0 0 0-3.9-2l-.6 1.9a12.9 12.9 0 0 1 3.3 1.7Zm-3.8 24.7l-.6-1.9a11.5 11.5 0 0 1-3.7.6v2a21.4 21.4 0 0 0 4.3-.7" />
+    </svg>
+  `,
+  "font-size": `
+    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+      <path d="M0 0h24v24H0z" fill="none" />
+      <path fill="currentColor" d="m22 6l-3-4l-3 4h2v4h-2l3 4l3-4h-2V6zM9.307 4l-6 16h2.137l1.875-5h6.363l1.875 5h2.137l-6-16zm-1.239 9L10.5 6.515L12.932 13z" />
+    </svg>
+  `,
+  "font-icon": `
+    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 16 16">
+      <path d="M0 0h16v16H0z" fill="none" />
+      <path fill="currentColor" d="M4.5 2A3.5 3.5 0 0 1 8 5.5V14H6v-4H3v4H1V5.5A3.5 3.5 0 0 1 4.5 2m0 2A1.5 1.5 0 0 0 3 5.5V8h3V5.5A1.5 1.5 0 0 0 4.5 4M12 6a3 3 0 0 1 3 3v5h-3.5a2.5 2.5 0 0 1 0-5H13a1 1 0 0 0-1-1h-2V6zm-.5 5a.5.5 0 0 0 0 1H13v-1z" />
+    </svg>
+  `,
 };
 
 export const icons = Object.fromEntries(

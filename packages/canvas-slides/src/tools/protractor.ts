@@ -1,5 +1,5 @@
 import { BaseBoxShapeTool, createShapeId, Editor } from "@draw-editor/core";
-import { triggerToggleInstrument } from "../components/instruments-provider";
+import { triggerToggleInstrument } from "../components/instruments/provider";
 declare module "@draw-editor/core" {
   export interface TLGlobalShapePropsMap {
     protractor: {

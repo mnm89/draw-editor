@@ -4,7 +4,6 @@ import {
   TLAssetStore,
   TLComponents,
   Tldraw,
-  TLEditorComponents,
   TLEditorSnapshot,
   TLPageId,
   TLRecord,
@@ -31,22 +30,33 @@ import { actionsOverride } from "./utilities/actions-override";
 import { FocusModeMenu } from "./components/menus/focus";
 import { MiniMap } from "./components/mini-map";
 import { ContextMenu } from "./components/menus/context";
-import { ForegroundLayer } from "./components/ForegroundLayer";
-import { InstrumentsProvider } from "./components/instruments-provider";
-import { CanvasLayer } from "./components/canvas-layer";
+import { InFrontOfTheCanvas } from "./components/in-front-of-the-canvas";
+import { InstrumentsProvider } from "./components/instruments/provider";
+import { OnTheCanvas } from "./components/on-the-canvas";
+import { StylePanel } from "./components/style-panel";
+import { TopPanel } from "./components/top-pannel";
+import { MenuPanel } from "./components/menus/panel";
+import { ActionMenu } from "./components/menus/actions";
+import { QuickActions } from "./components/quick-actions";
+import { SlideBackground } from "./components/slide/background";
+import { SlideSurface } from "./components/slide/surface";
+import { ComponentType } from "react";
 
 const SLIDE_COMPONENTS: TLComponents = {
-  OnTheCanvas: CanvasLayer,
-  InFrontOfTheCanvas: ForegroundLayer,
+  OnTheCanvas: OnTheCanvas,
+  InFrontOfTheCanvas: InFrontOfTheCanvas,
   PageMenu: PageMenu,
   MainMenu: MainMenu,
   Toolbar: Toolbar,
-  StylePanel: null,
-  QuickActions: null,
-  ActionsMenu: null,
+  StylePanel: StylePanel,
+  TopPanel: TopPanel,
+  MenuPanel: MenuPanel,
+  QuickActions: QuickActions,
+  ActionsMenu: ActionMenu,
   ContextMenu: ContextMenu,
   FocusModeContent: FocusModeMenu,
   Minimap: MiniMap,
+  Background: SlideBackground,
 };
 
 const SLIDE_OVERRIDES: TLUiOverrides = {
@@ -89,6 +99,9 @@ function CanvasSildes(props: CanvasSildesProps) {
         onMount={(editor) => {
           setupSlideConstraints(editor);
           onMount(editor);
+        }}
+        options={{
+          actionShortcutsLocation: "toolbar",
         }}
       >
         <PresentationController />

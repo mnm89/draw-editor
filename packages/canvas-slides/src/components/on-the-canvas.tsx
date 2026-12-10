@@ -1,7 +1,7 @@
-import { SlideInstrumentsOverlay } from "./instruments-overlay";
+import { SlideInstrumentsOverlay } from "./instruments/overlay";
 import { SlideSurface } from "./slide/surface";
 
-export function CanvasLayer() {
+export function OnTheCanvas() {
   return (
     <>
       <SlideSurface />
