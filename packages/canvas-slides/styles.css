@@ -1,6 +1,6 @@
-@import "@draw-editor/core/styles.css";
 @import "katex/dist/katex.min.css";
 @import "mafs/core.css";
+@import "@draw-editor/core/styles.css";
 .MafsView {
   --mafs-bg: var(--tl-color-background);
   --mafs-fg: var(--tl-color-text);

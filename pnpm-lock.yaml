@@ -164,19 +164,20 @@ settings:
 
 importers:
 
-  .: {}
+  .:
+    devDependencies:
+      '@types/node':
+        specifier: ^26.6.11
+        version: 26.6.11
 
   apps/web:
     dependencies:
       '@base-ui/react':
         specifier: ^1.9.0
         version: 1.9.0(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@draw-editor/core':
-        specifier: workspace:*
-        version: link:../../internal/core
       '@mnm-dev/canvas-slides':
-        specifier: workspace:*
-        version: link:../../packages/canvas-slides
+        specifier: file:../../out/canvas-slides/mnm-dev-canvas-slides-1.0.0.tgz
+        version: file:out/canvas-slides/mnm-dev-canvas-slides-1.0.0.tgz(@floating-ui/dom@1.8.0)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@tailwindcss/postcss':
         specifier: ^4.3.5
         version: 4.3.5
@@ -186,21 +187,9 @@ importers:
       cn:
         specifier: ^0.5.2
         version: 0.5.2
-      jspdf:
-        specifier: ^4.2.1
-        version: 4.2.1
-      katex:
-        specifier: ^0.19.1
-        version: 0.19.1
       lucide-react:
         specifier: ^1.88.0
         version: 1.88.0(@types/react@19.3.0)(react@19.3.1)
-      mafs:
-        specifier: ^0.21.0
-        version: 0.21.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      mathjs:
-        specifier: ^15.3.0
-        version: 15.3.0
       next:
         specifier: ^16.5.0
         version: 16.5.0(@babel/core@7.29.17)(@types/node@26.6.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -1124,6 +1113,13 @@ packages:
 
   '@juggle/resize-observer@3.4.0':
     resolution: {integrity: sha512-dfLbk+PwWvFzSxwk3n5ySL0hfBog779o8h68wK/7/APo/7cgyWp5jcXockbxdk5kFRkbeXWm4Fbi9FrdN381sA==}
+
+  '@mnm-dev/canvas-slides@file:out/canvas-slides/mnm-dev-canvas-slides-1.0.0.tgz':
+    resolution: {integrity: sha512-aRdD+lqR1S9CFfUnw1CNIrXCZKqxr/2MEulxsL7MWPenX/XOwXAcij6UOZeEHPUY93MH2pQ2vu7N3EZ4RiZ1Ow==, tarball: file:out/canvas-slides/mnm-dev-canvas-slides-1.0.0.tgz}
+    version: 1.0.0
+    peerDependencies:
+      react: ^18.2.0 || ^19.2.1
+      react-dom: ^18.2.0 || ^19.2.1
 
   '@modelcontextprotocol/core@2.4.0':
     resolution: {integrity: sha512-z8QBKqdfXLPzkLQuG4xp8hrVEMm1PZ1IgxMN2sMbJiFiAKOWXnAzogXn2W4aqIBlP1ea6U5yiqVquvUNM1Cj6Q==}
@@ -2387,6 +2383,9 @@ packages:
 
   '@types/lodash@4.17.27':
     resolution: {integrity: sha512-VenMRv/eKNrspX9v3H4dbmjsrnCOYdYBG3kxXKk3dG6X+urBGcj2Prww3xw1U5K4FV/mE4h5GbWd0szEKf+9ew==}
+
+  '@types/node@26.6.11':
+    resolution: {integrity: sha512-uUyQ2XLEz+EXh34lmS3GhKrkqn/8FU7KUiKRpk347At2bmnMVWss45yz8b4FG/tUtmV1tV/+TVkITItPROyeeQ==}
 
   '@types/node@26.6.6':
     resolution: {integrity: sha512-MzQj+8Kx3XI40OmUAE6Qoh58ZMNstNNMwn2nfd3qWsfe7nDNSqJNzes4njhz6AHwrSHOffSLwXU6yb474Q4aog==}
@@ -4407,6 +4406,31 @@ snapshots:
 
   '@juggle/resize-observer@3.4.0': {}
 
+  '@mnm-dev/canvas-slides@file:out/canvas-slides/mnm-dev-canvas-slides-1.0.0.tgz(@floating-ui/dom@1.8.0)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+    dependencies:
+      '@tiptap/core': 3.32.1(@tiptap/pm@3.32.1)
+      '@tiptap/extension-code': 3.32.1(@tiptap/core@3.32.1(@tiptap/pm@3.32.1))
+      '@tiptap/extension-highlight': 3.32.1(@tiptap/core@3.32.1(@tiptap/pm@3.32.1))
+      '@tiptap/extension-list': 3.32.1(@tiptap/core@3.32.1(@tiptap/pm@3.32.1))(@tiptap/pm@3.32.1)
+      '@tiptap/extension-typography': 3.13.0(@tiptap/core@3.32.1(@tiptap/pm@3.32.1))
+      '@tiptap/pm': 3.32.1
+      '@tiptap/react': 3.32.1(@floating-ui/dom@1.8.0)(@tiptap/core@3.32.1(@tiptap/pm@3.32.1))(@tiptap/pm@3.32.1)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@tiptap/starter-kit': 3.32.1
+      classnames: 2.5.1
+      idb: 7.1.1
+      jspdf: 4.2.1
+      katex: 0.19.1
+      lz-string: 1.5.0
+      mafs: 0.21.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      mathjs: 15.3.0
+      radix-ui: 1.8.1(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
+    transitivePeerDependencies:
+      - '@floating-ui/dom'
+      - '@types/react'
+      - '@types/react-dom'
+
   '@modelcontextprotocol/core@2.4.0':
     dependencies:
       zod: 4.6.7
@@ -5640,6 +5664,10 @@ snapshots:
       '@types/lodash': 4.17.27
 
   '@types/lodash@4.17.27': {}
+
+  '@types/node@26.6.11':
+    dependencies:
+      undici-types: 8.9.0
 
   '@types/node@26.6.6':
     dependencies:
